@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
 <title>2026 시기3 자체 임상의학종합평가 대비 정리본</title>
 <style>
   :root {
@@ -129,9 +130,77 @@
     font-size: 13px;
     font-weight: 600;
   }
+
+  /* Password Gate */
+  body.locked > *:not(#authGate) { display: none !important; }
+  #authGate {
+    position: fixed;
+    top: 0; right: 0; bottom: 0; left: 0;
+    z-index: 9999;
+    background: var(--bg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  #authGate.hidden { display: none; }
+  .auth-box {
+    width: 100%;
+    max-width: 360px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 28px 24px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.12);
+  }
+  .auth-icon { font-size: 32px; margin-bottom: 10px; }
+  .auth-title { font-size: 18px; font-weight: 800; margin-bottom: 6px; }
+  .auth-desc { font-size: 13.5px; color: var(--text-muted); margin-bottom: 18px; }
+  .auth-input {
+    width: 100%;
+    padding: 11px 14px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    font-size: 17px;
+    text-align: center;
+    letter-spacing: 0.25em;
+    margin-bottom: 10px;
+  }
+  .auth-input:focus { outline: 2px solid var(--primary); outline-offset: -1px; }
+  .auth-btn {
+    width: 100%;
+    padding: 11px;
+    border: none;
+    border-radius: 10px;
+    background: var(--primary);
+    color: #fff;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .auth-err {
+    min-height: 20px;
+    margin-top: 8px;
+    font-size: 13px;
+    color: #dc2626;
+    font-weight: 600;
+  }
 </style>
 </head>
-<body>
+<body class="locked">
+<div id="authGate">
+  <form class="auth-box" id="authForm">
+    <div class="auth-icon">🔒</div>
+    <div class="auth-title">입장 비밀번호</div>
+    <div class="auth-desc">시기 3 자체 임상의학종합평가 정리본</div>
+    <input class="auth-input" id="authInput" type="password" inputmode="numeric" autocomplete="off" placeholder="••••" required autofocus>
+    <button class="auth-btn" type="submit">입장하기</button>
+    <div class="auth-err" id="authErr"></div>
+  </form>
+</div>
 <div class="wrap">
   <section class="hero">
     <div>
@@ -163,8 +232,41 @@
   </section>
 </div>
 
-<script id="index-data" type="application/json">[{"id": "2025_1_imjong", "title": "2025학년도 1차 임상의학종합평가", "short_title": "2025 1차 임종평", "output_html": "2025_1_임종평.html", "tag": "임종평", "total_questions": 320, "photo_count": 155, "file_mb": 4.84}, {"id": "2025_2_imjong", "title": "2025학년도 2차 임상의학종합평가", "short_title": "2025 2차 임종평", "output_html": "2025_2_임종평.html", "tag": "임종평", "total_questions": 320, "photo_count": 173, "file_mb": 5.04}, {"id": "2026_1_imjong", "title": "2026학년도 1차 임상의학종합평가", "short_title": "2026 1차 임종평", "output_html": "2026_1_임종평.html", "tag": "임종평", "total_questions": 320, "photo_count": 152, "file_mb": 5.01}, {"id": "2026_91_kmle", "title": "2026년도 제91회 의사 국가시험", "short_title": "2026 제91회 국시", "output_html": "2026_91_국시.html", "tag": "의사 국시", "total_questions": 320, "photo_count": 320, "file_mb": 14.58}]</script>
+<script id="index-data" type="application/json">[{"id": "2025_1_imjong", "title": "2025학년도 1차 임상의학종합평가", "short_title": "2025 1차 임종평", "output_html": "2025_1_임종평.html", "tag": "임종평", "total_questions": 280, "photo_count": 152, "file_mb": 4.74}, {"id": "2025_2_imjong", "title": "2025학년도 2차 임상의학종합평가", "short_title": "2025 2차 임종평", "output_html": "2025_2_임종평.html", "tag": "임종평", "total_questions": 280, "photo_count": 171, "file_mb": 4.99}, {"id": "2026_1_imjong", "title": "2026학년도 1차 임상의학종합평가", "short_title": "2026 1차 임종평", "output_html": "2026_1_임종평.html", "tag": "임종평", "total_questions": 280, "photo_count": 151, "file_mb": 4.98}, {"id": "2026_91_kmle", "title": "2026년도 제91회 의사 국가시험", "short_title": "2026 제91회 국시", "output_html": "2026_91_국시.html", "tag": "의사 국시", "total_questions": 282, "photo_count": 282, "file_mb": 13.42}]</script>
 <script>
+// Password gate (shared across index and exam pages)
+(function initAuth() {
+  const AUTH_KEY = "cbt_prep_auth_v1";
+  const TARGET_HASH = 1507460;
+  function hashPw(s) {
+    let h = 0;
+    for (let i = 0; i < s.length; i++) h = (Math.imul(h, 31) + s.charCodeAt(i)) | 0;
+    return h;
+  }
+  function unlock() {
+    document.body.classList.remove("locked");
+    document.getElementById("authGate").classList.add("hidden");
+  }
+  try {
+    if (localStorage.getItem(AUTH_KEY) === "1" || sessionStorage.getItem(AUTH_KEY) === "1") {
+      unlock();
+      return;
+    }
+  } catch (e) {}
+  document.getElementById("authForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+    const val = document.getElementById("authInput").value.trim();
+    if (hashPw(val) === TARGET_HASH) {
+      try { localStorage.setItem(AUTH_KEY, "1"); sessionStorage.setItem(AUTH_KEY, "1"); } catch (err) {}
+      unlock();
+    } else {
+      document.getElementById("authErr").textContent = "비밀번호가 올바르지 않습니다.";
+      document.getElementById("authInput").value = "";
+      document.getElementById("authInput").focus();
+    }
+  });
+})();
+
 const EXAMS = JSON.parse(document.getElementById("index-data").textContent);
 const PREF_KEY = "cbt_prep_prefs";
 
