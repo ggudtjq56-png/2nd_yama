@@ -1,0 +1,1994 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>12/22 내분비대사학 하루통합 정리 (1~4교시)</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;700&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@400;700&display=swap">
+<style>
+:root {
+  --bg: #e9eff5;
+  --surface: #ffffff;
+  --surface-alt: #f4f7fb;
+  --sheet-shadow: 0 2px 12px rgba(15, 23, 42, 0.06);
+  --border: #d5e0ec;
+  --border-strong: #94a3b8;
+  --text: #1e293b;
+  --text-muted: #475569;
+  --navy: #0f2942;
+  --navy-light: #1e4268;
+  --blue: #1d4ed8;
+  --blue-soft: #eff6ff;
+  --red: #b91c1c;
+  --red-soft: #fef2f2;
+  --amber: #b45309;
+  --amber-soft: #fffbeb;
+  --green: #15803d;
+  --green-soft: #f0fdf4;
+  --purple: #6d28d9;
+  --purple-soft: #f5f3ff;
+  --cloze-bg: #dbeafe;
+  --cloze-border: #3b82f6;
+  --mark-bg: #fef08a;
+  --svg-grid: #cbd5e1;
+  --svg-axis: #334155;
+  --svg-curve1: #2563eb;
+  --svg-curve2: #dc2626;
+  --svg-curve3: #16a34a;
+  --svg-shade: rgba(37, 99, 235, 0.12);
+  --font-main: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+body.dark-mode {
+  --bg: #090f1d;
+  --surface: #141e33;
+  --surface-alt: #1d2b44;
+  --sheet-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+  --border: #2a3b57;
+  --border-strong: #475569;
+  --text: #e2e8f0;
+  --text-muted: #94a3b8;
+  --navy: #0b192c;
+  --navy-light: #1e3a5f;
+  --blue: #60a5fa;
+  --blue-soft: rgba(59, 130, 246, 0.15);
+  --red: #f87171;
+  --red-soft: rgba(239, 68, 68, 0.16);
+  --amber: #fbbf24;
+  --amber-soft: rgba(245, 158, 11, 0.15);
+  --green: #4ade80;
+  --green-soft: rgba(34, 197, 94, 0.15);
+  --purple: #c084fc;
+  --purple-soft: rgba(168, 85, 247, 0.16);
+  --cloze-bg: rgba(59, 130, 246, 0.22);
+  --cloze-border: #60a5fa;
+  --mark-bg: #854d0e;
+  --svg-grid: #334155;
+  --svg-axis: #cbd5e1;
+  --svg-curve1: #60a5fa;
+  --svg-curve2: #f87171;
+  --svg-curve3: #4ade80;
+  --svg-shade: rgba(96, 165, 250, 0.18);
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-main);
+  font-size: 15px;
+  line-height: 1.72;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  transition: background 0.2s, color 0.2s;
+}
+
+/* Sticky Toolbar */
+.toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: var(--navy);
+  color: #f8fafc;
+  padding: 10px 18px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+}
+.tab-group { display: flex; gap: 6px; flex-wrap: wrap; }
+.tab-btn {
+  background: rgba(255,255,255,0.1);
+  color: #e2e8f0;
+  border: 1px solid rgba(255,255,255,0.2);
+  padding: 7px 14px;
+  border-radius: 8px;
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.tab-btn:hover { background: rgba(255,255,255,0.2); }
+.tab-btn.active {
+  background: #3b82f6;
+  color: #ffffff;
+  border-color: #60a5fa;
+}
+.tool-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.search-wrap { position: relative; display: flex; align-items: center; }
+.search-input {
+  padding: 6px 10px;
+  border-radius: 7px;
+  border: 1px solid rgba(255,255,255,0.25);
+  background: rgba(255,255,255,0.12);
+  color: #fff;
+  font-size: 13px;
+  width: 175px;
+}
+.search-input::placeholder { color: #cbd5e1; }
+.search-count {
+  font-size: 12px;
+  color: #fde047;
+  margin-left: 6px;
+  min-width: 44px;
+}
+.ctrl-select, .ctrl-btn {
+  padding: 6px 10px;
+  border-radius: 7px;
+  border: 1px solid rgba(255,255,255,0.25);
+  background: rgba(255,255,255,0.12);
+  color: #fff;
+  font-size: 12.5px;
+  cursor: pointer;
+}
+.ctrl-select option { background: #1e293b; color: #fff; }
+.ctrl-btn:hover { background: rgba(255,255,255,0.24); }
+
+/* Container */
+.container {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 20px 16px 80px;
+}
+.doc-header {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px 24px;
+  margin-bottom: 18px;
+  box-shadow: var(--sheet-shadow);
+  border-left: 6px solid var(--navy-light);
+}
+.doc-header h1 { margin: 0 0 6px; font-size: 22px; color: var(--text); }
+.doc-meta { font-size: 13.5px; color: var(--text-muted); }
+
+/* Tab Panes */
+.tab-pane { display: none; }
+.tab-pane.active { display: block; }
+
+/* TOC Grid */
+.toc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 10px;
+  margin-bottom: 18px;
+}
+.toc-card {
+  display: block;
+  text-decoration: none;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px 14px;
+  color: var(--text);
+  box-shadow: var(--sheet-shadow);
+  transition: transform 0.15s, border-color 0.15s;
+}
+.toc-card:hover { transform: translateY(-2px); border-color: var(--blue); }
+.toc-ch { font-size: 11.5px; font-weight: 700; color: var(--blue); letter-spacing: 0.4px; }
+.toc-title { font-size: 14px; font-weight: 700; margin-top: 2px; }
+
+/* Chapter Sheet */
+.chapter-section {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px 24px 22px;
+  margin-bottom: 22px;
+  box-shadow: var(--sheet-shadow);
+  scroll-margin-top: 76px;
+}
+.chapter-banner {
+  background: var(--navy);
+  color: #ffffff;
+  padding: 12px 16px;
+  border-radius: 9px;
+  margin-bottom: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  scroll-margin-top: 76px;
+  page-break-after: avoid;
+}
+.chapter-banner h2 { margin: 0; font-size: 17.5px; font-weight: 700; }
+.ch-tag {
+  background: rgba(255,255,255,0.16);
+  color: #fde047;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 2px 9px;
+  border-radius: 999px;
+}
+
+h3 {
+  font-size: 15.5px;
+  margin: 18px 0 10px;
+  padding-bottom: 5px;
+  border-bottom: 2px solid var(--border);
+  color: var(--blue);
+  page-break-after: avoid;
+}
+h4 {
+  font-size: 14.5px;
+  margin: 12px 0 6px;
+  color: var(--text);
+  page-break-after: avoid;
+}
+ul, ol { margin: 6px 0 12px; padding-left: 20px; }
+li { margin-bottom: 6px; }
+
+/* Micro Pill Badges */
+.badge {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 1px 7px;
+  border-radius: 999px;
+  margin-right: 4px;
+  vertical-align: middle;
+  border: 1px solid transparent;
+}
+.badge-emph { background: var(--blue-soft); color: var(--blue); border-color: var(--blue); }
+.badge-yama-a { background: var(--red-soft); color: var(--red); border-color: var(--red); }
+.badge-yama-b { background: var(--amber-soft); color: var(--amber); border-color: var(--amber); }
+.badge-diff { background: var(--purple-soft); color: var(--purple); border-color: var(--purple); }
+th .badge, .flow-badge .badge {
+  background: rgba(253, 224, 71, 0.22) !important;
+  color: #fde047 !important;
+  border-color: #fde047 !important;
+}
+
+/* Callout Boxes */
+.alert-box, .tip-box, .diff-box {
+  border-radius: 9px;
+  padding: 11px 14px;
+  margin: 10px 0 14px;
+  font-size: 14px;
+  page-break-inside: avoid;
+}
+.alert-box { background: var(--red-soft); border-left: 4px solid var(--red); }
+.tip-box { background: var(--amber-soft); border-left: 4px solid var(--amber); }
+.diff-box { background: var(--purple-soft); border-left: 4px solid var(--purple); }
+.box-title { font-weight: 700; margin-bottom: 4px; display: block; }
+
+/* Linear Flowchart */
+.flow-linear {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px;
+  margin: 12px 0 16px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  page-break-inside: avoid;
+}
+.flow-step {
+  flex: 1 1 160px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-size: 13.5px;
+}
+.flow-badge {
+  display: inline-block;
+  background: var(--navy);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 5px;
+  margin-bottom: 5px;
+}
+.flow-arrow { font-size: 18px; font-weight: 700; color: var(--blue); }
+
+/* Branching Decision Tree */
+.flow-tree {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px;
+  margin: 12px 0 16px;
+  page-break-inside: avoid;
+}
+.tree-root {
+  background: var(--navy);
+  color: #fff;
+  font-weight: 700;
+  text-align: center;
+  padding: 10px 14px;
+  border-radius: 8px;
+  max-width: 520px;
+  margin: 0 auto;
+  font-size: 14px;
+}
+.tree-stem {
+  width: 2px;
+  height: 16px;
+  background: var(--border-strong);
+  margin: 0 auto;
+}
+.tree-branches {
+  display: grid;
+  gap: 12px;
+  margin-top: 2px;
+}
+.tree-branches.cols-2 { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+.tree-branches.cols-3 { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+.tree-branch {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px;
+  font-size: 13.5px;
+}
+.tree-cond {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 2px 9px;
+  border-radius: 999px;
+  margin-bottom: 8px;
+}
+.cond-ok { background: var(--green-soft); color: var(--green); border: 1px solid var(--green); }
+.cond-warn { background: var(--red-soft); color: var(--red); border: 1px solid var(--red); }
+.cond-purple { background: var(--purple-soft); color: var(--purple); border: 1px solid var(--purple); }
+.cond-blue { background: var(--blue-soft); color: var(--blue); border: 1px solid var(--blue); }
+.tree-sublist { margin: 4px 0 0; padding-left: 16px; }
+.tree-sublist li { margin-bottom: 4px; }
+
+/* Card Grid */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 12px;
+  margin: 10px 0 16px;
+  page-break-inside: avoid;
+}
+.info-card {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 13px 15px;
+  font-size: 13.8px;
+}
+.info-card-title {
+  font-weight: 700;
+  color: var(--blue);
+  margin-bottom: 6px;
+  font-size: 14.2px;
+}
+
+/* Tables */
+.table-wrap { overflow-x: auto; margin: 10px 0 16px; }
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.8px;
+  background: var(--surface);
+}
+th, td {
+  border: 1px solid var(--border);
+  padding: 9px 11px;
+  text-align: left;
+  vertical-align: top;
+}
+th {
+  background: var(--navy);
+  color: #ffffff;
+  font-weight: 700;
+}
+tr { page-break-inside: avoid; }
+tr:nth-child(even) td { background: var(--surface-alt); }
+.matrix-yes { color: var(--green); font-weight: 700; }
+.matrix-no { color: var(--red); font-weight: 700; }
+.cell-normal { background: var(--green-soft) !important; }
+.cell-primary { background: var(--blue-soft) !important; }
+.cell-trap { background: var(--red-soft) !important; border: 1.5px solid var(--red) !important; }
+.cell-sublabel { display: block; font-size: 11.5px; font-weight: 700; color: var(--red); margin-top: 3px; }
+
+/* Proportional Horizontal Bar Chart */
+.bar-chart {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px 16px;
+  margin: 12px 0 16px;
+  page-break-inside: avoid;
+}
+.bar-chart-title { font-weight: 700; font-size: 14px; margin-bottom: 10px; color: var(--text); }
+.bar-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+  font-size: 13px;
+}
+.bar-label { width: 220px; flex-shrink: 0; font-weight: 600; }
+.bar-track {
+  flex: 1;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  height: 18px;
+  overflow: hidden;
+}
+.bar-fill { height: 100%; border-radius: 5px; background: var(--blue); }
+.bar-fill.red { background: var(--red); }
+.bar-fill.amber { background: var(--amber); }
+.bar-fill.green { background: var(--green); }
+.bar-val { width: 95px; flex-shrink: 0; font-weight: 700; font-size: 12.5px; color: var(--text); }
+
+/* SVG Card */
+.svg-card {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px 16px;
+  margin: 12px 0 16px;
+  page-break-inside: avoid;
+}
+.svg-title { font-weight: 700; font-size: 14px; margin-bottom: 8px; color: var(--text); }
+.svg-card svg { width: 100%; max-width: 680px; height: auto; display: block; margin: 0 auto; }
+.svg-caption { font-size: 12.5px; color: var(--text-muted); margin-top: 8px; text-align: center; }
+
+/* Feynman Box */
+.feynman-box {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--green);
+  border-radius: 9px;
+  padding: 14px 16px;
+  margin-top: 18px;
+  page-break-inside: avoid;
+}
+.feynman-title { font-weight: 700; font-size: 14.5px; color: var(--green); margin-bottom: 8px; }
+.feynman-box details {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  padding: 8px 12px;
+  margin-bottom: 8px;
+}
+.feynman-box summary { font-weight: 600; cursor: pointer; font-size: 13.8px; }
+.feynman-ans { margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--border); font-size: 13.5px; color: var(--text); }
+
+/* Cloze Styling */
+b.clz { color: var(--blue); font-weight: 700; }
+.cloze {
+  display: inline-block;
+  background: var(--cloze-bg);
+  border-bottom: 2px solid var(--cloze-border);
+  color: transparent;
+  padding: 0 6px;
+  border-radius: 4px;
+  cursor: pointer;
+  user-select: none;
+  transition: all 0.15s;
+  font-weight: 700;
+}
+.cloze:hover { opacity: 0.85; }
+.cloze.revealed {
+  color: var(--blue);
+  background: var(--blue-soft);
+}
+
+/* Subbar for Tab 2 & Tab 3 */
+.subbar {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px 16px;
+  margin-bottom: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  box-shadow: var(--sheet-shadow);
+}
+.subbar-group { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.sub-btn {
+  background: var(--surface-alt);
+  color: var(--text);
+  border: 1px solid var(--border);
+  padding: 6px 12px;
+  border-radius: 7px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.sub-btn:hover { border-color: var(--blue); color: var(--blue); }
+.sub-btn.active { background: var(--blue); color: #fff; border-color: var(--blue); }
+
+.progress-wrap {
+  width: 180px;
+  height: 10px;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background: var(--green);
+  transition: width 0.2s;
+}
+.ch-cloze-tools { display: flex; gap: 6px; }
+.ch-mini-btn {
+  background: rgba(255,255,255,0.16);
+  color: #fff;
+  border: 1px solid rgba(255,255,255,0.3);
+  border-radius: 6px;
+  padding: 3px 9px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.ch-mini-btn:hover { background: rgba(255,255,255,0.28); }
+
+/* Tab 3 Sheet Panel & If-Then Table */
+.sheet-panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 18px 20px;
+  box-shadow: var(--sheet-shadow);
+}
+.star-btn {
+  background: none;
+  border: none;
+  font-size: 20px;
+  cursor: pointer;
+  padding: 4px 10px;
+  color: var(--border-strong);
+  line-height: 1;
+}
+.star-btn.starred { color: #eab308; }
+.then-cell { cursor: pointer; transition: background 0.15s; }
+.then-cell.masked {
+  color: transparent !important;
+  background: var(--cloze-bg) !important;
+  user-select: none;
+}
+.then-cell.masked .trap-badge { opacity: 0; }
+.trap-badge {
+  display: inline-block;
+  background: var(--red-soft);
+  color: var(--red);
+  border: 1px solid var(--red);
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 1px 7px;
+  border-radius: 999px;
+  margin-left: 6px;
+  margin-top: 3px;
+}
+
+/* Search Highlight */
+mark.search-hl { background: var(--mark-bg); color: var(--text); padding: 0 2px; border-radius: 3px; }
+
+/* Floating Quick-Jump Nav */
+.float-nav {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 900;
+  background: var(--navy);
+  padding: 6px 8px;
+  border-radius: 999px;
+  display: flex;
+  gap: 5px;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.28);
+}
+.float-nav button {
+  background: rgba(255,255,255,0.14);
+  color: #fff;
+  border: none;
+  border-radius: 999px;
+  padding: 5px 10px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.float-nav button:hover { background: #3b82f6; }
+
+@media (max-width: 640px) {
+  .chapter-section { padding: 14px 14px 18px; }
+  .bar-label { width: 130px; font-size: 12px; }
+  .search-input { width: 130px; }
+}
+
+/* Print Mode: Active Tab Only, Light Mode Forced */
+@media print {
+  body, body.dark-mode {
+    --bg: #ffffff;
+    --surface: #ffffff;
+    --surface-alt: #f8fafc;
+    --border: #cbd5e1;
+    --text: #0f172a;
+    --text-muted: #475569;
+    --navy: #0f2942;
+    --blue: #1d4ed8;
+    --blue-soft: #eff6ff;
+    --red: #b91c1c;
+    --red-soft: #fef2f2;
+    --amber: #b45309;
+    --amber-soft: #fffbeb;
+    --green: #15803d;
+    --green-soft: #f0fdf4;
+    --purple: #6d28d9;
+    --purple-soft: #f5f3ff;
+    background: #fff !important;
+    color: #0f172a !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  .toolbar, .subbar, .toc-grid, .float-nav, .ch-cloze-tools, .tab-pane:not(.active) {
+    display: none !important;
+  }
+  .container { max-width: 100%; padding: 0; }
+  .chapter-section, .sheet-panel, .doc-header {
+    box-shadow: none !important;
+    border: none !important;
+    padding: 8px 0 !important;
+  }
+  .cloze:not(.revealed) {
+    background: transparent !important;
+    border-bottom: 1.5px solid #334155 !important;
+    color: transparent !important;
+  }
+  tr { page-break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <div class="tab-group">
+    <button class="tab-btn active" data-tab="tab1">1. 마스터 정리 노트</button>
+    <button class="tab-btn" data-tab="tab2">2. 빈칸 인출 (Cloze)</button>
+    <button class="tab-btn" data-tab="tab3">3. If-Then 원포인트</button>
+  </div>
+  <div class="tool-controls">
+    <div class="search-wrap">
+      <input type="text" id="searchInput" class="search-input" placeholder="실시간 검색...">
+      <span id="searchCount" class="search-count"></span>
+    </div>
+    <select id="fontSelect" class="ctrl-select" title="글꼴 선택">
+      <option value="'Pretendard', sans-serif">Pretendard</option>
+      <option value="'Noto Sans KR', sans-serif">Noto Sans KR</option>
+      <option value="'Noto Serif KR', serif">Noto Serif KR</option>
+      <option value="'Nanum Myeongjo', serif">나눔명조</option>
+    </select>
+    <button id="darkToggle" class="ctrl-btn" title="다크 모드 전환">🌙</button>
+    <button id="printBtn" class="ctrl-btn" onclick="window.print()">🖨️ PDF 인쇄</button>
+  </div>
+</div>
+
+<div class="container">
+  <div class="doc-header">
+    <h1>12/22 내분비대사학 하루통합 정리 (1~4교시)</h1>
+    <div class="doc-meta">
+      범위: 1교시 당뇨병의 병인 · 2교시 당뇨병 진단/GDM 및 부신 기초 · 3교시 당뇨 급성합병증(DKA/HHS) 및 만성총론 · 4교시 당뇨 만성합병증 강론<br>
+      ※ 12월 22일 1~4교시 STT 본문 100% 기반 정제본 (일일 통합본)
+    </div>
+  </div>
+
+  <!-- TAB 1: VISUALIZED MASTER NOTES -->
+  <div id="tab1" class="tab-pane active">
+    <div class="toc-grid">
+      <a class="toc-card" href="#ch01">
+        <div class="toc-ch">CH 01 · 1교시</div>
+        <div class="toc-title">당뇨병의 병인 (T1DM·T2DM·특수형)</div>
+      </a>
+      <a class="toc-card" href="#ch02">
+        <div class="toc-ch">CH 02 · 2교시</div>
+        <div class="toc-title">당뇨병 진단·GDM 및 부신 질환 기초</div>
+      </a>
+      <a class="toc-card" href="#ch03">
+        <div class="toc-ch">CH 03 · 3교시</div>
+        <div class="toc-title">급성 합병증(DKA/HHS) &amp; 만성 총론</div>
+      </a>
+      <a class="toc-card" href="#ch04">
+        <div class="toc-ch">CH 04 · 4교시</div>
+        <div class="toc-title">만성 합병증 강론 (망막·신장·신경·당뇨발)</div>
+      </a>
+    </div>
+
+    <!-- ==================== CH 01 ==================== -->
+    <section class="chapter-section" data-sec="ch01">
+      <div class="chapter-banner" id="ch01">
+        <h2>CH 01 [1교시] 당뇨병의 병인 (Pathogenesis of Diabetes Mellitus)</h2>
+        <span class="ch-tag">1교시</span>
+      </div>
+
+      <div class="tip-box">
+        <span class="box-title">📌 1교시 학습 전략 및 기초 생리 복습 포인트</span>
+        병태생리 이해는 다음 시간(당뇨병 치료)의 약물 기전(인슐린 분비·말초 이용·간 포도당 생성 억제)과 직결됩니다.<br>
+        기초 생리 복습 권고: <b class="clz">제1상 인슐린 분비(First-phase insulin secretion)</b>, <b class="clz">ATP-민감성 칼륨 통로(ATP-sensitive K+ channel)</b>, 칼슘(Ca²⁺) 유입 기전.
+      </div>
+
+      <h3>1-1. 제1형 당뇨병 (Type 1 DM)</h3>
+      <ul>
+        <li>단일 유전자 질환(Monogenic DM)을 제외하면 유전적 소인 + 환경적 유발 인자 + 면역학적 기전이 복합 작용하는 다인자성(Multifactorial) 질환입니다.<br>
+            핵심 기전은 <b class="clz">면역 매개 베타세포 파괴(Immune-mediated beta-cell destruction)</b>에 의한 <b class="clz">절대적 인슐린 결핍</b>입니다.</li>
+        <li><span class="badge badge-emph">강조</span> 급격히 한계점에 도달해 응급실로 내원하며 <b class="clz">당뇨병성 케톤산증(DKA)</b>으로 첫 진단되는 비율이 <b class="clz">25~50%</b>에 달합니다.<br>
+            무증상 선별검사나 우연히 발견되는 경우가 많은 제2형 당뇨병과 뚜렷하게 대조됩니다.</li>
+        <li><span class="badge badge-emph">강조</span> 전통적으로 30세 이전(사춘기 전후)에 호발하지만, <b class="clz">70세 초고령을 포함한 모든 연령대</b>에서 발병할 수 있습니다.<br>
+            반대로 최근에는 비만 유행으로 소아과에서도 제2형 당뇨병이 증가하는 추세입니다.</li>
+        <li>유전적 소인(Polygenic): <b class="clz">HLA 영역</b>이 유전적 위험의 <b class="clz">약 50%</b>를 설명하며, 대표적 하플로타입은 <b class="clz">DR3/DQ2</b>, <b class="clz">DR4/DQ8</b>입니다.<br>
+            <span class="badge badge-emph">강조</span> 해당 하플로타입을 보유했다고 해서 반드시 발병하는 것은 아닙니다(인과관계 ≠ 관련성).<br>
+            GWAS 관련 유전자: <b class="clz">INS(Insulin)</b>, <b class="clz">CTLA-4</b> 등이 관련성으로 보고되었습니다.</li>
+        <li>환경적 유발 인자: 바이러스 감염, 우유 단백질(Bovine milk protein), 비타민 D 결핍(북유럽 연구), 환경 독소, 장내 미생물(Microbiome) 등이 의심됩니다.<br>
+            아직 특정 단일 환경 인자를 통제해 발병을 완전히 예방하는 방법은 확립되지 않았습니다.</li>
+      </ul>
+
+      <div class="flow-linear">
+        <div class="flow-step">
+          <div class="flow-badge">STEP 1</div><br>
+          췌도(Islet) 내 경미한 <b class="clz">림프구 침윤</b>
+        </div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step">
+          <div class="flow-badge">STEP 2</div><br>
+          <b class="clz">CD8+ T cell</b>이 베타세포 직접 파괴
+        </div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step">
+          <div class="flow-badge">STEP 3</div><br>
+          사이토카인(<b class="clz">TNF-α, IFN-γ, IL-1</b>) 참여
+        </div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step">
+          <div class="flow-badge">STEP 4</div><br>
+          혈중 자가항체(<b class="clz">Anti-GAD, IA-2</b>) 형성 (신환 <b class="clz">85%</b> 양성)
+        </div>
+      </div>
+
+      <div class="svg-card">
+        <div class="svg-title">📈 제1형 당뇨병 자연 경과 (Stage 1 → 2 → 3) 및 Teplizumab 개입 시점</div>
+        <svg viewBox="0 0 640 240" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <marker id="arr1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--svg-axis)"/>
+            </marker>
+          </defs>
+          <!-- Grid -->
+          <line x1="65" y1="30" x2="65" y2="195" stroke="var(--svg-axis)" stroke-width="2"/>
+          <line x1="65" y1="195" x2="600" y2="195" stroke="var(--svg-axis)" stroke-width="2" marker-end="url(#arr1)"/>
+          <line x1="65" y1="145" x2="590" y2="145" stroke="var(--svg-grid)" stroke-width="1.2" stroke-dasharray="5,4"/>
+          <!-- Stages shade -->
+          <rect x="190" y="32" width="120" height="163" fill="var(--svg-shade)"/>
+          <rect x="310" y="32" width="120" height="163" fill="rgba(245,158,11,0.14)"/>
+          <rect x="430" y="32" width="155" height="163" fill="rgba(239,68,68,0.12)"/>
+          <!-- Curve -->
+          <path d="M 70 50 L 185 50 C 240 52, 280 75, 310 95 C 350 120, 400 138, 430 145 C 470 162, 520 182, 575 188" fill="none" stroke="var(--svg-curve1)" stroke-width="3.2"/>
+          <!-- Trigger -->
+          <line x1="185" y1="32" x2="185" y2="195" stroke="var(--svg-curve2)" stroke-width="1.5" stroke-dasharray="3,3"/>
+          <text x="128" y="42" fill="var(--svg-axis)" font-size="11" font-weight="700" text-anchor="middle">유전적 소인(HLA)</text>
+          <text x="185" y="24" fill="var(--svg-curve2)" font-size="11" font-weight="700" text-anchor="middle">면역 트리거</text>
+          <!-- Stage Labels -->
+          <text x="250" y="48" fill="var(--svg-curve1)" font-size="12" font-weight="700" text-anchor="middle">Stage 1</text>
+          <text x="250" y="63" fill="var(--svg-axis)" font-size="10.5" text-anchor="middle">자가항체(+), 정상혈당</text>
+          <text x="370" y="48" fill="var(--amber)" font-size="12" font-weight="700" text-anchor="middle">Stage 2</text>
+          <text x="370" y="63" fill="var(--svg-axis)" font-size="10.5" text-anchor="middle">자가항체(+), IGT/혈당이상</text>
+          <text x="505" y="48" fill="var(--svg-curve2)" font-size="12" font-weight="700" text-anchor="middle">Stage 3</text>
+          <text x="505" y="63" fill="var(--svg-axis)" font-size="10.5" text-anchor="middle">현성 당뇨병(Overt DM)</text>
+          <!-- Threshold -->
+          <text x="588" y="140" fill="var(--svg-curve2)" font-size="10.5" font-weight="700" text-anchor="end">임상 증상 한계점</text>
+          <!-- Teplizumab arrow -->
+          <rect x="330" y="102" width="136" height="28" rx="6" fill="var(--green)" opacity="0.92"/>
+          <text x="398" y="120" fill="#ffffff" font-size="11" font-weight="700" text-anchor="middle">Teplizumab (진행 지연)</text>
+          <!-- Axes Labels -->
+          <text x="24" y="115" fill="var(--svg-axis)" font-size="11.5" font-weight="700" transform="rotate(-90, 24, 115)" text-anchor="middle">베타세포 질량</text>
+          <text x="330" y="220" fill="var(--svg-axis)" font-size="12" font-weight="700" text-anchor="middle">시간 (Time) — 발병 수년 전부터 First-phase 분비 저하, 1~2년 전 급속 진행</text>
+        </svg>
+        <div class="svg-caption"><span class="badge badge-emph">강조</span> <b class="clz">Teplizumab</b>은 완치제가 아니라 Stage 2 → Stage 3 진행을 지연(Delay)시키는 최초의 병인 특이적 약물입니다.</div>
+      </div>
+
+      <h3>1-2. 제2형 당뇨병 (Type 2 DM) 병태생리 및 예방</h3>
+      <ul>
+        <li>핵심 2축: <b class="clz">인슐린 저항성(Insulin resistance)</b> 단독이 아니라 <b class="clz">상대적 베타세포 기능 장애(Beta-cell dysfunction)</b>가 함께 관여합니다.<br>
+            고혈당 3대 기전: ① 인슐린 분비 장애, ② 말초(근육·지방) 포도당 이용 감소, ③ 간 포도당 생성 증가 (+ 비정상 지질 대사, 저등급 전신 염증).</li>
+        <li>비만 특성: 피하지방보다 <b class="clz">내장/복부 비만(Visceral/Abdominal obesity)</b>이 인슐린 저항성과 강하게 연관됩니다.<br>
+            유전적 소인: 부모 모두 T2DM 시 자녀 발병 위험 <b class="clz">약 70%</b>이며, 1촌 가족은 현성 당뇨병 전에도 이미 골격근 포도당 이용률이 감소해 있습니다.</li>
+        <li><span class="badge badge-emph">강조</span> 진단(Presentation) 시점에 이미 베타세포 기능의 <b class="clz">약 50%</b>가 감소한 상태입니다.<br>
+            따라서 전당뇨병(IFG, IGT) 단계부터 <b class="clz">조기 중재(Early intervention)</b>가 필수적입니다.<br>
+            <b class="clz">DPP(Diabetes Prevention Program)</b> 연구에서 식사·운동 등 생활습관 중재만으로 T2DM 발생 위험이 크게 감소했으며, 약물로는 <b class="clz">Metformin</b>과 <b class="clz">GLP-1 agonist</b>가 발병 지연 효과를 입증했습니다.</li>
+      </ul>
+
+      <div class="bar-chart">
+        <div class="bar-chart-title">📊 1교시 핵심 역학·병태생리 수치 비교</div>
+        <div class="bar-row">
+          <div class="bar-label">신환 T1DM 자가항체 양성률</div>
+          <div class="bar-track"><div class="bar-fill green" style="width:85%"></div></div>
+          <div class="bar-val">약 85%</div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-label">부모 모두 T2DM 시 자녀 위험</div>
+          <div class="bar-track"><div class="bar-fill red" style="width:70%"></div></div>
+          <div class="bar-val">약 70%</div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-label">T1DM 유전 위험 중 HLA 기여</div>
+          <div class="bar-track"><div class="bar-fill" style="width:50%"></div></div>
+          <div class="bar-val">약 50%</div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-label">T2DM 진단 시 베타세포 감소</div>
+          <div class="bar-track"><div class="bar-fill amber" style="width:50%"></div></div>
+          <div class="bar-val">약 50%</div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-label">T1DM 첫 진단 시 DKA 발현</div>
+          <div class="bar-track"><div class="bar-fill red" style="width:38%"></div></div>
+          <div class="bar-val">25~50%</div>
+        </div>
+      </div>
+
+      <div class="card-grid">
+        <div class="info-card">
+          <div class="info-card-title">💪 골격근 (Skeletal Muscle)</div>
+          인슐린 수용체 및 <b class="clz">티로신 키나아제(Tyrosine kinase)</b> 활성 저하.<br>
+          수용체 후 결함(Post-receptor defect) → 지질 축적 및 미토콘드리아 <b class="clz">산화적 인산화 장애</b> → 저항성 악화.
+        </div>
+        <div class="info-card">
+          <div class="info-card-title">🧈 지방 &amp; 이상지질혈증</div>
+          내장지방 유래 <b class="clz">유리지방산(FFA)</b> 간 유입 증가.<br>
+          간 <b class="clz">VLDL 합성 촉진</b> → T2DM 특이 이상지질혈증(<b class="clz">TG ↑, HDL ↓</b>).
+        </div>
+        <div class="info-card">
+          <div class="info-card-title">🧬 췌장 베타세포 (Beta-cell)</div>
+          초기 과분비 보상 → 소진(Burnout) → 식후 고혈당 선행 → 공복 고혈당.<br>
+          <b class="clz">Glucotoxicity</b>(고혈당), <b class="clz">Lipotoxicity</b>(FFA), 장기 <b class="clz">아밀린(Amylin)</b> 침착 → 베타세포 부전 심화.
+        </div>
+        <div class="info-card">
+          <div class="info-card-title">🫀 간 (Liver)</div>
+          간 인슐린 저항성 → <b class="clz">포도당 신생합성(Gluconeogenesis) 억제 실패</b>.<br>
+          <b class="clz">글루카곤(Glucagon)</b> 상승 동반 → <b class="clz">아침 공복 고혈당</b> 유발.
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>인종 / 아형</th>
+              <th>우세 병태생리 및 임상 특징</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><b>라틴계</b></td>
+              <td><b class="clz">인슐린 저항성</b>이 상대적으로 두드러짐.</td>
+            </tr>
+            <tr>
+              <td><b>동아시아인(한국인 포함)·남아시아인</b></td>
+              <td>베타세포 질량이 작아 <b class="clz">베타세포 기능 장애(Beta-cell dysfunction)</b>가 우세함.</td>
+            </tr>
+            <tr>
+              <td><b>아프리카계 미국인</b></td>
+              <td><b class="clz">비케톤성 고삼투압(Nonketotic hyperosmolar)</b> 발현에 더 취약함.</td>
+            </tr>
+            <tr>
+              <td><b>T2DM 아형 이질성</b></td>
+              <td>Ketosis-prone T2DM, Ketosis-resistant DM 등 다양하므로 환자별 맞춤 접근 필요.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>1-3. 인슐린 저항성 증후군 및 기타 특수 당뇨병</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>질환 / 분류</th>
+              <th>핵심 기전 및 임상 포인트</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><b>중증 인슐린 저항성 증후군 (Type A/B)</b></td>
+              <td>특징적 피부 소견: 벨벳 양상의 검고 두꺼운 피부 변화인 <b class="clz">흑색가시세포증(Acanthosis nigricans)</b>.</td>
+            </tr>
+            <tr>
+              <td><b>다낭성 난소 증후군 (PCOS)</b></td>
+              <td><span class="badge badge-emph">강조</span> 기저에 <b class="clz">인슐린 저항성</b>을 공유하여 T2DM 위험 증가 → 내분비내과적 치료 접근 필요.</td>
+            </tr>
+            <tr>
+              <td><b>지방이상증 (Lipodystrophy)</b></td>
+              <td><span class="badge badge-emph">강조</span> 유전·약물로 지방이 부적절/선택적 결핍.<br>
+                  지방은 인슐린 매개 <b class="clz">포도당 처리(Glucose disposal)</b> 주요 장기이므로 결핍 시 오히려 <b class="clz">심한 인슐린 저항성</b> 발생.</td>
+            </tr>
+            <tr>
+              <td><b>MODY (단일 유전자 당뇨병)</b></td>
+              <td>단일 유전자(Monogenic) 결함으로 일반 당뇨와 표현형이 다름.<br>
+                  결함 부위에 따라 <b class="clz">설포닐유레아(Sulfonylurea)</b>를 조기 투여하는 아형 존재.</td>
+            </tr>
+            <tr>
+              <td><b>외분비 췌장 질환 &amp; 약물 유발</b></td>
+              <td>췌장 절제술(Pancreatectomy) 등.<br>
+                  암 면역치료제인 <b class="clz">면역관문억제제(ICI)</b> 유발 당뇨병 주의.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="feynman-box">
+        <div class="feynman-title">🗣️ 30초 구술 인출 (Feynman Check - CH 01)</div>
+        <details>
+          <summary>Q1. 제1형 당뇨병 Stage 1, 2, 3의 차이와 Teplizumab의 임상적 의의를 설명하시오.</summary>
+          <div class="feynman-ans">Stage 1은 자가항체 양성이면서 정상 혈당, Stage 2는 자가항체 양성과 함께 혈당 이상(IGT) 동반, Stage 3는 현성 당뇨병이다.<br>Teplizumab은 최초의 병인 특이적 약물로 Stage 2에서 Stage 3로의 진행을 지연(Delay)시켜 인슐린 주사 시작 시기를 늦추는 의의를 갖는다.</div>
+        </details>
+        <details>
+          <summary>Q2. 제2형 당뇨병에서 고혈당과 내장 비만이 베타세포 부전 및 이상지질혈증을 악화시키는 기전은?</summary>
+          <div class="feynman-ans">내장지방 유래 FFA는 간 VLDL 합성을 촉진해 TG 상승·HDL 감소를 유발하고 베타세포에 Lipotoxicity를 일으킨다.<br>동시에 만성 고혈당은 Glucotoxicity를 유발하며, 장기적 아밀린(Amylin) 침착과 함께 베타세포 부전을 심화시킨다.</div>
+        </details>
+        <details>
+          <summary>Q3. 지방이상증(Lipodystrophy) 환자에서 체지방이 매우 적은데도 심한 인슐린 저항성이 생기는 이유는?</summary>
+          <div class="feynman-ans">지방 조직은 근육과 함께 인슐린 매개 포도당 처리(Glucose disposal)를 담당하는 주요 장기이기 때문이다.<br>따라서 지방이 부적절하거나 선택적으로 결핍되면 포도당 처리 장기가 부족해져 오히려 심한 인슐린 저항성이 발생한다.</div>
+        </details>
+      </div>
+    </section>
+
+    <!-- ==================== CH 02 ==================== -->
+    <section class="chapter-section" data-sec="ch02">
+      <div class="chapter-banner" id="ch02">
+        <h2>CH 02 [2교시] 당뇨병 진단·임신성 당뇨병(GDM) 및 부신 질환 기초</h2>
+        <span class="ch-tag">2교시</span>
+      </div>
+
+      <div class="alert-box">
+        <span class="box-title">🚨 2교시 시험 출제 포인트 및 예고</span>
+        정상 / 전단계 / 당뇨병 수치 기준과 임신성 당뇨병(GDM) 1·2단계 진단 수치는 반드시 암기해 증례 판단이 가능해야 합니다.<br>
+        내일 수업할 부신 4대 질환(쿠싱 증후군, 고알도스테론혈증, 부신피질 기능저하증, 부신 우연종)은 각각의 진단 알고리즘을 안 보고 그릴 정도로 숙지해야 합니다.<br>
+        [출제 제외 참고] 부신 스테로이드 합성 효소 전체 암기 불필요; 11β-HSD2 도식은 검사 결과 이해용.
+      </div>
+
+      <h3>2-1. 고혈당 추가 기전 및 일반 당뇨병 진단 기준</h3>
+      <ul>
+        <li>인슐린 분비·저항성 외 고혈당 유발 추가 기전(8개 → 최근 12개 확장): <b class="clz">인크레틴(Incretin) 효과 감소</b>, 간 당신생 증가, <b class="clz">신장 포도당 재흡수 증가</b> → 이를 차단하는 인크레틴 계열 및 신장 재흡수 억제제 개발.</li>
+        <li>전형적 증상: 다음, 다뇨, 체중 감소 (+ 부차적 피로, 감염).<br>
+            초기에는 무증상인 경우가 많습니다.</li>
+        <li><span class="badge badge-emph">강조</span> 진단 기준의 역학적 근거: <b class="clz">당뇨병성 망막병증(Diabetic retinopathy)</b> 발생이 급격히 증가하는 혈당 역치(공복 126 mg/dL, HbA1c 6.5%).</li>
+      </ul>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>구분</th>
+              <th>8시간 공복 혈당 (FPG)</th>
+              <th>75g OGTT 2시간 혈당</th>
+              <th>당화혈색소 (HbA1c)</th>
+              <th>임상적 의의 및 비고</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="cell-normal"><b>정상 (Normal)</b></td>
+              <td class="cell-normal"><b class="clz">&lt; 100 mg/dL</b> (미만)</td>
+              <td class="cell-normal"><b class="clz">&lt; 140 mg/dL</b> (미만)</td>
+              <td class="cell-normal"><b class="clz">≤ 5.6%</b> (이하)</td>
+              <td>미만(&lt;)과 이하(≤) 경계값 주의.</td>
+            </tr>
+            <tr>
+              <td class="cell-primary"><b>당뇨병 전단계<br>(Prediabetes)</b></td>
+              <td class="cell-primary"><b class="clz">100~125 mg/dL</b> (IFG)</td>
+              <td class="cell-primary"><b class="clz">140~199 mg/dL</b> (IGT)</td>
+              <td class="cell-primary"><b class="clz">5.7~6.4%</b></td>
+              <td><span class="badge badge-emph">강조</span> <b class="clz">T2DM 고위험군 + 대혈관 질환 고위험군</b>.<br>IFG·IGT 단독 또는 동반 모두 해당.</td>
+            </tr>
+            <tr>
+              <td class="cell-trap"><b>당뇨병 (DM)</b></td>
+              <td class="cell-trap"><b class="clz">≥ 126 mg/dL</b></td>
+              <td class="cell-trap"><b class="clz">≥ 200 mg/dL</b></td>
+              <td class="cell-trap"><b class="clz">≥ 6.5%</b></td>
+              <td>+ 4번째 기준: 전형적 증상 + <b class="clz">무작위 혈당 ≥ 200 mg/dL</b>.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="flow-tree">
+        <div class="tree-root">일반 성인 당뇨병 진단 확정 분기 알고리즘</div>
+        <div class="tree-stem"></div>
+        <div class="tree-branches cols-3">
+          <div class="tree-branch">
+            <span class="tree-cond cond-warn">분기 1: 전형적 증상(+)</span>
+            <ul class="tree-sublist">
+              <li>다뇨·다음·체중감소 동반</li>
+              <li>무작위 혈당 <b class="clz">≥ 200 mg/dL</b></li>
+              <li>→ <b>즉시 당뇨병 확진</b> (OGTT 불필요)</li>
+            </ul>
+          </div>
+          <div class="tree-branch">
+            <span class="tree-cond cond-ok">분기 2: 무증상 + 동시 2개 양성</span>
+            <ul class="tree-sublist">
+              <li>예: FPG 140 + HbA1c 7.6%</li>
+              <li>두 기준 모두 동시 충족</li>
+              <li>→ <b class="clz">재검 없이 즉시 확진</b></li>
+            </ul>
+          </div>
+          <div class="tree-branch">
+            <span class="tree-cond cond-purple">분기 3: 무증상 + 단일 양성(불일치)</span>
+            <ul class="tree-sublist">
+              <li>예: HbA1c 6.7% + FPG 110</li>
+              <li>검사 결과가 서로 불일치</li>
+              <li>→ <b class="clz">서로 다른 날 검사 반복</b> 확인</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>검사 항목</th>
+              <th>장점 및 특징</th>
+              <th>단점 및 오류 주의 포인트</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><b>공복 혈당 (FPG)</b></td>
+              <td>8시간 금식 후 측정; 편리하고 재현성·신뢰도 높음.</td>
+              <td>소량의 인슐린으로도 공복은 어느 정도 조절되므로 <b class="clz">식후 혈당이 먼저 상승</b>함.</td>
+            </tr>
+            <tr>
+              <td><b>75g OGTT</b></td>
+              <td>정확도 매우 높음(공복·HbA1c 애매한 환자, GDM 적응).</td>
+              <td>특이도 낮음, 2시간 대기·3일 식사 준비·메스꺼움 등 번거로워 기본 검사 비추천.</td>
+            </tr>
+            <tr>
+              <td><b>당화혈색소 (HbA1c)</b></td>
+              <td>최근 2~3개월 평균 혈당 반영, 편리함.</td>
+              <td><span class="badge badge-emph">강조</span> 발병 초기 정상 가능.<br>
+                  <b class="clz">용혈(Hemolysis)</b> → 위음성(낮게 나옴).<br>
+                  <b class="clz">비타민 B12 결핍</b> → 위양성(높게 나옴).</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>2-2. 임신성 당뇨병 (Gestational Diabetes Mellitus, GDM)</h3>
+      <ul>
+        <li>임신 첫 방문(예: 임신 8주)에서 일반 당뇨병 기준을 만족하면 GDM이 아니라 <b class="clz">기존 당뇨병 환자의 임신(Overt DM)</b>입니다.<br>
+            <span class="badge badge-emph">강조</span> <b class="clz">임신 24~28주</b> 사이에 처음 진단되는 경우가 임신성 당뇨병(GDM)입니다.</li>
+        <li>거대아(Macrosomia) 및 산후 합병증 예방을 위해 매우 엄격한 기준을 적용하며, 약물 치료 시 <b class="clz">인슐린</b>을 사용합니다.<br>
+            <span class="badge badge-emph">강조</span> <b class="clz">HbA1c는 GDM 진단에 사용하지 않으며</b>(대부분 6.5% 미만 정상), 오직 경구 당부하 검사로만 진단합니다.</li>
+      </ul>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>진단법</th>
+              <th>검사 절차</th>
+              <th>진단 기준 수치 (Cut-off)</th>
+              <th>충족 조건</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><b>1단계법 (One-step)</b><br>(내과 선호)</td>
+              <td>75g OGTT 단독 시행</td>
+              <td>공복 <b class="clz">≥ 92</b> / 1시간 <b class="clz">≥ 180</b> / 2시간 <b class="clz">≥ 153</b> mg/dL</td>
+              <td><b class="clz">1개 이상</b> 초과 시 GDM</td>
+            </tr>
+            <tr>
+              <td><b>2단계법 (Two-step)</b><br>(산부인과 선호)</td>
+              <td>① 50g 선별(1시간 ≥ 140, 고위험 ≥ 130)<br>② 양성 시 100g OGTT 시행</td>
+              <td>공복, 1시간, 2시간, 3시간 혈당 평가</td>
+              <td>4개 중 <b class="clz">2개 이상</b> 초과 시 GDM</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>2-3. 부신 질환 기초 생리 및 핵심 진단 검사</h3>
+      <ul>
+        <li>부신(Adrenal gland)은 양측 콩팥 위 피질(Cortex)과 수질(Medulla)로 나뉘며, 5대 질환은 쿠싱 증후군, 고알도스테론혈증, 갈색세포종(PPGL), 부신피질 기능저하증, 부신 우연종입니다.</li>
+        <li>Glucocorticoid: <b class="clz">Cortisol(활성형)</b> ↔ <b class="clz">Cortisone(비활성형)</b> (<b class="clz">11β-HSD type 2</b>가 불활성화).<br>
+            쿠싱 증후군 최다 원인은 <b class="clz">외인성 스테로이드(복용/관절주사)</b>이며, 내인성 대표 원인은 뇌하수체 전엽 ACTH 분비 종양인 <b class="clz">쿠싱병(Cushing's disease)</b>입니다.<br>
+            성인 부신 종괴 + 안드로겐 전구체 과다 시 <b class="clz">부신암(Adrenal cancer)</b>을 의심합니다.</li>
+        <li><span class="badge badge-emph">강조</span> <b class="clz">표준 ACTH 자극 검사</b> 정상 기준: 합성 ACTH 투여 후 코티졸이 기저치 대비 <b class="clz">+10 이상 상승</b> AND 최고치(<b class="clz">Peak ≥ 20</b>).<br>
+            상승 폭이 미미하고 Peak가 10 이하이면 부신피질 기능저하증을 의심합니다. (ITT는 저혈당 유발 후 Cortisol/GH 반응 평가이나 위험해 잘 안 함).</li>
+        <li><span class="badge badge-emph">강조</span> <b class="clz">알도스테론(Aldosterone)</b>은 ACTH(HPA 축)보다 자체적인 <b class="clz">RAAS</b>의 지배를 받으므로 뇌하수체 손상 시에도 비교적 정상 유지됩니다.<br>
+            신장에서 Na⁺·수분 재흡수(혈압 ↑) + K⁺ 배설(저칼륨혈증)을 담당하며, 원발성 알도스테론증에서는 <b class="clz">Aldosterone ↑, Renin ↓(억제)</b> → 2차성 고혈압 기본 선별 검사인 <b class="clz">ARR</b>이 상승합니다.</li>
+        <li>수용체 교차 결합: Cortisol과 Aldosterone은 같은 수용체에 동일 친화도로 결합하므로, 11β-HSD2 장애 또는 코티졸 극도 과다 시 알도스테론이 정상이어도 고혈압·저칼륨혈증이 나타날 수 있습니다.</li>
+      </ul>
+
+      <div class="svg-card">
+        <div class="svg-title">📈 Cortisol 일중 변동 (Circadian Rhythm): 정상 vs 쿠싱 증후군</div>
+        <svg viewBox="0 0 600 210" xmlns="http://www.w3.org/2000/svg">
+          <line x1="60" y1="25" x2="60" y2="170" stroke="var(--svg-axis)" stroke-width="2"/>
+          <line x1="60" y1="170" x2="560" y2="170" stroke="var(--svg-axis)" stroke-width="2"/>
+          <line x1="60" y1="100" x2="550" y2="100" stroke="var(--svg-grid)" stroke-dasharray="4,4"/>
+          <!-- Normal curve -->
+          <path d="M 80 55 C 140 50, 220 95, 320 135 C 400 155, 480 160, 540 158" fill="none" stroke="var(--svg-curve1)" stroke-width="3.2"/>
+          <!-- Cushing flat curve -->
+          <path d="M 80 48 C 180 46, 360 50, 540 52" fill="none" stroke="var(--svg-curve2)" stroke-width="3.2" stroke-dasharray="7,4"/>
+          <text x="430" y="42" fill="var(--svg-curve2)" font-size="11.5" font-weight="700">쿠싱 증후군 / 만성 스트레스 (Flat, 저녁에도 ↑)</text>
+          <text x="360" y="138" fill="var(--svg-curve1)" font-size="11.5" font-weight="700">정상 일중 변동 (아침 ≥5~15 → 저녁 하강)</text>
+          <text x="100" y="190" fill="var(--svg-axis)" font-size="11.5" font-weight="700" text-anchor="middle">아침 기상</text>
+          <text x="310" y="190" fill="var(--svg-axis)" font-size="11.5" font-weight="700" text-anchor="middle">오후</text>
+          <text x="510" y="190" fill="var(--svg-axis)" font-size="11.5" font-weight="700" text-anchor="middle">저녁 / 밤</text>
+          <text x="22" y="98" fill="var(--svg-axis)" font-size="11.5" font-weight="700" transform="rotate(-90, 22, 98)" text-anchor="middle">혈중 Cortisol</text>
+        </svg>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>상태 / 질환</th>
+              <th>저용량 덱사메타손 (Low-dose)</th>
+              <th>고용량 덱사메타손 (High-dose)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><b>정상인</b></td>
+              <td class="matrix-yes">억제됨 (+)</td>
+              <td class="matrix-yes">억제됨 (+)</td>
+            </tr>
+            <tr>
+              <td><b>뇌하수체 미세선종 (Microadenoma)</b></td>
+              <td class="matrix-no">억제 안 됨 (-)</td>
+              <td class="matrix-yes"><b class="clz">억제되는 경향 (+)</b></td>
+            </tr>
+            <tr>
+              <td><b>뇌하수체 거대선종 / 이소성 ACTH (폐암 등)</b></td>
+              <td class="matrix-no">억제 안 됨 (-)</td>
+              <td class="matrix-no"><b class="clz">억제 안 됨 (-)</b></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="feynman-box">
+        <div class="feynman-title">🗣️ 30초 구술 인출 (Feynman Check - CH 02)</div>
+        <details>
+          <summary>Q1. 무증상 당뇨병 진단 시 '단일 양성(불일치)'과 '동시 2개 양성'의 차이 및 HbA1c 오류 요인은?</summary>
+          <div class="feynman-ans">동시 2개 양성(예: FPG 140 + HbA1c 7.6%)은 재검 없이 즉시 확진하지만, 단일 양성·불일치는 서로 다른 날 검사를 반복한다.<br>HbA1c는 용혈 시 위음성(낮게), 비타민 B12 결핍 시 위양성(높게) 오류가 생길 수 있다.</div>
+        </details>
+        <details>
+          <summary>Q2. 임신성 당뇨병(GDM)에서 HbA1c를 쓰지 않는 이유와 1단계·2단계 진단 기준 차이는?</summary>
+          <div class="feynman-ans">HbA1c는 최근 2~3개월 혈당을 반영하므로 임신 24~28주에 새로 발생한 GDM에서는 대부분 정상으로 나와 진단에 쓰지 않는다.<br>1단계법(75g)은 92/180/153 중 1개 이상, 2단계법(50g→100g)은 4개 시점 중 2개 이상 초과 시 진단한다.</div>
+        </details>
+        <details>
+          <summary>Q3. 뇌하수체 손상 시 알도스테론이 유지되는 이유와 11β-HSD2 장애 시 저칼륨혈증이 생기는 기전은?</summary>
+          <div class="feynman-ans">알도스테론은 ACTH가 아닌 자체 RAAS로 조절되므로 HPA 축 손상 시에도 유지된다.<br>코티졸은 알도스테론과 동일 수용체에 같은 친화도로 결합하므로, 11β-HSD2 장애로 불활성화되지 못하면 고혈압과 저칼륨혈증을 유발한다.</div>
+        </details>
+      </div>
+    </section>
+
+    <!-- ==================== CH 03 ==================== -->
+    <section class="chapter-section" data-sec="ch03">
+      <div class="chapter-banner" id="ch03">
+        <h2>CH 03 [3교시] 급성 고혈당성 합병증(DKA/HHS) 및 만성 합병증 총론</h2>
+        <span class="ch-tag">3교시</span>
+      </div>
+
+      <h3>3-1. DKA vs HHS vs Euglycemic DKA 비교 및 케톤 측정 함정</h3>
+      <ul>
+        <li>공통 핵심 병태생리: 절대적/상대적 인슐린 결핍 + 길항 호르몬(<b class="clz">글루카곤, 카테콜아민, 코티졸, 성장호르몬</b>) 상승 → 간 포도당 생성 ↑ + 삼투성 이뇨(탈수).</li>
+        <li>연속선상 개념: DKA와 HHS는 완전히 분리되지 않으며, 교과서적으로 <b class="clz">약 1/3</b>의 환자에서 두 특징이 혼재되어 나타납니다.</li>
+        <li><span class="badge badge-emph">강조</span> 케톤 측정의 핵심 함정: DKA 확진·추적 최우선 지표는 혈중 <b class="clz">베타-하이드록시부티레이트(β-hydroxybutyrate)</b>입니다.<br>
+            소변 케톤 검사(아세토아세테이트 검출)는 초기에는 β-hydroxybutyrate로 빠르게 전환되어 <b class="clz">과소평가(Underestimation)</b>하고, 회복기에는 역전환되어 <b class="clz">과대평가(Overestimation)</b>합니다.</li>
+      </ul>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>항목</th>
+              <th>DKA (당뇨병성 케톤산증)</th>
+              <th>Euglycemic DKA</th>
+              <th>HHS (고삼투압성 고혈당 상태)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><b>주 호발군</b></td>
+              <td>주로 제1형 당뇨병 (일부 T2DM 가능)</td>
+              <td><b class="clz">SGLT2 억제제</b> 복용 T2DM</td>
+              <td>고령 제2형 당뇨병 (독거·치매 취약)</td>
+            </tr>
+            <tr>
+              <td><b>병태생리 핵심</b></td>
+              <td>절대적 인슐린 결핍 → Lipolysis → β-산화 → 케톤 대량 생성</td>
+              <td>신장 포도당·Na⁺ 배출 → 인슐린↓/글루카곤↑ + 케톤 재흡수↑</td>
+              <td>상대적 인슐린 결핍(케톤 억제 예비능 잔존) → 극심한 고삼투 탈수</td>
+            </tr>
+            <tr>
+              <td><b>혈당 / 산증 / 신기능</b></td>
+              <td>고혈당 + 케톤혈증 + <b class="clz">고음이온차 대사성 산증</b></td>
+              <td>혈당 정상 또는 <b class="clz">&lt; 250 mg/dL</b> + 케톤산증</td>
+              <td>극심한 고혈당 + 심한 탈수·<b class="clz">AKI</b> + 산증 미미(Trace)</td>
+            </tr>
+            <tr>
+              <td><b>임상 양상 / 유발인자</b></td>
+              <td>24시간 내 급속 발현(오심·구토·복통, Kussmaul 호흡, 아세톤 향); 인슐린 누락·감염</td>
+              <td>급성 질환·금식·음주·수술·대장내시경 시 악화</td>
+              <td>산증 없어 지연 내원·의식 저하; 패혈증·MI·뇌졸중·스테로이드</td>
+            </tr>
+            <tr>
+              <td><b>사망률</b></td>
+              <td class="cell-normal"><b class="clz">1% 미만</b> (조기 치료 시)</td>
+              <td>조기 인지·치료가 핵심</td>
+              <td class="cell-trap"><b class="clz">약 15%</b> 육박 (예후 불량)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="bar-chart">
+        <div class="bar-chart-title">📊 급성 고혈당성 합병증 사망률 비교</div>
+        <div class="bar-row">
+          <div class="bar-label">DKA (조기 진단·적절 치료 시)</div>
+          <div class="bar-track"><div class="bar-fill green" style="width:1%"></div></div>
+          <div class="bar-val">&lt; 1%</div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-label">HHS (고령·중증 유발인자 동반)</div>
+          <div class="bar-track"><div class="bar-fill red" style="width:15%"></div></div>
+          <div class="bar-val">약 15%</div>
+        </div>
+      </div>
+
+      <h3>3-2. DKA 및 HHS 치료 알고리즘 (Management Algorithm)</h3>
+      <div class="flow-linear">
+        <div class="flow-step">
+          <div class="flow-badge">수액 1단계</div><br>
+          초기 1~3시간: <b class="clz">0.9% NS 또는 Lactated Ringer's</b> 2~3 L<br>
+          (LR의 락테이트는 간에서 중탄산염 전환)
+        </div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step">
+          <div class="flow-badge">수액 2단계</div><br>
+          Cl⁻ 상승 방지 위해 <b class="clz">0.45% half-saline</b> 전환
+        </div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step">
+          <div class="flow-badge">수액 3단계</div><br>
+          혈당 <b class="clz">≈ 250 mg/dL</b> 도달 시<br>
+          인슐린 유지하며 <b class="clz">포도당 수액 추가</b>
+        </div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step">
+          <div class="flow-badge">호전 &amp; 전환</div><br>
+          케톤·pH 정상, <b class="clz">HCO₃⁻ ≥ 18</b><br>
+          IV → SC 전환 시 <b class="clz">2~4시간 Overlap</b>
+        </div>
+      </div>
+
+      <div class="flow-tree">
+        <div class="tree-root">DKA/HHS 핵심 치료 분기 규칙 (칼륨 · 중탄산염 · Euglycemic DKA)</div>
+        <div class="tree-stem"></div>
+        <div class="tree-branches cols-3">
+          <div class="tree-branch">
+            <span class="tree-cond cond-warn">혈청 K+ &lt; 3.3 mEq/L</span>
+            <ul class="tree-sublist">
+              <li><b class="clz">인슐린 투여 보류!</b></li>
+              <li>수액 + K+ 먼저 보충해 3.3 이상 교정 후 인슐린 시작</li>
+              <li>정상 범위여도 체내 고갈(산증 Shifting)이므로 적극 보충(HHS AKI 시 소변량·Cr 확인)</li>
+            </ul>
+          </div>
+          <div class="tree-branch">
+            <span class="tree-cond cond-purple">중탄산염 (Bicarbonate)</span>
+            <ul class="tree-sublist">
+              <li>일상 투여 금지(저칼륨혈증 악화·심근 수축능 저하)</li>
+              <li>오직 동맥혈 <b class="clz">pH &lt; 7.0</b> 매우 중증 산증에서만 선택적 단기 투여</li>
+            </ul>
+          </div>
+          <div class="tree-branch">
+            <span class="tree-cond cond-blue">Euglycemic DKA 치료</span>
+            <ul class="tree-sublist">
+              <li>치료 시작 시점부터 <b class="clz">포도당 + 등장성 수액 + 인슐린</b> 동시 투여</li>
+              <li>혈당이 아닌 <b>산증·케톤 호전</b>으로 경과 판단</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <ul>
+        <li>모니터링 간격: 혈당 매 <b class="clz">1~2시간</b>(보통 1시간), 전해질 매 <b class="clz">4시간</b>(24시간 동안), 활력징후·의식·I/O 감시 및 유발인자(ECG, X-ray, 혈액배양) 탐색.</li>
+        <li>HHS 치료 차이: 전체 수액 총량은 DKA보다 많으나 <b class="clz">뇌부종(Cerebral edema)</b> 예방을 위해 수일에 걸쳐 천천히 교정합니다.<br>
+            소아 DKA에서도 급속 수액 과교정 시 뇌부종을 각별히 주의해야 합니다(+ 정맥 혈전증, GI 출혈, ARDS).</li>
+      </ul>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>예방 교육 대상</th>
+              <th>아픈 날 / 금식 / 수술 시 약물 관리 원칙</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><b>제1형 당뇨병 (Sick day management)</b></td>
+              <td><span class="badge badge-emph">강조</span> <b class="clz">인슐린 중단 금지(용량 조절 유지)</b> + 혈당·가정용 케톤 시험지 자주 측정 + 수분 및 먹기 편한 탄수화물 섭취 + 구토/섭취 불가 시 즉시 병원.</td>
+            </tr>
+            <tr>
+              <td><b>SGLT2 억제제 복용 T2DM</b></td>
+              <td><span class="badge badge-emph">강조</span> 급성 질환, 장기간 금식, 식사 없는 음주, 전신마취 수술, 대장내시경 준비 시 <b class="clz">약물 미리 중단</b> (Euglycemic DKA 예방).</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>3-3. 당뇨병 만성 합병증 총론</h3>
+      <ul>
+        <li>미세혈관 합병증(눈·콩팥·신경): 고혈당과 직접 인과관계가 확립된 <b class="clz">당뇨병 특이적 합병증</b>.<br>
+            대혈관 합병증(관상동맥·뇌혈관·말초동맥·심부전[고혈당 자체 심근병증 포함]): 고혈당 + 고혈압 + 이상지질혈증 + 인슐린 저항성 복합 기여.<br>
+            기타 동반 질환: 자율신경병증, 피부 질환, 감염 취약성, 대사이상 지방간 질환(MASLD), 인지기능 저하·치매.</li>
+        <li><span class="badge badge-emph">강조</span> 제2형 당뇨병은 전단계부터 고혈당에 노출되어 <b class="clz">진단 시점에 이미 만성 합병증이 동반</b>되어 있을 수 있습니다.</li>
+        <li><span class="badge badge-emph">강조</span> DCCT(T1DM)·UKPDS(T2DM) 연구: 진단 초기 집중 혈당 조절이 10~20년 뒤까지 장기 합병증 예방 이득을 남기는 <b class="clz">유산 효과(Legacy effect) / 대사 기억(Metabolic memory)</b> 입증.</li>
+      </ul>
+
+      <div class="feynman-box">
+        <div class="feynman-title">🗣️ 30초 구술 인출 (Feynman Check - CH 03)</div>
+        <details>
+          <summary>Q1. 소변 케톤 검사가 DKA 초기에 과소평가, 회복기에 과대평가되는 이유는?</summary>
+          <div class="feynman-ans">소변 검사는 아세토아세테이트만 검출한다.<br>초기에는 아세토아세테이트가 β-hydroxybutyrate로 빠르게 전환되어 과소평가되고, 회복기에는 역전환되어 강양성으로 과대평가되므로 혈중 β-hydroxybutyrate가 가장 정확하다.</div>
+        </details>
+        <details>
+          <summary>Q2. DKA에서 K+ &lt; 3.3, 혈당 250 도달, IV→SC 전환 시 각각의 핵심 원칙을 말해보시오.</summary>
+          <div class="feynman-ans">K+ &lt; 3.3이면 인슐린을 보류하고 칼륨을 먼저 보충한다.<br>혈당 250 도달 시 산증 교정을 위해 인슐린을 유지하면서 포도당 수액을 추가한다.<br>IV→SC 전환 시에는 산증 재발 방지를 위해 2~4시간 중복 투여(Overlap)가 필수이다.</div>
+        </details>
+        <details>
+          <summary>Q3. 아픈 날 제1형 당뇨병의 인슐린 관리와 제2형 당뇨병의 SGLT2 억제제 관리의 차이는?</summary>
+          <div class="feynman-ans">T1DM은 절대적 인슐린 결핍이 DKA 원인이므로 아픈 날에도 인슐린을 중단하지 않고 유지해야 한다.<br>반면 SGLT2 억제제는 급성 질환·금식·수술·대장내시경 시 Euglycemic DKA 위험이 크므로 미리 중단해야 한다.</div>
+        </details>
+      </div>
+    </section>
+
+    <!-- ==================== CH 04 ==================== -->
+    <section class="chapter-section" data-sec="ch04">
+      <div class="chapter-banner" id="ch04">
+        <h2>CH 04 [4교시] 당뇨병 만성 합병증 강론 (망막·신장·신경·ASCVD·당뇨발)</h2>
+        <span class="ch-tag">4교시</span>
+      </div>
+
+      <div class="tip-box">
+        <span class="box-title">📌 4교시 공통 핵심 원칙 및 출제 제외 참고</span>
+        3대 미세혈관 합병증(망막·신장·신경) 공통 선별 시작 시점: <b class="clz">T1DM = 진단 후 5년</b> / <b class="clz">T2DM = 진단 시점부터</b> (이후 매년).<br>
+        [출제 제외 참고] 고혈당 세부 세포 내 경로(Polyol·PKC·AGE 등) 이름, 신경병증 대증 약물 세부 이름, UACR 단위 암기 불필요.
+      </div>
+
+      <h3>4-1. 당뇨병성 망막병증 (Diabetic Retinopathy)</h3>
+      <ul>
+        <li><span class="badge badge-emph">강조</span> 근로 연령대 성인 실명 1위 원인이며, 미세혈관 합병증 중 <b class="clz">가장 당뇨병 특이적</b>이고 유병 기간·고혈당 정도에 밀접히 비례합니다(4교시 형성평가 정답).</li>
+      </ul>
+
+      <div class="svg-card">
+        <div class="svg-title">📈 DCCT 연구: HbA1c 구간별·유병 기간별 당뇨병성 망막병증 진행 곡선</div>
+        <svg viewBox="0 0 600 215" xmlns="http://www.w3.org/2000/svg">
+          <line x1="60" y1="25" x2="60" y2="175" stroke="var(--svg-axis)" stroke-width="2"/>
+          <line x1="60" y1="175" x2="555" y2="175" stroke="var(--svg-axis)" stroke-width="2"/>
+          <line x1="60" y1="125" x2="550" y2="125" stroke="var(--svg-grid)" stroke-dasharray="4,4"/>
+          <line x1="60" y1="75" x2="550" y2="75" stroke="var(--svg-grid)" stroke-dasharray="4,4"/>
+          <!-- High HbA1c -->
+          <path d="M 65 172 C 150 165, 220 120, 310 55 C 360 32, 430 28, 530 26" fill="none" stroke="var(--svg-curve2)" stroke-width="3.2"/>
+          <!-- Mid HbA1c -->
+          <path d="M 65 173 C 190 170, 290 140, 410 95 C 460 76, 500 66, 530 60" fill="none" stroke="var(--amber)" stroke-width="3"/>
+          <!-- Low HbA1c -->
+          <path d="M 65 174 C 240 173, 380 162, 530 142" fill="none" stroke="var(--svg-curve3)" stroke-width="3"/>
+          <text x="355" y="42" fill="var(--svg-curve2)" font-size="11.5" font-weight="700">HbA1c 높음 (조기·급속 진행)</text>
+          <text x="425" y="92" fill="var(--amber)" font-size="11.5" font-weight="700">HbA1c 중등도</text>
+          <text x="425" y="142" fill="var(--svg-curve3)" font-size="11.5" font-weight="700">HbA1c 낮음 (진행 억제)</text>
+          <text x="310" y="200" fill="var(--svg-axis)" font-size="12" font-weight="700" text-anchor="middle">당뇨병 유병 기간 (Duration)</text>
+          <text x="22" y="100" fill="var(--svg-axis)" font-size="11.5" font-weight="700" transform="rotate(-90, 22, 100)" text-anchor="middle">망막병증 진행률</text>
+        </svg>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>단계 / 질환</th>
+              <th>핵심 병리 소견</th>
+              <th>증상 및 치료</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><b>비증식 망막병증 (NPDR)</b></td>
+              <td>신생혈관 없음; 미세동맥류, 망막 출혈, 삼출물(지질 침착), 정맥 이상 (Mild/Mod/Severe).</td>
+              <td><span class="badge badge-emph">강조</span> <b class="clz">무증상</b> → 정기 안저 선별검사 필수.</td>
+            </tr>
+            <tr>
+              <td><b>증식 망막병증 (PDR)</b></td>
+              <td>망막 허혈 반응 → 약한 <b class="clz">신생혈관(Neovascularization)</b> 생성 → <b class="clz">유리체 출혈</b>, <b class="clz">견인 망막박리</b>.</td>
+              <td>안과 2대 치료: <b class="clz">범망막광응고술(PRP 레이저)</b> + 유리체강 내 <b class="clz">Anti-VEGF 주사</b>.<br>심한 출혈·박리 시 <b class="clz">유리체절제술(Vitrectomy)</b>.</td>
+            </tr>
+            <tr>
+              <td><b>황반부종 (DME)</b></td>
+              <td>시력 유지 핵심 부위인 황반의 부종.</td>
+              <td>시력 소실의 주요 원인 → 적극적 안과 치료 필요.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>4-2. 당뇨병성 신병증 (Diabetic Kidney Disease, DKD)</h3>
+      <div class="flow-linear">
+        <div class="flow-step">
+          <div class="flow-badge">1단계 (초기)</div><br>
+          수입세동맥 확장 → <b class="clz">보상성 과여과(GFR ↑)</b> &amp; 신비대
+        </div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step">
+          <div class="flow-badge">2단계 (진행)</div><br>
+          메산지움 팽창·사구체 경화 → <b class="clz">알부민뇨</b> 발생·증가
+        </div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step">
+          <div class="flow-badge">3단계 (말기)</div><br>
+          <b class="clz">GFR 저하</b> → 말기 신부전(투석)
+        </div>
+      </div>
+
+      <ul>
+        <li>유전적 감수성(부모 투석 등 가족력)이 크게 기여합니다.<br>
+            알부민뇨 없이 GFR이 감소하는 <b class="clz">비알부민뇨성 DKD(Non-albuminuric DKD)</b>는 T1DM 대비 <b class="clz">T2DM</b>에서 상대적으로 더 흔합니다.</li>
+        <li><span class="badge badge-emph">강조</span> 비당뇨성 신질환 감별: 당뇨 유병 기간이 1~2년으로 짧고 망막병증이 전혀 없는데 GFR만 급격히 떨어진 경우 다른 콩팥 질환을 반드시 감별해야 합니다.</li>
+        <li><span class="badge badge-emph">강조</span> 표준 선별검사: <b class="clz">단회 요 UACR</b>(과거 24시간 소변 대체) + <b class="clz">혈액 eGFR</b> 매년 동시 측정.<br>
+            UACR 분류: 정상(A1) <b class="clz">&lt; 30</b> / 중등도(A2) <b class="clz">30~299</b> / 심함(A3) <b class="clz">≥ 300</b>.<br>
+            확진 규칙: 격렬한 운동·요로감염·발열 시 일시적 위양성 가능 → 3~6개월 내 <b class="clz">3회 중 2회 이상 양성</b> 시 확진.</li>
+      </ul>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>단계</th>
+              <th>신장 보호 약물 계열</th>
+              <th>기전 · 특징 및 주의사항</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><b>1차 약물</b></td>
+              <td><b class="clz">RAS 억제제 (ACEi / ARB)</b></td>
+              <td>고혈압 + 알부민뇨 동반 시 1차 선택; 칼륨(K+) 상승 주의.</td>
+            </tr>
+            <tr>
+              <td><b>당뇨약 우선</b></td>
+              <td><b class="clz">SGLT2 억제제</b></td>
+              <td>혈당 강하와 독립적으로 CKD 진행 및 CV 사건 감소 입증.</td>
+            </tr>
+            <tr>
+              <td><b>추가 (Add-on)</b></td>
+              <td><b class="clz">피네레논 (Finerenone)</b></td>
+              <td><span class="badge badge-emph">강조</span> <b class="clz">선택적(Selective) MRA</b> (cf. 스피로노락톤 비선택적); 신장 섬유화·염증 억제.<br>
+                  RASi와 병용 시 <b class="clz">고칼륨혈증(Hyperkalemia)</b> 집중 모니터링 필수!</td>
+            </tr>
+            <tr>
+              <td><b>유망 약물</b></td>
+              <td>일부 GLP-1 RA (<b class="clz">Semaglutide</b> 등)</td>
+              <td>계열 전체가 아닌 일부 약물에서 신장·CV 이득 보고.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>4-3. 당뇨병성 신경병증 (DSPN &amp; 자율신경병증)</h3>
+      <div class="card-grid">
+        <div class="info-card">
+          <div class="info-card-title">🦶 원위부 대칭성 다발신경병증 (DSPN)</div>
+          • 하지 말단(발끝)부터 양측 대칭성 상행(<b class="clz">Stocking-glove</b>).<br>
+          • <span class="badge badge-emph">강조</span> 주변 자극이 적은 <b class="clz">휴식 시 및 야간</b>에 악화.<br>
+          • <b class="clz">배제 진단</b>: 척추관 협착증·디스크 등 다른 원인 배제 필수.<br>
+          • 초기 통증·화끈거림 → 말기 <b class="clz">무통증 + 보호 감각 소실</b>(압정에 찔려도 인지 못함 → 족부 궤양 고위험).<br>
+          • 선별: <b class="clz">10g 모노필라멘트</b>, 진동감, 발목 반사.<br>
+          • 약물(SNRI, Gabapentinoids, Topical capsaicin): 신경 회복제가 아닌 <b class="clz">대증적 통증 완화</b>.
+        </div>
+        <div class="info-card">
+          <div class="info-card-title">⚡ 자율신경병증 (Autonomic Neuropathy)</div>
+          • 오래된 당뇨병에서 발생하며 <b class="clz">비가역적</b>.<br>
+          • <span class="badge badge-emph">강조</span> <b class="clz">심혈관계 침범</b>: 치명적 부정맥·돌연사 유발(이환·사망 최중대).<br>
+          • 위장관(소화불량·설사·변비), 비뇨생식기(방광·성기능 저하), 발한 이상.<br>
+          • 대사적 영향: <b class="clz">저혈당 방어 기전 손상</b>.<br>
+          • 치료: 혈당 조절을 통한 예방이 최우선, 발생 후에는 장기별 대증 치료.
+        </div>
+      </div>
+
+      <h3>4-4. 대혈관 합병증 (ASCVD) 및 당뇨병성 족부 궤양</h3>
+      <ul>
+        <li>당뇨병 주요 사망 원인: 과거 심혈관 질환 1위 → 최근 <b class="clz">암(1위)</b> + 심혈관 질환(ASCVD).<br>
+            혈당 단독이 아닌 다인자 포괄 조절(혈당·혈압·지질·금연·체중)이 필수입니다.</li>
+        <li><span class="badge badge-emph">강조</span> 혈당 조절 개별화: 조기 집중 조절은 장기 이득이 크지만, 유병 기간이 길고 심혈관 질환이 동반된 취약 환자에서 과도한 집중 조절은 <b class="clz">저혈당 위해</b>로 해로울 수 있습니다.<br>
+            CV 보호 입증 당뇨약 2대 계열: <b class="clz">SGLT2 억제제</b> 및 <b class="clz">GLP-1 수용체 작용제</b> (+ ASCVD 2차 예방 고강도 스타틴).<br>
+            <span class="badge badge-emph">강조</span> <b class="clz">항혈소판제 1차 예방</b>: 출혈 위험으로 인해 일률 투여 금지 → 연령·출혈·CV 위험도 개별 평가 후 선택적 적용.</li>
+        <li>당뇨병성 족부 병변: <b class="clz">비외상성 하지 절단</b>의 가장 흔한 원인 (원인 4요소: PAD + 신경병증 + 발 변형 + 감염).<br>
+            고위험 인자: 남성, 긴 유병 기간, 혈당 불량, 투석 환자.<br>
+            <span class="badge badge-emph">강조</span> 예방 교육: 매일 육안으로 발바닥·뒤꿈치·발가락 사이 확인, 꽉 끼지 않는 신발 착용, <b class="clz">맨발 걷기 절대 금지!</b></li>
+      </ul>
+
+      <div class="flow-tree">
+        <div class="tree-root">당뇨병성 족부 궤양 핵심 치료 원칙 (다학제 진료)</div>
+        <div class="tree-stem"></div>
+        <div class="tree-branches cols-3">
+          <div class="tree-branch">
+            <span class="tree-cond cond-blue">공통 기본 3원칙</span>
+            <ul class="tree-sublist">
+              <li><b class="clz">압력 완화 (Off-loading)</b></li>
+              <li><b class="clz">괴사 조직 제거 (Debridement)</b></li>
+              <li>국소 상처 관리 (Wound care)</li>
+            </ul>
+          </div>
+          <div class="tree-branch">
+            <span class="tree-cond cond-warn">Warm Infected Ulcer</span>
+            <ul class="tree-sublist">
+              <li>발열·발적·농(Pus) 등 임상적 감염 징후(+)</li>
+              <li>→ <b class="clz">적극적 항생제 치료</b></li>
+              <li>※ 감염 없는 궤양에 예방적 항생제 금지!</li>
+            </ul>
+          </div>
+          <div class="tree-branch">
+            <span class="tree-cond cond-purple">Cold Ischemic Ulcer &amp; 절단</span>
+            <ul class="tree-sublist">
+              <li>발 차가움·맥박 소실(PAD 허혈)</li>
+              <li>→ 초음파/CT 후 <b class="clz">재개통(Revascularization)</b></li>
+              <li>절단 시 사지 보존 <b class="clz">최소 절단(Minimal amputation)</b></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="feynman-box">
+        <div class="feynman-title">🗣️ 30초 구술 인출 (Feynman Check - CH 04)</div>
+        <details>
+          <summary>Q1. DKD 선별 시 UACR과 eGFR을 동시에 측정해야 하는 이유와 알부민뇨 확진 규칙은?</summary>
+          <div class="feynman-ans">제2형 당뇨병에서는 알부민뇨 없이 GFR이 감소하는 Non-albuminuric DKD가 상대적으로 흔하므로 eGFR을 함께 측정해야 한다.<br>격렬한 운동·요로감염·발열로 위양성이 가능하므로 3~6개월 내 반복 검사하여 3회 중 2회 이상 양성일 때 확진한다.</div>
+        </details>
+        <details>
+          <summary>Q2. DKD 신장 보호 약물 3단계 전략과 병용 시 주의해야 할 전해질 이상은?</summary>
+          <div class="feynman-ans">1차 RAS 억제제(ACEi/ARB), 당뇨약 SGLT2 억제제, 알부민뇨 지속 시 선택적 MRA인 피네레논(Finerenone)을 단계적으로 사용한다.<br>RAS 억제제와 피네레논 모두 고칼륨혈증을 유발할 수 있어 칼륨 모니터링이 필수이다.</div>
+        </details>
+        <details>
+          <summary>Q3. 족부 궤양에서 Warm infected ulcer와 Cold ischemic ulcer의 치료 차이 및 절단 원칙은?</summary>
+          <div class="feynman-ans">임상적 감염이 있는 Warm ulcer는 적극적 항생제를 투여하지만 감염 없는 궤양에 예방적 항생제는 쓰지 않는다.<br>허혈성 Cold ulcer는 혈관 재개통(Revascularization)이 핵심이며, 절단 시 최대한 사지를 보존하는 최소 절단(Minimal amputation)이 원칙이다.</div>
+        </details>
+      </div>
+    </section>
+  </div>
+
+  <!-- TAB 2: CLOZE RECALL SHEET -->
+  <div id="tab2" class="tab-pane">
+    <div class="subbar">
+      <div class="subbar-group">
+        <span id="clozeCounter" style="font-weight:700; font-size:13.5px;">확인됨: 0 / 0 (0%)</span>
+        <div class="progress-wrap"><div id="clozeProgress" class="progress-fill"></div></div>
+      </div>
+      <div class="subbar-group">
+        <button class="sub-btn" id="revealAllCloze">전체 정답 보기</button>
+        <button class="sub-btn" id="hideAllCloze">전체 빈칸 숨기기</button>
+      </div>
+    </div>
+    <div id="clozeContainer"></div>
+  </div>
+
+  <!-- TAB 3: IF-THEN ONE-POINT SUMMARY -->
+  <div id="tab3" class="tab-pane">
+    <div class="subbar">
+      <div class="subbar-group" id="chFilterGroup">
+        <button class="sub-btn ch-filter-btn active" data-ch="ALL">전체</button>
+        <button class="sub-btn ch-filter-btn" data-ch="CH 01">CH 01</button>
+        <button class="sub-btn ch-filter-btn" data-ch="CH 02">CH 02</button>
+        <button class="sub-btn ch-filter-btn" data-ch="CH 03">CH 03</button>
+        <button class="sub-btn ch-filter-btn" data-ch="CH 04">CH 04</button>
+      </div>
+      <div class="subbar-group">
+        <button class="sub-btn" id="starFilterBtn">★ 체크한 약점만 보기 (0)</button>
+        <button class="sub-btn" id="maskAllThenBtn">Then 전체 숨기기</button>
+        <button class="sub-btn" id="showAllThenBtn">Then 전체 보기</button>
+        <button class="sub-btn" id="shuffleBtn">순서 섞기</button>
+        <button class="sub-btn" id="restoreOrderBtn">원래 순서</button>
+      </div>
+    </div>
+
+    <div class="sheet-panel">
+      <div class="table-wrap" style="margin:0;">
+        <table id="ifThenTable">
+          <thead>
+            <tr>
+              <th style="width:48px; text-align:center;">★</th>
+              <th style="width:78px;">Chapter</th>
+              <th style="width:40%;">If : 임상 상황 / 조건</th>
+              <th>Then : 정답 / 처치 / 수치 (클릭 시 숨김/보기)</th>
+            </tr>
+          </thead>
+          <tbody id="ifThenBody">
+            <!-- CH 01 -->
+            <tr data-ch="CH 01" data-row-id="r01" data-orig-idx="1"><td style="text-align:center;"><button class="star-btn">☆</button></td><td><b>CH 01</b></td><td>T1DM 첫 진단 시 응급실 내원 흔한 양상</td><td class="then-cell">당뇨병성 케톤산증(DKA, 25~50%) <span class="trap-badge">함정: 무증상 선별 발견은 T2DM 특징</span></td></tr>
+            <tr data-ch="CH 01" data-row-id="r02" data-orig-idx="2"><td style="text-align:center;"><button class="star-btn">☆</button></td><td><b>CH 01</b></td><td>T1DM 발병 연령 범위</td><td class="then-cell">30세 이전 호발이나 70세 초고령 포함 전 연령 가능 <span class="trap-badge">함정: 소아에서만 발생 오답</span></td></tr>
+            <tr data-ch="CH 01" data-row-id="r03" data-orig-idx="3"><td style="text-align:center;"><button class="star-btn">☆</button></td><td><b>CH 01</b></td><td>T1DM 췌도 베타세포 직접 파괴 주체</td><td class="then-cell">CD8+ T cell (+ TNF-α, IFN-γ, IL-1) <span class="trap-badge">함정: 자가항체는 바이오마커일 뿐</span></td></tr>
+            <tr data-ch="CH 01" data-row-id="r04" data-orig-idx="4"><td style="text-align:center;"><button class="star-btn">☆</button></td><td><b>CH 01</b></td><td>New-onset T1DM 자가항체 양성률 &amp; HLA 기여도</td><td class="then-cell">자가항체(Anti-GAD, IA-2) 약 85% / HLA(DR3/DQ2, DR4/DQ8) 유전 위험 50% <span class="trap-badge">함정: Haplotype 보유 ≠ 발병 확정</span></td></tr>
+            <tr data-ch="CH 01" data-row-id="r05" data-orig-idx="5"><td style="text-align:center;"><button class="star-btn">☆</button></td><td><b>CH 01</b></td><td>T1DM Stage 2(항체+, IGT) → Stage 3 진행 지연 약물</td><td class="then-cell">Teplizumab (최초 병인 특이적 약물) <span class="trap-badge">함정: 완치제 아님, Stage 3 치료제 아님</span></td></tr>
+            <tr data-ch="CH 01" data-row-id="r06" data-orig-idx="6"><td style="text-align:center;"><button class="star-btn">☆</button></td><td><b>CH 01</b></td><td>T2DM 진단 시점 베타세포 기능 &amp; 부모 모두 T2DM 시 위험</td><td class="then-cell">진단 시 베타세포 이미 약 50% 감소 / 부모 모두 T2DM 시 자녀 위험 약 70% <span class="trap-badge">함정: 진단 시점부터 감소 시작 오답</span></td></tr>
+            <tr data-ch="CH 01" data-row-id="r07" data-orig-idx="7"><td style="text-align:center;"><button class="star-btn">☆</button></td><td><b>CH 01</b></td><td>T2DM 내장지방 유래 FFA 간 유입 결과</td><td class="then-cell">VLDL 합성 촉진 → 중성지방(TG) ↑, HDL ↓ <span class="trap-badge">함정: TG/HDL 방향 역전</span></td></tr>
+            <tr data-ch="CH 01" data-row-id="r08" data-orig-idx="8"><td style="text-align:center;"><button class="star-btn">☆</button></td><td><b>CH 01</b></td><td>T2DM 아침 공복 고혈당의 간 기전</td><td class="then-cell">간 인슐린 저항성(Gluconeogenesis 억제 실패) + 글루카곤 ↑ <span class="trap-badge">함정: 억제 항진 아님</span></td></tr>
+            <tr data-ch="CH 01" data-row-id="r09" data-orig-idx="9"><td style="text-align:center;"><button class="star-btn">☆</button></td><td><b>CH 01</b></td><td>동아시아인 T2DM 병태생리 특징</td><td class="then-cell">베타세포 질량 작음 → Beta-cell dysfunction 우세 <span class="trap-badge">함정: 라틴계는 인슐린 저항성 우세</span></td></tr>
+            <tr data-ch="CH 01" data-row-id="r10" data-orig-idx="10"><td style="text-align:center;"><button class="star-btn">☆</button></td><td><b>CH 01</b></td><td>전당뇨병(IFG/IGT)에서 T2DM 예방 핵심</td><td class="then-cell">조기 생활습관 중재(DPP 연구) + Metformin / GLP-1 agonist <span class="trap-badge">함정: 생활습관 중재 효과 없음 오답</span></td></tr>
+            <tr data-ch="CH 01" data-row-id="r11" data-orig-idx="11"><td style="text-align:center;"><button class="star-btn">☆</button></td><td><b>CH 01</b></td><td>지방이상증(Lipodystrophy) &amp; PCOS &amp; Acanthosis nigricans</td><td class="then-cell">모두 인슐린 저항성 연관(지방이상증은 포도당 처리 장기 부족으로 심한 저항성) <span class="trap-badge">함정: 지방 적어 감수성 높음 오답</span></td></tr>
+            <tr data-ch="CH 01" data-row-id="r12" data-orig-idx="12"><td style="text-align:center;"><button class="star-btn">☆</button></td><td><b>CH 01</b></td><td>MODY 치료 특징 &amp; 암 면역치료제 유발 당뇨병</td><td class="then-cell">MODY 특정 아형 Sulfonylurea 조기 투여 / ICI(면역관문억제제) 유발 당뇨병 <span class="trap-badge">함정: MODY를 다유전자 T2DM과 혼동</span></td></tr>
+
+            <!-- CH 02 -->
+            <tr data-ch="CH 02" data-row-id="r13" data-orig-idx="13"><td style="text-align:center;"><button class="star-btn">☆</button></td><td><b>CH 02</b></td><td>당뇨병 진단 기준 설정의 역학적 근거</td><td class="then-cell">당뇨병성 망막병증(Retinopathy) 발생 역치 <span class="trap-badge">함정: 급성 저혈당 기준 아님</span></td></tr>
+            <tr data-ch="CH 02" data-row-id="r14" data-orig-idx="14"><td style="text-align:center;"><button class="star-btn">☆</button></td><td><b>CH 02</b></td><td>정상 혈당 vs 당뇨병 전단계 Cut-off</td><td class="then-cell">정상: FPG &lt; 100, HbA1c ≤ 5.6%, 2h &lt; 140 / 전단계: 100~125, 5.7~6.4%, 140~199 <span class="trap-badge">함정: 미만(&lt;)·이하(≤) 경계 혼동</span></td></tr>
+            <tr data-ch="CH 02" data-row-id="r15" data-orig-idx="15"><td style="text-align:center;"><button class="star-btn">☆</button></td><td><b>CH 02</b></td><td>무증상 당뇨병 진단 시 동시 2개 양성 vs 단일 양성</td><td class="then-cell">동시 2개 양성 → 즉시 확진 / 단일 양성(불일치) → 서로 다른 날 검사 반복 <span class="trap-badge">함정: 동시 2개 양성 시 재검 불필요</span></td></tr>
+            <tr data-ch="CH 02" data-row-id="r16" data-orig-idx="16"><td style="text-align:center;"><button class="star-btn">☆</button></td><td><b>CH 02</b></td><td>HbA1c 위음성 vs 위양성 요인</td><td class="then-cell">용혈(위음성, 낮게) vs 비타민 B12 결핍(위양성, 높게) <span class="trap-badge">함정: 위양성/위음성 방향 역전</span></td></tr>
+            <tr data-ch="CH 02" data-row-id="r17" data-orig-idx="17"><td style="text-align:center;"><button class="star-btn">☆</button></td><td><b>CH 02</b></td><td>임신 8주 일반 당뇨 기준 충족 vs 임신 24~28주 첫 진단</td><td class="then-cell">임신 8주 = 기존 당뇨(Overt DM) / 임신 24~28주 = 임신성 당뇨병(GDM) <span class="trap-badge">함정: 진단 시기 혼동</span></td></tr>
+            <tr data-ch="CH 02" data-row-id="r18" data-orig-idx="18"><td style="text-align:center;"><button class="star-btn">☆</button></td><td><b>CH 02</b></td><td>GDM 1단계법(75g) vs 2단계법(50g→100g) 기준</td><td class="then-cell">1단계: 92 / 180 / 153 중 [1개 이상] / 2단계(100g): 4개 중 [2개 이상] <span class="trap-badge">함정: GDM에 HbA1c 사용 금지</span></td></tr>
+            <tr data-ch="CH 02" data-row-id="r19" data-orig-idx="19"><td style="text-align:center;"><button class="star-btn">☆</button></td><td><b>CH 02</b></td><td>쿠싱 증후군 최다 원인 vs 내인성 대표 원인</td><td class="then-cell">외인성 스테로이드(최다) vs 쿠싱병(뇌하수체 ACTH 종양, 내인성 대표) <span class="trap-badge">함정: 쿠싱병을 전체 최다로 착각</span></td></tr>
+            <tr data-ch="CH 02" data-row-id="r20" data-orig-idx="20"><td style="text-align:center;"><button class="star-btn">☆</button></td><td><b>CH 02</b></td><td>고용량 덱사메타손 억제 검사 반응</td><td class="then-cell">뇌하수체 미세선종: 억제(+) 경향 / 거대선종·이소성 ACTH(폐암): 억제(-) <span class="trap-badge">함정: 저용량에서는 쿠싱 모두 억제(-)</span></td></tr>
+            <tr data-ch="CH 02" data-row-id="r21" data-orig-idx="21"><td style="text-align:center;"><button class="star-btn">☆</button></td><td><b>CH 02</b></td><td>표준 ACTH 자극 검사 정상 기준</td><td class="then-cell">기저치 대비 +10 이상 상승 AND Peak ≥ 20 <span class="trap-badge">함정: 상승 미미·Peak ≤ 10이면 저하증</span></td></tr>
+            <tr data-ch="CH 02" data-row-id="r22" data-orig-idx="22"><td style="text-align:center;"><button class="star-btn">☆</button></td><td><b>CH 02</b></td><td>뇌하수체 손상(HPA↓) 시 알도스테론 &amp; 2차성 고혈압 선별</td><td class="then-cell">자체 RAAS 조절로 알도스테론 유지 / 2차성 고혈압 기본 선별 = ARR(Aldosterone↑, Renin↓) <span class="trap-badge">함정: 원발성에서 레닌은 억제됨</span></td></tr>
+            <tr data-ch="CH 02" data-row-id="r23" data-orig-idx="23"><td style="text-align:center;"><button class="star-btn">☆</button></td><td><b>CH 02</b></td><td>11β-HSD type 2 장애 또는 코티졸 극도 과다</td><td class="then-cell">Cortisol(활성)이 알도스테론 수용체 결합 → 고혈압·저칼륨혈증 <span class="trap-badge">함정: Cortisol(활성) vs Cortisone(비활성)</span></td></tr>
+
+            <!-- CH 03 -->
+            <tr data-ch="CH 03" data-row-id="r24" data-orig-idx="24"><td style="text-align:center;"><button class="star-btn">☆</button></td><td><b>CH 03</b></td><td>DKA 초기 케톤 확진 및 회복기 추적 최우선 검사</td><td class="then-cell">혈중 β-hydroxybutyrate <span class="trap-badge">함정: 소변 케톤은 초기 과소평가·회복기 과대평가</span></td></tr>
+            <tr data-ch="CH 03" data-row-id="r25" data-orig-idx="25"><td style="text-align:center;"><button class="star-btn">☆</button></td><td><b>CH 03</b></td><td>DKA 내원 시 혈청 K+ &lt; 3.3 mEq/L</td><td class="then-cell">인슐린 투여 보류 → 수액 + K+ 먼저 보충 <span class="trap-badge">함정: K+ 교정 전 인슐린 시 치명적 저칼륨혈증</span></td></tr>
+            <tr data-ch="CH 03" data-row-id="r26" data-orig-idx="26"><td style="text-align:center;"><button class="star-btn">☆</button></td><td><b>CH 03</b></td><td>DKA 치료 중 혈당 ≈ 250 mg/dL 도달(산증 잔존)</td><td class="then-cell">포도당 수액 추가 + 인슐린 유지 <span class="trap-badge">함정: 인슐린 즉시 중단 금지</span></td></tr>
+            <tr data-ch="CH 03" data-row-id="r27" data-orig-idx="27"><td style="text-align:center;"><button class="star-btn">☆</button></td><td><b>CH 03</b></td><td>DKA 중탄산염(Bicarbonate) 투여 적응증</td><td class="then-cell">동맥혈 pH &lt; 7.0 매우 중증 산증에서만 선택적 단기 투여 <span class="trap-badge">함정: 일상 투여 시 저칼륨·심근 수축 저하</span></td></tr>
+            <tr data-ch="CH 03" data-row-id="r28" data-orig-idx="28"><td style="text-align:center;"><button class="star-btn">☆</button></td><td><b>CH 03</b></td><td>DKA 호전(HCO₃⁻ ≥ 18, pH·케톤 정상) 후 IV → SC 전환</td><td class="then-cell">2~4시간 중복 투여(Overlap) 후 IV 중단 <span class="trap-badge">함정: 즉시 중단 시 산증 재발</span></td></tr>
+            <tr data-ch="CH 03" data-row-id="r29" data-orig-idx="29"><td style="text-align:center;"><button class="star-btn">☆</button></td><td><b>CH 03</b></td><td>SGLT2i 복용자 + 혈당 &lt; 250 + 케톤산증</td><td class="then-cell">Euglycemic DKA → 처음부터 포도당 + 등장성 수액 + 인슐린 동시 투여 <span class="trap-badge">함정: 포도당 누락 금지</span></td></tr>
+            <tr data-ch="CH 03" data-row-id="r30" data-orig-idx="30"><td style="text-align:center;"><button class="star-btn">☆</button></td><td><b>CH 03</b></td><td>아픈 날·금식·수술 전 약물 관리 (T1DM vs SGLT2i)</td><td class="then-cell">T1DM 인슐린은 중단 금지(유지) vs SGLT2 억제제는 미리 중단 <span class="trap-badge">함정: 두 원칙 반대로 적용 금지</span></td></tr>
+            <tr data-ch="CH 03" data-row-id="r31" data-orig-idx="31"><td style="text-align:center;"><button class="star-btn">☆</button></td><td><b>CH 03</b></td><td>고령 T2DM + 극심한 고혈당/탈수/AKI + 산증 미미</td><td class="then-cell">HHS → 수액 총량 많으나 수일에 걸쳐 천천히 교정(사망률 ~15%) <span class="trap-badge">함정: 급속 교정 시 뇌부종(소아 DKA도 주의)</span></td></tr>
+            <tr data-ch="CH 03" data-row-id="r32" data-orig-idx="32"><td style="text-align:center;"><button class="star-btn">☆</button></td><td><b>CH 03</b></td><td>당뇨병 초기 집중 혈당 조절의 10~20년 후 예방 이득</td><td class="then-cell">유산 효과(Legacy effect) / 대사 기억(Metabolic memory) <span class="trap-badge">함정: T2DM은 진단 시 이미 합병증 동반 가능</span></td></tr>
+
+            <!-- CH 04 -->
+            <tr data-ch="CH 04" data-row-id="r33" data-orig-idx="33"><td style="text-align:center;"><button class="star-btn">☆</button></td><td><b>CH 04</b></td><td>가장 당뇨병 특이적·유병기간·고혈당에 비례하는 합병증</td><td class="then-cell">당뇨병성 망막병증 (근로 연령 실명 1위) <span class="trap-badge">함정: 대혈관 합병증은 다인자성</span></td></tr>
+            <tr data-ch="CH 04" data-row-id="r34" data-orig-idx="34"><td style="text-align:center;"><button class="star-btn">☆</button></td><td><b>CH 04</b></td><td>3대 미세혈관 합병증(망막·신장·신경) 선별 시작 시점</td><td class="then-cell">T1DM 진단 후 5년 / T2DM 진단 시점부터 매년 <span class="trap-badge">함정: T1DM·T2DM 시점 역전</span></td></tr>
+            <tr data-ch="CH 04" data-row-id="r35" data-orig-idx="35"><td style="text-align:center;"><button class="star-btn">☆</button></td><td><b>CH 04</b></td><td>증식 당뇨병성 망막병증(PDR, 신생혈관+) 안과 2대 치료</td><td class="then-cell">범망막광응고술(PRP 레이저) + 유리체강 내 Anti-VEGF 주사 <span class="trap-badge">함정: NPDR은 무증상이라 정기 검진 필수</span></td></tr>
+            <tr data-ch="CH 04" data-row-id="r36" data-orig-idx="36"><td style="text-align:center;"><button class="star-btn">☆</button></td><td><b>CH 04</b></td><td>DKD 표준 선별검사 및 알부민뇨 확진 기준</td><td class="then-cell">단회 요 UACR(&lt;30 정상, 30~299 A2, ≥300 A3) + eGFR 동시; 3~6개월 내 3회 중 2회 양성 <span class="trap-badge">함정: 운동·UTI·발열 시 위양성; 24시간 소변 아님</span></td></tr>
+            <tr data-ch="CH 04" data-row-id="r37" data-orig-idx="37"><td style="text-align:center;"><button class="star-btn">☆</button></td><td><b>CH 04</b></td><td>짧은 유병기간(1~2년) + 망막병증(-) + 심한 GFR 저하</td><td class="then-cell">비전형적 경과 → 비당뇨성 콩팥 질환 감별 필수 <span class="trap-badge">함정: 무조건 DKD로 단정 금지</span></td></tr>
+            <tr data-ch="CH 04" data-row-id="r38" data-orig-idx="38"><td style="text-align:center;"><button class="star-btn">☆</button></td><td><b>CH 04</b></td><td>DKD 신장 보호 3단계 약물 &amp; 병용 시 주의 부작용</td><td class="then-cell">RASi(1차) → SGLT2i → Finerenone(선택적 MRA) / 고칼륨혈증 모니터링 <span class="trap-badge">함정: 스피로노락톤은 비선택적</span></td></tr>
+            <tr data-ch="CH 04" data-row-id="r39" data-orig-idx="39"><td style="text-align:center;"><button class="star-btn">☆</button></td><td><b>CH 04</b></td><td>발끝부터 대칭성 상행 + 휴식/야간 악화</td><td class="then-cell">DSPN — 배제 진단 + 대증 약물(SNRI/가바펜티노이드) + 10g 모노필라멘트 선별 <span class="trap-badge">함정: 말기 무통증 = 보호 감각 소실(궤양 고위험)</span></td></tr>
+            <tr data-ch="CH 04" data-row-id="r40" data-orig-idx="40"><td style="text-align:center;"><button class="star-btn">☆</button></td><td><b>CH 04</b></td><td>자율신경병증 최중대 침범 &amp; CV 보호 입증 당뇨약</td><td class="then-cell">심혈관계 침범(치명적 부정맥·돌연사) / SGLT2i + GLP-1 RA 우선 <span class="trap-badge">함정: 항혈소판제 1차 예방은 일률 투여 금지</span></td></tr>
+            <tr data-ch="CH 04" data-row-id="r41" data-orig-idx="41"><td style="text-align:center;"><button class="star-btn">☆</button></td><td><b>CH 04</b></td><td>당뇨병성 족부 궤양 치료 원칙 (Warm vs Cold)</td><td class="then-cell">Off-loading·Debridement·Wound care; 감염 시만 항생제 / Cold 허혈은 Revascularization / 최소 절단 <span class="trap-badge">함정: 예방적 항생제·맨발 걷기 금지</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Floating Quick-Jump Nav -->
+<div class="float-nav" id="floatNav">
+  <button onclick="jumpCh('ch01')">CH1</button>
+  <button onclick="jumpCh('ch02')">CH2</button>
+  <button onclick="jumpCh('ch03')">CH3</button>
+  <button onclick="jumpCh('ch04')">CH4</button>
+  <button onclick="window.scrollTo({top:0, behavior:'smooth'})">↑</button>
+</div>
+
+<script>
+const STAR_KEY = 'med_guide_stars_1222_endo';
+const DARK_KEY = 'med_guide_dark_mode';
+
+document.addEventListener('DOMContentLoaded', () => {
+  // 1. Dark mode init
+  if (localStorage.getItem(DARK_KEY) === 'true') {
+    document.body.classList.add('dark-mode');
+    document.getElementById('darkToggle').textContent = '☀️';
+  }
+  document.getElementById('darkToggle').addEventListener('click', () => {
+    const isDark = document.body.classList.toggle('dark-mode');
+    localStorage.setItem(DARK_KEY, isDark);
+    document.getElementById('darkToggle').textContent = isDark ? '☀️' : '🌙';
+  });
+
+  // 2. Font selector
+  document.getElementById('fontSelect').addEventListener('change', (e) => {
+    document.documentElement.style.setProperty('--font-main', e.target.value);
+  });
+
+  // 3. Build Tab 2 Cloze Clone
+  buildClozeTab();
+
+  // 4. Tab Switching
+  const tabBtns = document.querySelectorAll('.tab-btn');
+  const tabPanes = document.querySelectorAll('.tab-pane');
+  const floatNav = document.getElementById('floatNav');
+  tabBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      tabBtns.forEach(b => b.classList.remove('active'));
+      tabPanes.forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      const target = btn.dataset.tab;
+      document.getElementById(target).classList.add('active');
+      floatNav.style.display = (target === 'tab3') ? 'none' : 'flex';
+      applySearch();
+    });
+  });
+
+  // 5. Tab 3 Logic (Stars, Filters, Masking, Shuffle)
+  initTab3();
+
+  // 6. Live Search
+  document.getElementById('searchInput').addEventListener('input', applySearch);
+});
+
+function jumpCh(chId) {
+  const activeTab = document.querySelector('.tab-pane.active').id;
+  const targetId = (activeTab === 'tab2') ? ('clz-' + chId) : chId;
+  const el = document.getElementById(targetId);
+  if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function buildClozeTab() {
+  const tab1 = document.getElementById('tab1');
+  const clozeContainer = document.getElementById('clozeContainer');
+  const clone = tab1.cloneNode(true);
+  clone.removeAttribute('id');
+
+  // Remove TOC, Feynman, Diff summary
+  clone.querySelectorAll('.toc-grid, .feynman-box, .diff-summary-details').forEach(el => el.remove());
+
+  // Remap chapter-banner IDs & strip other duplicate IDs
+  clone.querySelectorAll('[id]').forEach(el => {
+    if (el.classList.contains('chapter-banner')) {
+      const oldId = el.id;
+      el.id = 'clz-' + oldId;
+      // Inject per-chapter mini buttons
+      const tools = document.createElement('div');
+      tools.className = 'ch-cloze-tools';
+      const showBtn = document.createElement('button');
+      showBtn.className = 'ch-mini-btn';
+      showBtn.textContent = '이 챕터 보기';
+      showBtn.addEventListener('click', () => {
+        el.closest('.chapter-section').querySelectorAll('.cloze').forEach(c => c.classList.add('revealed'));
+        updateClozeCounter();
+      });
+      const hideBtn = document.createElement('button');
+      hideBtn.className = 'ch-mini-btn';
+      hideBtn.textContent = '숨기기';
+      hideBtn.addEventListener('click', () => {
+        el.closest('.chapter-section').querySelectorAll('.cloze').forEach(c => c.classList.remove('revealed'));
+        updateClozeCounter();
+      });
+      tools.appendChild(showBtn);
+      tools.appendChild(hideBtn);
+      el.appendChild(tools);
+    } else {
+      el.removeAttribute('id');
+    }
+  });
+
+  // Convert b.clz -> span.cloze
+  clone.querySelectorAll('b.clz').forEach(b => {
+    const span = document.createElement('span');
+    span.className = 'cloze';
+    span.textContent = b.textContent;
+    span.addEventListener('click', () => {
+      span.classList.toggle('revealed');
+      updateClozeCounter();
+    });
+    b.replaceWith(span);
+  });
+
+  clozeContainer.innerHTML = '';
+  while (clone.firstChild) clozeContainer.appendChild(clone.firstChild);
+
+  document.getElementById('revealAllCloze').addEventListener('click', () => {
+    clozeContainer.querySelectorAll('.cloze').forEach(c => c.classList.add('revealed'));
+    updateClozeCounter();
+  });
+  document.getElementById('hideAllCloze').addEventListener('click', () => {
+    clozeContainer.querySelectorAll('.cloze').forEach(c => c.classList.remove('revealed'));
+    updateClozeCounter();
+  });
+
+  updateClozeCounter();
+}
+
+function updateClozeCounter() {
+  const all = document.querySelectorAll('#clozeContainer .cloze');
+  const rev = document.querySelectorAll('#clozeContainer .cloze.revealed');
+  const total = all.length;
+  const count = rev.length;
+  const pct = total ? Math.round((count / total) * 100) : 0;
+  document.getElementById('clozeCounter').textContent = `확인됨: ${count} / ${total} (${pct}%)`;
+  document.getElementById('clozeProgress').style.width = pct + '%';
+}
+
+let activeChFilter = 'ALL';
+let starOnlyMode = false;
+
+function initTab3() {
+  const tbody = document.getElementById('ifThenBody');
+  const savedStars = new Set(JSON.parse(localStorage.getItem(STAR_KEY) || '[]'));
+
+  function saveStars() {
+    localStorage.setItem(STAR_KEY, JSON.stringify([...savedStars]));
+    document.getElementById('starFilterBtn').textContent = `★ 체크한 약점만 보기 (${savedStars.size})`;
+  }
+
+  tbody.querySelectorAll('tr').forEach(tr => {
+    const id = tr.dataset.rowId;
+    const starBtn = tr.querySelector('.star-btn');
+    if (savedStars.has(id)) {
+      starBtn.classList.add('starred');
+      starBtn.textContent = '★';
+    }
+    starBtn.addEventListener('click', () => {
+      if (savedStars.has(id)) {
+        savedStars.delete(id);
+        starBtn.classList.remove('starred');
+        starBtn.textContent = '☆';
+      } else {
+        savedStars.add(id);
+        starBtn.classList.add('starred');
+        starBtn.textContent = '★';
+      }
+      saveStars();
+      filterTab3Rows();
+    });
+
+    const thenCell = tr.querySelector('.then-cell');
+    thenCell.addEventListener('click', () => {
+      thenCell.classList.toggle('masked');
+    });
+  });
+  saveStars();
+
+  document.querySelectorAll('.ch-filter-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.ch-filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      activeChFilter = btn.dataset.ch;
+      filterTab3Rows();
+    });
+  });
+
+  document.getElementById('starFilterBtn').addEventListener('click', (e) => {
+    starOnlyMode = !starOnlyMode;
+    e.target.classList.toggle('active', starOnlyMode);
+    filterTab3Rows();
+  });
+
+  document.getElementById('maskAllThenBtn').addEventListener('click', () => {
+    tbody.querySelectorAll('.then-cell').forEach(td => td.classList.add('masked'));
+  });
+  document.getElementById('showAllThenBtn').addEventListener('click', () => {
+    tbody.querySelectorAll('.then-cell').forEach(td => td.classList.remove('masked'));
+  });
+
+  document.getElementById('shuffleBtn').addEventListener('click', () => {
+    const rows = Array.from(tbody.querySelectorAll('tr'));
+    for (let i = rows.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [rows[i], rows[j]] = [rows[j], rows[i]];
+    }
+    rows.forEach(r => tbody.appendChild(r));
+  });
+
+  document.getElementById('restoreOrderBtn').addEventListener('click', () => {
+    const rows = Array.from(tbody.querySelectorAll('tr'));
+    rows.sort((a, b) => Number(a.dataset.origIdx) - Number(b.dataset.origIdx));
+    rows.forEach(r => tbody.appendChild(r));
+  });
+}
+
+function filterTab3Rows() {
+  const q = document.getElementById('searchInput').value.trim().toLowerCase();
+  const savedStars = new Set(JSON.parse(localStorage.getItem(STAR_KEY) || '[]'));
+  let visible = 0;
+  document.querySelectorAll('#ifThenBody tr').forEach(tr => {
+    const matchCh = (activeChFilter === 'ALL') || (tr.dataset.ch === activeChFilter);
+    const matchStar = !starOnlyMode || savedStars.has(tr.dataset.rowId);
+    const matchQ = !q || tr.textContent.toLowerCase().includes(q);
+    const show = matchCh && matchStar && matchQ;
+    tr.style.display = show ? '' : 'none';
+    if (show) visible++;
+  });
+  if (document.getElementById('tab3').classList.contains('active')) {
+    document.getElementById('searchCount').textContent = q ? `${visible}건` : '';
+  }
+}
+
+function clearHighlights(root) {
+  root.querySelectorAll('mark.search-hl').forEach(mark => {
+    const parent = mark.parentNode;
+    parent.replaceChild(document.createTextNode(mark.textContent), mark);
+    parent.normalize();
+  });
+}
+
+function applySearch() {
+  const q = document.getElementById('searchInput').value.trim();
+  const activePane = document.querySelector('.tab-pane.active');
+  const countEl = document.getElementById('searchCount');
+
+  if (activePane.id === 'tab3') {
+    filterTab3Rows();
+    return;
+  }
+
+  clearHighlights(activePane);
+  if (!q) {
+    countEl.textContent = '';
+    return;
+  }
+
+  const regex = new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'gi');
+  const walker = document.createTreeWalker(activePane, NodeFilter.SHOW_TEXT, {
+    acceptNode(node) {
+      const p = node.parentElement;
+      if (!p) return NodeFilter.FILTER_REJECT;
+      if (p.closest('script, style, svg, button, .ch-cloze-tools')) return NodeFilter.FILTER_REJECT;
+      return node.nodeValue.trim() ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
+    }
+  });
+
+  const nodes = [];
+  let n;
+  while ((n = walker.nextNode())) nodes.push(n);
+
+  let matches = 0;
+  nodes.forEach(textNode => {
+    const val = textNode.nodeValue;
+    if (!regex.test(val)) return;
+    regex.lastIndex = 0;
+    const frag = document.createDocumentFragment();
+    let lastIdx = 0;
+    let m;
+    while ((m = regex.exec(val)) !== null) {
+      if (m.index > lastIdx) frag.appendChild(document.createTextNode(val.slice(lastIdx, m.index)));
+      const mark = document.createElement('mark');
+      mark.className = 'search-hl';
+      mark.textContent = m[0];
+      frag.appendChild(mark);
+      lastIdx = regex.lastIndex;
+      matches++;
+    }
+    if (lastIdx < val.length) frag.appendChild(document.createTextNode(val.slice(lastIdx)));
+    textNode.parentNode.replaceChild(frag, textNode);
+  });
+
+  countEl.textContent = `${matches}건`;
+}
+</script>
+</body>
+</html>

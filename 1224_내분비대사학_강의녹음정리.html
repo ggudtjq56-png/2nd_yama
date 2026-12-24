@@ -1,0 +1,1533 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>12/24 내분비대사학 하루통합 정리본 (PPGL · 발기부전 · 내분비병리)</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;700&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #e9eff5;
+    --surface: #ffffff;
+    --surface-alt: #f4f7fb;
+    --sheet-shadow: 0 2px 12px rgba(15, 23, 42, 0.06);
+    --text: #1e293b;
+    --text-muted: #475569;
+    --border: #cbd5e1;
+    --border-light: #e2e8f0;
+    --navy: #0f294a;
+    --navy-light: #1e3a5f;
+    --blue: #1d4ed8;
+    --blue-soft: #dbeafe;
+    --red: #b91c1c;
+    --red-soft: #fee2e2;
+    --amber: #b45309;
+    --amber-soft: #fef3c7;
+    --green: #15803d;
+    --green-soft: #dcfce7;
+    --purple: #6d28d9;
+    --purple-soft: #ede9fe;
+    --clz-bg: #fef08a;
+    --clz-text: #1e293b;
+    --clz-hidden-bg: #1e293b;
+    --svg-grid: #cbd5e1;
+    --svg-axis: #334155;
+    --svg-curve1: #2563eb;
+    --svg-curve2: #dc2626;
+    --svg-shade: rgba(37, 99, 235, 0.12);
+    --font-main: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  body.dark-mode {
+    --bg: #090f1d;
+    --surface: #141e33;
+    --surface-alt: #1d2b44;
+    --sheet-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+    --text: #e2e8f0;
+    --text-muted: #94a3b8;
+    --border: #334155;
+    --border-light: #25344d;
+    --navy: #1e3a5f;
+    --navy-light: #284b7a;
+    --blue: #60a5fa;
+    --blue-soft: rgba(59, 130, 246, 0.18);
+    --red: #f87171;
+    --red-soft: rgba(239, 68, 68, 0.18);
+    --amber: #fbbf24;
+    --amber-soft: rgba(245, 158, 11, 0.18);
+    --green: #4ade80;
+    --green-soft: rgba(34, 197, 94, 0.18);
+    --purple: #c084fc;
+    --purple-soft: rgba(168, 85, 247, 0.18);
+    --clz-bg: rgba(250, 204, 21, 0.22);
+    --clz-text: #fde047;
+    --clz-hidden-bg: #334155;
+    --svg-grid: #334155;
+    --svg-axis: #cbd5e1;
+    --svg-curve1: #60a5fa;
+    --svg-curve2: #f87171;
+    --svg-shade: rgba(96, 165, 250, 0.18);
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-main);
+    font-size: 15px;
+    line-height: 1.72;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+    transition: background 0.2s, color 0.2s;
+  }
+
+  /* Sticky Toolbar */
+  .toolbar {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: var(--navy);
+    color: #fff;
+    padding: 10px 18px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.22);
+  }
+  .tab-group { display: flex; gap: 6px; flex-wrap: wrap; }
+  .tab-btn {
+    background: rgba(255,255,255,0.12);
+    color: #e2e8f0;
+    border: 1px solid rgba(255,255,255,0.18);
+    padding: 7px 14px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 13.5px;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .tab-btn:hover { background: rgba(255,255,255,0.22); }
+  .tab-btn.active {
+    background: #ffffff;
+    color: #0f294a;
+    border-color: #ffffff;
+  }
+  .tool-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .search-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+  .search-input {
+    padding: 6px 10px;
+    border-radius: 7px;
+    border: 1px solid rgba(255,255,255,0.25);
+    background: rgba(255,255,255,0.12);
+    color: #fff;
+    font-size: 13px;
+    width: 170px;
+  }
+  .search-input::placeholder { color: #cbd5e1; }
+  .search-count {
+    font-size: 12px;
+    color: #fde047;
+    margin-left: 6px;
+    min-width: 44px;
+  }
+  .ctrl-select, .ctrl-btn {
+    background: rgba(255,255,255,0.12);
+    color: #fff;
+    border: 1px solid rgba(255,255,255,0.22);
+    padding: 6px 10px;
+    border-radius: 7px;
+    font-size: 13px;
+    cursor: pointer;
+  }
+  .ctrl-select option { color: #0f172a; background: #fff; }
+  .ctrl-btn:hover { background: rgba(255,255,255,0.24); }
+
+  /* Layout Container */
+  .container {
+    max-width: 1080px;
+    margin: 20px auto 64px;
+    padding: 0 16px;
+  }
+  .tab-pane { display: none; }
+  .tab-pane.active { display: block; }
+
+  /* Doc Header */
+  .doc-header {
+    background: linear-gradient(135deg, #0f294a 0%, #1d4ed8 100%);
+    color: #fff;
+    border-radius: 14px;
+    padding: 24px 28px;
+    margin-bottom: 18px;
+    box-shadow: var(--sheet-shadow);
+  }
+  .doc-header h1 { margin: 0 0 6px; font-size: 23px; font-weight: 800; }
+  .doc-header p { margin: 0; font-size: 14px; opacity: 0.92; }
+
+  /* TOC Grid */
+  .toc-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+  .toc-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 13px 16px;
+    text-decoration: none;
+    color: var(--text);
+    box-shadow: var(--sheet-shadow);
+    transition: transform 0.15s, border-color 0.15s;
+    display: block;
+  }
+  .toc-card:hover { transform: translateY(-2px); border-color: var(--blue); }
+  .toc-tag {
+    display: inline-block;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--blue);
+    background: var(--blue-soft);
+    padding: 2px 8px;
+    border-radius: 999px;
+    margin-bottom: 5px;
+  }
+  .toc-title { font-weight: 700; font-size: 15px; display: block; }
+  .toc-sub { font-size: 12.5px; color: var(--text-muted); margin-top: 3px; display: block; }
+
+  /* Diff Summary Details */
+  .diff-summary-details {
+    background: var(--surface);
+    border: 1px solid var(--purple);
+    border-radius: 12px;
+    padding: 14px 18px;
+    margin-bottom: 20px;
+    box-shadow: var(--sheet-shadow);
+  }
+  .diff-summary-details summary {
+    font-weight: 700;
+    color: var(--purple);
+    cursor: pointer;
+    font-size: 14.5px;
+  }
+
+  /* Chapter Section Sheet */
+  .chapter-section {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px 24px 22px;
+    margin-bottom: 22px;
+    box-shadow: var(--sheet-shadow);
+    scroll-margin-top: 76px;
+  }
+  .chapter-banner {
+    background: var(--navy);
+    color: #fff;
+    padding: 12px 18px;
+    border-radius: 9px;
+    margin: 0 0 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    scroll-margin-top: 76px;
+    page-break-after: avoid;
+  }
+  .chapter-banner h2 { margin: 0; font-size: 17.5px; font-weight: 800; }
+  .ch-cloze-tools { display: flex; gap: 6px; }
+  .ch-mini-btn {
+    background: rgba(255,255,255,0.18);
+    color: #fff;
+    border: 1px solid rgba(255,255,255,0.3);
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .ch-mini-btn:hover { background: rgba(255,255,255,0.3); }
+
+  h3 {
+    margin: 22px 0 10px;
+    font-size: 16px;
+    color: var(--blue);
+    border-bottom: 2px solid var(--border-light);
+    padding-bottom: 5px;
+    page-break-after: avoid;
+  }
+  h4 {
+    margin: 14px 0 7px;
+    font-size: 14.5px;
+    color: var(--text);
+    page-break-after: avoid;
+  }
+
+  ul { margin: 6px 0 12px; padding-left: 20px; }
+  li { margin-bottom: 5px; }
+
+  /* Micro Pill Badges */
+  .badge {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 1px 7px;
+    border-radius: 999px;
+    vertical-align: middle;
+    margin-left: 4px;
+    line-height: 1.5;
+  }
+  .badge-yama-a { background: var(--red-soft); color: var(--red); border: 1px solid var(--red); }
+  .badge-yama-b { background: var(--amber-soft); color: var(--amber); border: 1px solid var(--amber); }
+  .badge-emph { background: var(--blue-soft); color: var(--blue); border: 1px solid var(--blue); }
+  .badge-diff { background: var(--purple-soft); color: var(--purple); border: 1px solid var(--purple); }
+  th .badge, .flow-badge .badge, .chapter-banner .badge {
+    background: rgba(253, 224, 71, 0.2) !important;
+    color: #fde047 !important;
+    border-color: #fde047 !important;
+  }
+
+  /* Callout Boxes */
+  .alert-box, .tip-box, .diff-box {
+    border-radius: 9px;
+    padding: 12px 15px;
+    margin: 12px 0;
+    font-size: 14px;
+    page-break-inside: avoid;
+  }
+  .alert-box { background: var(--red-soft); border-left: 4px solid var(--red); }
+  .tip-box { background: var(--amber-soft); border-left: 4px solid var(--amber); }
+  .diff-box { background: var(--purple-soft); border-left: 4px solid var(--purple); }
+  .box-title { font-weight: 800; margin-bottom: 4px; display: block; }
+  .alert-box .box-title { color: var(--red); }
+  .tip-box .box-title { color: var(--amber); }
+  .diff-box .box-title { color: var(--purple); }
+
+  /* Tables */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 12px 0 16px;
+    font-size: 13.8px;
+  }
+  th, td {
+    border: 1px solid var(--border);
+    padding: 8px 11px;
+    text-align: left;
+    vertical-align: top;
+  }
+  th {
+    background: var(--navy);
+    color: #fff;
+    font-weight: 700;
+  }
+  tr:nth-child(even) td { background: var(--surface-alt); }
+  tr { page-break-inside: avoid; }
+  .matrix-yes { color: var(--green); font-weight: 800; }
+  .matrix-no { color: var(--red); font-weight: 800; }
+
+  /* Linear Flowchart */
+  .flow-linear {
+    background: var(--surface-alt);
+    border: 1px solid var(--border-light);
+    border-radius: 10px;
+    padding: 14px;
+    margin: 12px 0 16px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    page-break-inside: avoid;
+  }
+  .flow-step {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 9px 12px;
+    flex: 1 1 130px;
+    min-width: 125px;
+    text-align: center;
+  }
+  .flow-badge {
+    display: inline-block;
+    background: var(--navy);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 999px;
+    margin-bottom: 4px;
+  }
+  .flow-arrow {
+    font-weight: 800;
+    color: var(--blue);
+    font-size: 18px;
+    flex: 0 0 auto;
+  }
+
+  /* Branching Decision Tree */
+  .flow-tree {
+    background: var(--surface-alt);
+    border: 1px solid var(--border-light);
+    border-radius: 10px;
+    padding: 16px;
+    margin: 12px 0 16px;
+    page-break-inside: avoid;
+  }
+  .tree-root {
+    background: var(--navy);
+    color: #fff;
+    padding: 10px 16px;
+    border-radius: 8px;
+    font-weight: 700;
+    text-align: center;
+    max-width: 580px;
+    margin: 0 auto;
+  }
+  .tree-stem {
+    width: 2px;
+    height: 18px;
+    background: var(--border);
+    margin: 0 auto;
+  }
+  .tree-branches {
+    display: grid;
+    gap: 12px;
+  }
+  .tree-branches.cols-2 { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+  .tree-branches.cols-3 { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+  .tree-branch {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 12px 14px;
+  }
+  .tree-cond {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 800;
+    padding: 3px 10px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+  }
+  .cond-ok { background: var(--green-soft); color: var(--green); }
+  .cond-warn { background: var(--red-soft); color: var(--red); }
+  .cond-purple { background: var(--purple-soft); color: var(--purple); }
+  .cond-blue { background: var(--blue-soft); color: var(--blue); }
+  .tree-sublist { margin: 4px 0 0; padding-left: 18px; font-size: 13.5px; }
+
+  /* Card Grid */
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 12px;
+    margin: 12px 0 16px;
+    page-break-inside: avoid;
+  }
+  .info-card {
+    background: var(--surface-alt);
+    border: 1px solid var(--border-light);
+    border-radius: 10px;
+    padding: 13px 15px;
+  }
+  .info-card h4 { margin-top: 0; color: var(--blue); }
+
+  /* Horizontal Bar Chart */
+  .bar-chart {
+    background: var(--surface-alt);
+    border: 1px solid var(--border-light);
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin: 12px 0 16px;
+    page-break-inside: avoid;
+  }
+  .bar-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+    font-size: 13.5px;
+  }
+  .bar-row:last-child { margin-bottom: 0; }
+  .bar-label { width: 175px; flex-shrink: 0; font-weight: 600; }
+  .bar-track {
+    flex: 1;
+    height: 16px;
+    background: var(--border-light);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .bar-fill { height: 100%; border-radius: 999px; background: var(--blue); }
+  .bar-fill.red { background: var(--red); }
+  .bar-fill.amber { background: var(--amber); }
+  .bar-fill.purple { background: var(--purple); }
+  .bar-val { width: 78px; flex-shrink: 0; font-weight: 700; text-align: right; }
+
+  /* Inline SVG Card */
+  .svg-card {
+    background: var(--surface-alt);
+    border: 1px solid var(--border-light);
+    border-radius: 10px;
+    padding: 14px;
+    margin: 12px 0 16px;
+    text-align: center;
+    page-break-inside: avoid;
+  }
+  .svg-card svg { max-width: 100%; height: auto; }
+  .svg-caption { font-size: 12.5px; color: var(--text-muted); margin-top: 6px; }
+
+  /* Feynman Box */
+  .feynman-box {
+    background: var(--surface-alt);
+    border: 1px dashed var(--blue);
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin-top: 18px;
+    page-break-inside: avoid;
+  }
+  .feynman-title { font-weight: 800; color: var(--blue); margin-bottom: 8px; font-size: 14.5px; }
+  .feynman-box details {
+    background: var(--surface);
+    border: 1px solid var(--border-light);
+    border-radius: 8px;
+    padding: 8px 12px;
+    margin-bottom: 8px;
+  }
+  .feynman-box details:last-child { margin-bottom: 0; }
+  .feynman-box summary { font-weight: 700; cursor: pointer; font-size: 13.8px; }
+  .feynman-ans { margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--border-light); font-size: 13.5px; color: var(--text-muted); }
+
+  /* Cloze styling */
+  b.clz {
+    background: var(--clz-bg);
+    color: var(--clz-text);
+    padding: 0 4px;
+    border-radius: 4px;
+    font-weight: 700;
+  }
+  span.cloze {
+    display: inline-block;
+    background: var(--clz-hidden-bg);
+    color: transparent;
+    border-radius: 4px;
+    padding: 0 7px;
+    margin: 0 2px;
+    cursor: pointer;
+    user-select: none;
+    transition: all 0.15s;
+    border: 1px solid var(--border);
+    min-width: 36px;
+    text-align: center;
+  }
+  span.cloze:hover { opacity: 0.85; }
+  span.cloze.revealed {
+    background: var(--green-soft);
+    color: var(--green);
+    border-color: var(--green);
+    font-weight: 700;
+  }
+
+  /* Subbar (Tab 2 & Tab 3) */
+  .subbar {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 16px;
+    margin-bottom: 16px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    box-shadow: var(--sheet-shadow);
+  }
+  .subbar-left, .subbar-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .progress-wrap {
+    width: 160px;
+    height: 10px;
+    background: var(--border-light);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    background: var(--green);
+    transition: width 0.25s ease;
+  }
+  .action-btn, .ch-filter-btn {
+    background: var(--surface-alt);
+    color: var(--text);
+    border: 1px solid var(--border);
+    padding: 6px 12px;
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .action-btn:hover, .ch-filter-btn:hover { border-color: var(--blue); color: var(--blue); }
+  .ch-filter-btn.active, .action-btn.active {
+    background: var(--blue);
+    color: #fff;
+    border-color: var(--blue);
+  }
+
+  /* Tab 3 Sheet Panel */
+  .sheet-panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px 20px;
+    box-shadow: var(--sheet-shadow);
+  }
+  .star-btn {
+    background: none;
+    border: none;
+    font-size: 20px;
+    cursor: pointer;
+    padding: 6px 10px;
+    color: var(--text-muted);
+    line-height: 1;
+  }
+  .star-btn.starred { color: #f59e0b; }
+  .then-cell { cursor: pointer; transition: background 0.15s; }
+  .then-cell.masked {
+    background: var(--clz-hidden-bg) !important;
+    color: transparent !important;
+    user-select: none;
+  }
+  .then-cell.masked * { visibility: hidden; }
+  .trap-badge {
+    display: inline-block;
+    background: var(--red-soft);
+    color: var(--red);
+    border: 1px solid var(--red);
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 1px 7px;
+    border-radius: 999px;
+    margin-left: 6px;
+  }
+
+  /* Search Highlight */
+  mark.search-hl { background: #fde047; color: #0f172a; padding: 0 2px; border-radius: 2px; }
+
+  /* Floating Nav */
+  .float-nav {
+    position: fixed;
+    right: 16px;
+    bottom: 20px;
+    z-index: 900;
+    background: var(--navy);
+    padding: 6px;
+    border-radius: 999px;
+    display: flex;
+    gap: 4px;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.28);
+  }
+  .float-nav button {
+    background: rgba(255,255,255,0.14);
+    color: #fff;
+    border: none;
+    border-radius: 999px;
+    padding: 6px 10px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .float-nav button:hover { background: rgba(255,255,255,0.3); }
+
+  /* Print */
+  @media print {
+    :root, body.dark-mode {
+      --bg: #ffffff;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --border: #cbd5e1;
+      --border-light: #e2e8f0;
+      --navy: #0f294a;
+      --blue: #1d4ed8;
+      --blue-soft: #dbeafe;
+      --red: #b91c1c;
+      --red-soft: #fee2e2;
+      --amber: #b45309;
+      --amber-soft: #fef3c7;
+      --green: #15803d;
+      --green-soft: #dcfce7;
+      --purple: #6d28d9;
+      --purple-soft: #ede9fe;
+    }
+    * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+    .toolbar, .subbar, .toc-grid, .float-nav, .ch-cloze-tools, .tab-pane:not(.active) { display: none !important; }
+    .container { margin: 0; padding: 0; max-width: 100%; }
+    .chapter-section, .sheet-panel, .doc-header { box-shadow: none; border: none; padding: 8px 0; }
+    span.cloze:not(.revealed) {
+      background: transparent !important;
+      color: transparent !important;
+      border: none !important;
+      border-bottom: 1.5px solid #334155 !important;
+      border-radius: 0 !important;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <div class="tab-group">
+    <button class="tab-btn active" data-tab="tab1">Tab 1. 하루통합 노트</button>
+    <button class="tab-btn" data-tab="tab2">Tab 2. 빈칸 인출</button>
+    <button class="tab-btn" data-tab="tab3">Tab 3. If-Then 원포인트</button>
+  </div>
+  <div class="tool-controls">
+    <div class="search-wrap">
+      <input type="text" id="searchInput" class="search-input" placeholder="키워드 실시간 검색...">
+      <span id="searchCount" class="search-count"></span>
+    </div>
+    <select id="fontSelect" class="ctrl-select" title="글꼴 선택">
+      <option value="'Pretendard', sans-serif">Pretendard</option>
+      <option value="'Noto Sans KR', sans-serif">Noto Sans KR</option>
+      <option value="'Noto Serif KR', serif">Noto Serif KR</option>
+      <option value="'Nanum Myeongjo', serif">나눔명조</option>
+    </select>
+    <button id="darkToggle" class="ctrl-btn" title="다크모드 전환">🌙</button>
+    <button id="printBtn" class="ctrl-btn" title="현재 탭 PDF 인쇄">🖨️ PDF</button>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- ==================== TAB 1 ==================== -->
+  <div id="tab1" class="tab-pane active">
+    <div class="doc-header">
+      <h1>12/24 내분비대사학 하루통합 정리본</h1>
+      <p>1교시 PPGL(갈색세포종·부신경절종) · 2-3교시 발기부전(비뇨의학과) · 4-5교시 내분비질환의 병리소견</p>
+    </div>
+
+    <div class="toc-grid">
+      <a href="#ch01" class="toc-card">
+        <span class="toc-tag">CH 01 · 1교시 (내분비내과)</span>
+        <span class="toc-title">PPGL (갈색세포종 · 부신경절종)</span>
+        <span class="toc-sub">카테콜아민 대사 · 선별검사 · 술 전 알파→베타 · 유전/전이</span>
+      </a>
+      <a href="#ch02" class="toc-card">
+        <span class="toc-tag">CH 02 · 2-3교시 (비뇨의학과)</span>
+        <span class="toc-title">발기부전 (Erectile Dysfunction)</span>
+        <span class="toc-sub">Priapism 초응급 · 페이로니 · PDE5i 금기/비교 · 음경 보형물</span>
+      </a>
+      <a href="#ch03" class="toc-card">
+        <span class="toc-tag">CH 03 · 4-5교시 (병리학)</span>
+        <span class="toc-title">내분비질환의 병리소견</span>
+        <span class="toc-sub">뇌하수체 · 갑상선(염증/암 6종) · 췌장(DM) · 부신 피질/수질</span>
+      </a>
+    </div>
+
+    <details class="diff-summary-details" open>
+      <summary>교시 간 / 교수님별 수치·분류 차이 통합 정리 <span class="badge badge-diff">차이</span></summary>
+      <table>
+        <thead>
+          <tr><th>항목</th><th>1교시 (내분비내과)</th><th>4-5교시 (병리학)</th><th>시험장 정리 팁</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>PPGL 유전적 소인(Germline mutation) 비율</strong></td>
+            <td>전체의 <strong>25~33% (약 1/3)</strong></td>
+            <td>개정된 Rule of 10s 기준 <strong>약 40%</strong></td>
+            <td>과거 10% 법칙이 폐기되었고 유전성 비율이 매우 높음(약 1/3~40%)이 핵심.</td>
+          </tr>
+          <tr>
+            <td><strong>PPGL의 악성/전이 분류 개념</strong></td>
+            <td>모든 PPGL은 잠재적 전이 가능성(Metastatic potential) 보유 (전이 빈도 5~10%)</td>
+            <td>형태학으로 전이 예측 불가하여 최근 <strong>악성 종양</strong>으로 공식 분류 변경</td>
+            <td>두 강의 모두 <strong>병리 조직만으로 양·악성 구분 불가 → 평생 추적관찰</strong> 강조.</td>
+          </tr>
+        </tbody>
+      </table>
+    </details>
+
+    <!-- ==================== CH 01 ==================== -->
+    <section class="chapter-section" id="ch01" data-sec="ch01">
+      <div class="chapter-banner" id="banner-ch01">
+        <h2>CH 01 [1교시] PPGL (Pheochromocytoma &amp; Paraganglioma)</h2>
+      </div>
+
+      <div class="alert-box">
+        <span class="box-title">시험 범위 및 출제 제외 알림</span>
+        내분비학 내과 강론의 마지막 강의로, PPGL의 병태생리·임상 양상·진단·수술 전후 관리·유전성·전이 가능성이 핵심 출제 범위입니다.<br>
+        강의 말미의 <strong>MEN / APS 참고 슬라이드 2장</strong>은 배포 자료에 없으며 교수님이 <strong>"문제는 내지 않았으니 참고만 하라"</strong>고 명시했습니다.<br>
+        단, PPGL 본문 내 유전성 증후군으로 다룬 <strong>MEN2(RET), VHL, NF1, SDHx</strong>는 시험 범위에 포함됩니다.
+      </div>
+
+      <h3>1-1. 정의, 분류 및 카테콜아민 합성·대사 경로</h3>
+      <ul>
+        <li><strong>PPGL 스펙트럼</strong>: 교감/부교감 신경계의 신경내분비 세포에서 발생하는 종양으로 두 질환은 하나의 스펙트럼입니다.</li>
+        <li><b class="clz">Pheochromocytoma (갈색세포종)</b>: 부신 수질(Adrenal medulla)의 <b class="clz">Chromaffin cell (크롬친화세포)</b>에서 기원합니다.</li>
+        <li><b class="clz">Paraganglioma (부신경절종)</b>: 부신 외 부신경절(Extra-adrenal paraganglia)에서 기원합니다.</li>
+        <li>흉부·복부·골반의 교감 부신경절종은 대다수가 카테콜아민을 분비합니다.</li>
+        <li>두경부(Head &amp; Neck)의 부교감 부신경절종은 대부분 <b class="clz">비기능성(Non-functioning)</b>이며, 종양 압박 증상이나 영상 검사에서 우연히 발견됩니다. <span class="badge badge-emph">강조</span></li>
+      </ul>
+
+      <div class="flow-linear">
+        <div class="flow-step"><div class="flow-badge">Step 1</div><br><b class="clz">Tyrosine</b></div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step"><div class="flow-badge">Step 2</div><br>L-DOPA → Dopamine</div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step"><div class="flow-badge">Step 3</div><br><b class="clz">Norepinephrine</b><br>(부신경절 우세)</div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step"><div class="flow-badge">PNMT + Cortisol</div><br><b class="clz">Epinephrine</b><br>(부신 수질 우세)</div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step"><div class="flow-badge">COMT 대사</div><br><b class="clz">NMN / MN</b> → VMA</div>
+      </div>
+
+      <div class="svg-card">
+        <svg viewBox="0 0 680 190" width="660" height="185" aria-label="부신 수질 vs 부신경절 카테콜아민 합성 및 COMT 지속 대사 모식도">
+          <rect x="12" y="16" width="295" height="156" rx="10" fill="var(--svg-shade)" stroke="var(--svg-curve1)" stroke-width="1.5"/>
+          <text x="160" y="38" text-anchor="middle" font-size="13" font-weight="700" fill="var(--svg-curve1)">부신 수질 (Adrenal Medulla)</text>
+          <text x="160" y="58" text-anchor="middle" font-size="11.5" fill="var(--svg-axis)">인접 부신 피질 Cortisol 풍부 → PNMT 활성↑</text>
+          <rect x="34" y="72" width="110" height="36" rx="6" fill="var(--surface)" stroke="var(--svg-curve1)"/>
+          <text x="89" y="94" text-anchor="middle" font-size="12" font-weight="700" fill="var(--svg-axis)">Epinephrine 우세</text>
+          <line x1="144" y1="90" x2="178" y2="90" stroke="var(--svg-axis)" stroke-width="1.8"/>
+          <polygon points="178,86 186,90 178,94" fill="var(--svg-axis)"/>
+          <rect x="188" y="72" width="102" height="36" rx="6" fill="var(--surface)" stroke="var(--svg-curve2)"/>
+          <text x="239" y="94" text-anchor="middle" font-size="12" font-weight="700" fill="var(--svg-curve2)">Metanephrine</text>
+          <text x="160" y="132" text-anchor="middle" font-size="11" fill="var(--svg-axis)">과립 누출 → COMT 지속 대사 (안정적 상승)</text>
+          <text x="160" y="152" text-anchor="middle" font-size="11" font-weight="700" fill="var(--svg-curve1)">MN 우세 상승 → 복부(부신) CT 최우선</text>
+
+          <rect x="330" y="16" width="338" height="156" rx="10" fill="var(--svg-shade)" stroke="var(--svg-curve2)" stroke-width="1.5"/>
+          <text x="499" y="38" text-anchor="middle" font-size="13" font-weight="700" fill="var(--svg-curve2)">부신 외 부신경절 (Extra-adrenal Paraganglia)</text>
+          <text x="499" y="58" text-anchor="middle" font-size="11.5" fill="var(--svg-axis)">주변 부신 피질 없음 → PNMT 활성 낮음</text>
+          <rect x="352" y="72" width="126" height="36" rx="6" fill="var(--surface)" stroke="var(--svg-curve2)"/>
+          <text x="415" y="94" text-anchor="middle" font-size="12" font-weight="700" fill="var(--svg-axis)">Norepinephrine 우세</text>
+          <line x1="478" y1="90" x2="512" y2="90" stroke="var(--svg-axis)" stroke-width="1.8"/>
+          <polygon points="512,86 520,90 512,94" fill="var(--svg-axis)"/>
+          <rect x="522" y="72" width="128" height="36" rx="6" fill="var(--surface)" stroke="var(--svg-curve2)"/>
+          <text x="586" y="94" text-anchor="middle" font-size="12" font-weight="700" fill="var(--svg-curve2)">Normetanephrine</text>
+          <text x="499" y="132" text-anchor="middle" font-size="11" fill="var(--svg-axis)">혈중 카테콜아민은 발작성 변동 → 대사산물 측정이 핵심</text>
+          <text x="499" y="152" text-anchor="middle" font-size="11" font-weight="700" fill="var(--svg-curve2)">NMN 우세 상승 → 흉부·복부·골반·두경부 탐색</text>
+        </svg>
+        <div class="svg-caption">부신 피질 Cortisol에 의한 PNMT 활성 차이와 COMT 지속 대사 기전</div>
+      </div>
+
+      <h3>1-2. 아드레날린 수용체 생리 및 임상 양상</h3>
+      <table>
+        <thead>
+          <tr><th>수용체</th><th>생리적 작용</th><th>PPGL 임상 발현</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Alpha-1</strong></td><td>혈관 평활근 수축 (Vasoconstriction)</td><td>지속성 또는 발작성 <b class="clz">고혈압</b> (가장 흔한 징후)</td></tr>
+          <tr><td><strong>Alpha-2</strong></td><td>NE 분비 억제(음성 되먹임), <b class="clz">인슐린 분비 억제</b> + 간 포도당 생성 증가</td><td>술 전 <b class="clz">고혈당</b> / 술 후 억제 소실 시 <b class="clz">반동성 저혈당</b> <span class="badge badge-emph">강조</span></td></tr>
+          <tr><td><strong>Beta-1</strong></td><td>심박수 및 심수축력 증가</td><td>심계항진(Palpitation), 빈맥(Tachycardia)</td></tr>
+          <tr><td><strong>Beta-2</strong></td><td>기관지 확장, 혈관 확장</td><td>알파 차단 전 베타 차단제 단독 투여 시 혈관 확장 차단 → 고혈압 위기</td></tr>
+          <tr><td><strong>Beta-3</strong></td><td>지방분해(Lipolysis), 대사 항진</td><td>체중 감소 등 대사 항진 증상</td></tr>
+        </tbody>
+      </table>
+
+      <ul>
+        <li><strong>고전적 3징 (Classic symptom triad)</strong> <span class="badge badge-yama-a">기출 A</span>: <b class="clz">두통</b> + <b class="clz">심계항진</b> + <b class="clz">심한 발한</b>.</li>
+        <li><strong>기립성 저혈압 (Orthostatic hypotension)</strong>: 만성 혈관 수축으로 유효 혈장량이 감소(<b class="clz">Volume contraction</b>)되어 평시 고혈압이어도 자세 변경 시 발생합니다.</li>
+        <li><strong>발작성 어택 (Paroxysmal attack)</strong>: 대부분 1시간 이내 지속됩니다.</li>
+        <li>유발 요인으로는 미진단 상태의 전신마취·수술, 종양 조작(Tumor manipulation), 과도한 운동, 자세 변화, 임신이 있습니다.</li>
+        <li>드물게 <strong>방광 Paraganglioma</strong>에서는 <b class="clz">배뇨(Voiding)</b> 시 방광 수축에 의해 발작이 유발됩니다.</li>
+      </ul>
+
+      <h3>1-3. 역학 및 유전성 종양 증후군</h3>
+      <div class="bar-chart">
+        <div class="bar-row"><div class="bar-label">PPGL 유전적 소인 (내과)</div><div class="bar-track"><div class="bar-fill" style="width: 33%;"></div></div><div class="bar-val">25~33%</div></div>
+        <div class="bar-row"><div class="bar-label">전이성 PPGL 빈도</div><div class="bar-track"><div class="bar-fill red" style="width: 10%;"></div></div><div class="bar-val">5~10%</div></div>
+        <div class="bar-row"><div class="bar-label">전체 고혈압 중 비율</div><div class="bar-track"><div class="bar-fill amber" style="width: 1%;"></div></div><div class="bar-val">~0.1%</div></div>
+      </div>
+      <ul>
+        <li>연간 발생률은 10만 명당 0.04~0.5명이며, 평균 진단 연령은 <b class="clz">40대</b>입니다(유전성 소인 동반 시 더 이른 나이에 진단).</li>
+        <li>가족력이 없어도 Germline mutation이 존재할 수 있으므로 <strong>모든 PPGL 환자에서 <b class="clz">Universal germline panel testing</b></strong>을 권장합니다. <span class="badge badge-emph">강조</span></li>
+        <li>변이가 확인되면 가족 구성원에 대한 유전 상담 및 스크리닝을 시행합니다.</li>
+      </ul>
+
+      <table>
+        <thead>
+          <tr><th>유전성 증후군</th><th>원인 유전자</th><th>동반 임상 양상</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>MEN 2A</strong></td><td><b class="clz">RET</b></td><td>갑상선 수질암(MTC) + PPGL + 부갑상선기능항진증</td></tr>
+          <tr><td><strong>MEN 2B</strong></td><td><b class="clz">RET</b></td><td>MTC + PPGL + Marfanoid habitus, Mucosal neuroma</td></tr>
+          <tr><td><strong>Von Hippel-Lindau (VHL)</strong></td><td><b class="clz">VHL</b></td><td>눈·뇌 <b class="clz">Hemangioblastoma</b> + 신장 <b class="clz">RCC</b> + PPGL</td></tr>
+          <tr><td><strong>Neurofibromatosis type 1 (NF1)</strong></td><td><b class="clz">NF1</b></td><td>피부 다발성 <b class="clz">Neurofibroma</b> + Cafe-au-lait spot + PPGL</td></tr>
+          <tr><td><strong>SDHx 증후군</strong></td><td>SDHA/B/C/D</td><td>두경부·부신 외 부신경절종. 특히 <b class="clz">SDHB</b> 변이 = <strong>전이성 PPGL 고위험</strong> <span class="badge badge-yama-a">기출 A</span></td></tr>
+        </tbody>
+      </table>
+
+      <h3>1-4. 진단 알고리즘 및 수술 전후 관리</h3>
+      <div class="flow-tree">
+        <div class="tree-root">1단계: 생화학적 선별 검사 우선 (영상 검사보다 선행) <span class="badge badge-yama-a">기출 A</span><br><small>Plasma free metanephrines (유리형) OR 24h Urine fractionated metanephrines (MN·NMN 분리 측정)</small></div>
+        <div class="tree-stem"></div>
+        <div class="tree-branches cols-2">
+          <div class="tree-branch">
+            <span class="tree-cond cond-warn">정상 상한치(ULN) ≥ 3배 상승</span>
+            <ul class="tree-sublist">
+              <li>PPGL 가능성 매우 높음 → <strong>2단계 위치 확인</strong> 진행.</li>
+              <li><strong>해부학적 영상</strong>: <b class="clz">복부 CT</b> 우선 (MN 우세 시 부신 최우선, NMN 우세 시 흉부·골반·두경부 탐색).</li>
+              <li><strong>기능적 영상</strong>: <b class="clz">MIBG</b>, <b class="clz">DOPA</b>, <b class="clz">DOTATATE</b>로 기능성 확인 및 전신 병소 평가.</li>
+            </ul>
+          </div>
+          <div class="tree-branch">
+            <span class="tree-cond cond-purple">경계성 상승 (ULN 1~3배 미만)</span>
+            <ul class="tree-sublist">
+              <li><b class="clz">위양성(False positive)</b> 우선 고려.</li>
+              <li>요인: 심한 스트레스, 채혈 통증·자세(앉은 자세보다 <strong>누워서 안정 후 채혈</strong>), 흡연, 식사, 약물.</li>
+              <li>유발 요인 교정 및 스트레스 해소 후 <strong>재검사</strong> 시행.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-grid">
+        <div class="info-card">
+          <h4>수술 전 내과적 전처치 <span class="badge badge-yama-a">기출 A</span></h4>
+          <ul>
+            <li><strong>1차 TOC</strong>: <b class="clz">Alpha-blocker</b> (<b class="clz">Phenoxybenzamine</b> 비선택적 또는 <b class="clz">Doxazosin</b> α1 선택적) 최소 <b class="clz">2주 이상</b> 투여.</li>
+            <li><strong>혈장량 교정</strong>: 염분을 과도하게 제한하지 않고 <b class="clz">수분 충분히 섭취</b>(필요시 수액)하여 술 후 저혈압 예방.</li>
+            <li><strong>빈맥 조절</strong>: 알파 차단 후 빈맥 지속 시 <b class="clz">Beta-blocker</b> 추가.</li>
+            <li><strong>절대 금기</strong>: 알파 차단 전 베타 차단제 단독 선투여 시 <strong>고혈압 위기</strong> 유발.</li>
+            <li>추가 혈압 조절 필요 시 CCB, ACEi/ARB 고려.</li>
+          </ul>
+        </div>
+        <div class="info-card">
+          <h4>수술 후 관리 &amp; 전이성 PPGL <span class="badge badge-emph">강조</span></h4>
+          <ul>
+            <li><strong>술 직후 2대 감시</strong>: <b class="clz">저혈압</b>(카테콜아민 급감+혈장량 부족) + <b class="clz">저혈당</b>(반동성 인슐린 분비 급증, 비당뇨 환자 포함).</li>
+            <li><strong>완치 확인</strong>: 급성기(다음 날) 피하고 <strong>안정화 후</strong> Metanephrines 측정 (지속 상승 시 잔존 종양).</li>
+            <li><strong>평생 추적</strong>: 병리만으로 양·악성 구분 불가 → 모든 PPGL은 잠재적 전이 가능(5~10%, 림프절·뼈·간·폐) → <b class="clz">평생 추적관찰</b>.</li>
+            <li><strong>전이성 치료</strong>: 알파 차단제로 증상 조절, 필요시 Debulking.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="tip-box">
+        <span class="box-title">[참고 / 출제 제외] MEN &amp; APS 요약</span>
+        <strong>MEN 1 (MEN1)</strong>: Parathyroid + Pituitary + PanNET(Insulinoma 등).<br>
+        <strong>APS 1 (AR, 단일 유전자)</strong>: Mucocutaneous candidiasis + Hypoparathyroidism + Addison disease.<br>
+        <strong>APS 2 (Polygenic)</strong>: Addison disease + Type 1 DM + Autoimmune thyroid disease.
+      </div>
+
+      <div class="feynman-box">
+        <div class="feynman-title">30초 구술 인출 (Feynman Recall) — CH 01</div>
+        <details><summary>Q1. 카테콜아민 자체가 아니라 Metanephrines를 측정하는 이유와 Plasma vs Urine 용어 차이는?</summary><div class="feynman-ans">카테콜아민의 혈중 분비는 발작적이고 변동이 크지만, 과립에서 누출된 카테콜아민이 COMT에 의해 지속적으로 NMN/MN으로 대사되어 안정적으로 높게 유지됩니다. Plasma는 유리형(Free)을, 24h Urine은 MN과 NMN을 분리(Fractionated) 측정합니다.</div></details>
+        <details><summary>Q2. 수술 전 알파 차단제를 먼저 쓰고 베타를 나중에 쓰는 이유와, 고혈압 환자에게 수분을 충분히 주는 이유는?</summary><div class="feynman-ans">알파 차단 없이 베타를 먼저 쓰면 β2 혈관 확장이 차단된 상태에서 α1 혈관 수축이 억제되지 않아 고혈압 위기가 발생합니다. 또한 만성 혈관 수축으로 혈장량이 감소되어 있어, 수분을 보충하지 않으면 종양 제거 직후 심각한 저혈압에 빠집니다.</div></details>
+        <details><summary>Q3. 수술 직후 저혈당이 발생하는 기전과 생화학적 정상화 후에도 평생 추적·유전자 검사가 필요한 이유는?</summary><div class="feynman-ans">α2 자극으로 억제되었던 인슐린 분비가 종양 제거 후 반동성으로 급증해 저혈당이 발생합니다. 또한 병리 조직만으로 양·악성 구분이 불가해 모든 PPGL이 잠재적 전이 가능성을 가지므로 평생 추적이 필요하며, 약 1/3이 유전성이고 가족력 없이도 변이가 있을 수 있어 보편적 유전자 검사가 필수입니다.</div></details>
+      </div>
+    </section>
+
+    <!-- ==================== CH 02 ==================== -->
+    <section class="chapter-section" id="ch02" data-sec="ch02">
+      <div class="chapter-banner" id="banner-ch02">
+        <h2>CH 02 [2·3교시] 발기부전 (Erectile Dysfunction, ED)</h2>
+      </div>
+
+      <h3>2-1. 역학, 해부학 및 원인</h3>
+      <ul>
+        <li><strong>역학</strong>: 40~70세 남성의 <b class="clz">50% 이상</b>이 발기부전을 보유하며, 연령 증가(노화·동맥경화)에 따라 급증합니다.</li>
+        <li><strong>전신 혈관 건강의 조기 지표</strong> <span class="badge badge-emph">강조</span>: 해면체 동맥(Cavernous artery)은 구경이 작아 동맥경화가 먼저 나타나므로, 발기부전은 <b class="clz">심혈관·뇌혈관 질환(CVD)</b>의 초기 신호일 수 있습니다.</li>
+        <li><strong>해부학 ("빙산의 일각")</strong>: 음경 해면체는 외부 노출 부위뿐 아니라 골반 내부까지 깊게 이어져 있습니다(보형물 수술 시 실제 측정 길이 보통 <b class="clz">15~17 cm</b>).</li>
+        <li><strong>주요 원인</strong>: 혈관성(Arterial type, 최다 — 노화·당뇨·고지혈증·대사증후군), <b class="clz">전립선암 로봇 수술 후</b> 신경 다발 손상(최근 외래 최다군), 척수 손상/뇌종양, 테스토스테론 감소, <b class="clz">항우울제</b>(원인 약물 중단 권고), 알코올리즘, 심인성(젊은 환자의 파트너 부담감).</li>
+      </ul>
+
+      <h3>2-2. 특수 비뇨기 질환: 페이로니 병 &amp; 음경 지속발기증 (Priapism)</h3>
+      <ul>
+        <li><strong>Peyronie's disease (페이로니 병)</strong>: 음경 해면체 염증 및 단축(플라크)으로 음경이 한쪽으로 휘어지는 질환입니다.</li>
+        <li>40대 이상 유병률은 약 <b class="clz">10%</b>이며, 모든 환자가 치료 대상은 아니고 <b class="clz">성생활 시 통증 또는 배우자 불편감</b>이 있을 때 수술 적응증이 됩니다.</li>
+        <li>미국에서는 플라크를 녹이는 Collagenase 주사를 쓰나, 국내는 식약처 미승인으로 사용하지 않습니다.</li>
+      </ul>
+
+      <div class="flow-tree">
+        <div class="tree-root">Priapism (음경 지속발기증) — 비뇨의학과 최고 초응급 감별 <span class="badge badge-yama-a">기출 A</span></div>
+        <div class="tree-stem"></div>
+        <div class="tree-branches cols-2">
+          <div class="tree-branch">
+            <span class="tree-cond cond-warn">허혈성 (Ischemic Priapism) — 초응급</span>
+            <ul class="tree-sublist">
+              <li>혈액이 해면체에 고여 빠져나가지 못함 → <b class="clz">허혈·괴사·섬유화</b>.</li>
+              <li>치료 시기를 놓치면 <strong>영구적 발기부전</strong> 발생.</li>
+              <li>주원인: <b class="clz">음경 해면체 자가 주사</b>(최다), 발기부전제 과량 복용.</li>
+              <li>처치: 즉각 비뇨의학과 처치 (<b class="clz">주사기로 고인 혈액 배출</b>).</li>
+            </ul>
+          </div>
+          <div class="tree-branch">
+            <span class="tree-cond cond-ok">비허혈성 (Non-ischemic Priapism) — 비응급</span>
+            <ul class="tree-sublist">
+              <li>외상 등에 의한 혈관 손상으로 혈류가 계속 순환됨.</li>
+              <li>허혈 위험이 적어 초응급은 아님.</li>
+              <li>진단 및 치료: <b class="clz">혈관조영술(Angiography)</b>로 확인 후 <b class="clz">색전술(Embolization)</b>.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <h3>2-3. 진단 평가 및 치료 단계 (AUA 진료지침: 1996 → 2010 → 2018 개정)</h3>
+      <div class="flow-linear">
+        <div class="flow-step"><div class="flow-badge">평가</div><br>병력·설문·신체진찰<br>혈액(<b class="clz">당뇨·고지혈증·Total T</b>)</div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step"><div class="flow-badge">특수검사</div><br><b class="clz">Rigiscan</b>(3박4일 입원)<br>도플러 US / 혈관조영</div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step"><div class="flow-badge">1차 기본</div><br><b class="clz">생활습관 교정</b><br>(식습관·운동)</div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step"><div class="flow-badge">1차 약물</div><br><b class="clz">PDE5 inhibitor</b><br>(저테스토스테론 시 TRT)</div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step"><div class="flow-badge">무반응/수술</div><br><b class="clz">음경 보형물</b><br>(만족도 ~86%)</div>
+      </div>
+
+      <ul>
+        <li><strong>야간 음경 발기 측정법 (<b class="clz">Rigiscan</b>)</strong>: 수면 중 자연 발기를 측정하여 <strong>법적 문제(성범죄 혐의자의 발기불능 주장 증명)</strong>나 기질적 원인 감별에 사용합니다.</li>
+        <li><b class="clz">3박 4일(3일 밤) 입원</b>이 필요하며, 환자가 의도적으로 잠을 자지 않으면 오류가 발생합니다.</li>
+        <li><strong>젊은 심인성 환자</strong>: 초음파 등으로 기질적 이상이 없음을 확신시켜 주고, 필요시 정신과 협진(Psychosexual counseling) 및 Tadalafil daily 요법을 고려합니다.</li>
+      </ul>
+
+      <div class="alert-box">
+        <span class="box-title">PDE5 Inhibitor 절대 금기 및 대표 부작용 <span class="badge badge-yama-a">기출 A</span></span>
+        심혈관 질환으로 <b class="clz">Nitroglycerin (질산염)</b>을 복용 중인 환자에게 PDE5 inhibitor를 투여하면 치명적인 <b class="clz">저혈압 쇼크</b>가 발생하므로 <strong>절대 금기</strong>입니다.<br>
+        대표 부작용은 혈관 확장에 의한 <b class="clz">안면 홍조(Flushing)</b>, 두통, 근육통이며, 부작용이나 효과 부족 시 용량을 조절합니다.
+      </div>
+
+      <table>
+        <thead>
+          <tr><th>약제 (상품명)</th><th>약동학 및 식사 영향</th><th>적응증 및 용량</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Sildenafil</strong> (Viagra)</td>
+            <td>효과가 가장 강력하나, <b class="clz">거한 식사 후 복용 시 흡수율 저하</b>.</td>
+            <td>발기부전(ED), <b class="clz">폐동맥 고혈압(PAH)</b> FDA 승인.</td>
+          </tr>
+          <tr>
+            <td><strong>Tadalafil</strong> (Cialis)</td>
+            <td><b class="clz">긴 반감기</b>로 매일 복용 가능, 식사 영향 적음(최근 대세). 알약·필름제 존재.</td>
+            <td>ED &amp; <b class="clz">전립선 비대증(BPH)</b>: <b class="clz">Daily 5 mg</b> (필요시 20 mg)<br><b class="clz">폐동맥 고혈압(PAH)</b>: <b class="clz">Daily 40 mg</b> (FDA 승인).</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <ul>
+        <li><strong>2차 치료 및 대체 요법</strong>: 진공 유발 기구(Vacuum device), 요도 내 약물 주입(국내 미유통), 음경 해면체 자가 주사(부작용: <b class="clz">Priapism</b> 및 반복 시 <strong>음경 딱딱해짐/섬유화</strong>), 실험적 치료(ESWT, 줄기세포, PRP).</li>
+        <li><strong>음경 보형물 삽입술 (Penile Prosthesis)</strong>: 만족도가 약 <b class="clz">86%</b>로 매우 높아, 최신 가이드라인에서는 PDE5i 무반응 시 단계적 치료를 다 거치지 않고 바로 권유 가능합니다.</li>
+        <li><strong>굴곡형(Rigid)</strong>은 계속 서 있는 형태이며, <strong>팽창형(Inflatable)</strong>은 <b class="clz">음낭의 펌프</b>를 눌러 <b class="clz">방광 옆 골반의 저장고(Reservoir)</b> 물을 해면체로 이동시켜 발기합니다.</li>
+        <li><strong>수술 기구 및 최대 합병증</strong>: Hegar dilator(확장기)로 길이 측정(15~17 cm)하며, Priapism 후유증으로 해면체가 굳은 경우 <b class="clz">Cavernotome</b>으로 긁어냅니다.</li>
+        <li>최대 합병증은 <b class="clz">감염(Infection)</b>이며, 발생 시 <strong>무조건 보형물 제거</strong>가 원칙입니다(예방: <strong>장갑 2겹 + Betadine 소독</strong>). <span class="badge badge-emph">강조</span></li>
+      </ul>
+
+      <div class="feynman-box">
+        <div class="feynman-title">30초 구술 인출 (Feynman Recall) — CH 02</div>
+        <details><summary>Q1. 허혈성 vs 비허혈성 Priapism의 응급도, 병태생리, 치료 차이는?</summary><div class="feynman-ans">허혈성은 혈액이 고여 빠져나가지 못해 괴사·영구 발기부전을 유발하는 비뇨의학과 최고 초응급으로, 즉각 주사기로 혈액을 배출해야 합니다. 비허혈성은 혈관 손상으로 혈류가 계속 순환하므로 초응급은 아니며, 혈관조영술 후 색전술로 치료합니다.</div></details>
+        <details><summary>Q2. PDE5 inhibitor 처방 시 절대 금기 약물과 Sildenafil vs Tadalafil의 임상적 차이는?</summary><div class="feynman-ans">Nitroglycerin(질산염) 복용 환자에게 투여 시 저혈압 쇼크가 발생하므로 절대 금기입니다. Sildenafil은 강력하나 식후 흡수율이 떨어지고, Tadalafil은 반감기가 길고 식사 영향이 적어 BPH와 ED의 Daily 5 mg 요법으로 대세를 이룹니다.</div></details>
+        <details><summary>Q3. 음경 보형물 수술의 최대 합병증 대처 원칙과 팽창형 보형물의 작동 원리는?</summary><div class="feynman-ans">감염 발생 시 무조건 보형물을 제거해야 하므로 2중 장갑과 Betadine 소독으로 예방합니다. 팽창형은 음낭의 펌프를 눌러 방광 옆 골반 저장고(Reservoir)의 물을 해면체 실린더로 이동시켜 발기합니다.</div></details>
+      </div>
+    </section>
+
+    <!-- ==================== CH 03 ==================== -->
+    <section class="chapter-section" id="ch03" data-sec="ch03">
+      <div class="chapter-banner" id="banner-ch03">
+        <h2>CH 03 [4·5교시] 내분비질환의 병리소견 (뇌하수체·갑상선·췌장·부신)</h2>
+      </div>
+
+      <h3>3-1. 뇌하수체 (Pituitary Gland)</h3>
+      <ul>
+        <li><strong>전엽(80%)</strong>: 상피세포로 구성되어 6종 호르몬(GH[최다 비율], Prolactin, ACTH, FSH, LH, TSH)을 직접 합성·분비합니다.</li>
+        <li><strong>후엽(20%)</strong>: 변형 신경교세포로, 시상하부에서 합성된 ADH와 Oxytocin의 분비만 담당합니다.</li>
+        <li><strong>뇌하수체 선종 (Pituitary Adenoma / PitNET)</strong>: Hyperpituitarism의 최다 원인(35~60세 호발)이며, 2종 이상 분비 시 <b class="clz">GH + Prolactin</b> 조합이 가장 흔합니다.</li>
+        <li>크기 <b class="clz">1 cm</b> 기준으로 Microadenoma(&lt;1 cm)와 Macroadenoma(≥1 cm)로 나눕니다.</li>
+        <li>정상 뇌하수체와 달리 지지 구조인 <b class="clz">Reticulin fiber 소실</b>이 진단에 도움이 되며, 전사인자 염색(예: <b class="clz">SF1 = Gonadotroph</b>)으로 계열을 분류합니다.</li>
+        <li><strong>악성(Carcinoma) 진단 기준</strong> <span class="badge badge-emph">강조</span>: 단순 피막 침윤(Invasive pattern)만으로는 암종이 아니며, <b class="clz">원격 전이(Metastasis)</b> 증거가 있을 때만 Carcinoma로 진단합니다.</li>
+        <li><strong>종괴 효과</strong>: 시야 장애, 두개내압 상승, <b class="clz">Pituitary apoplexy</b>(선종 내 급성 출혈 → 급격한 ICP 상승·뇌간 압박 초응급).</li>
+        <li><strong>뇌하수체기능저하증 (Hypopituitarism)</strong>: 전엽 정상 세포 <b class="clz">75% 이상 소실</b> 시 발생합니다.</li>
+        <li>주요 원인: <b class="clz">Sheehan syndrome</b>(임신 중 비대 → 분만 후 혈류 급감으로 허혈 괴사), Rathke cleft cyst, <b class="clz">Empty sella syndrome</b>(Diaphragma sellae 결손 → CSF 유입으로 전엽 압박·파괴).</li>
+        <li><strong>후엽 질환</strong>: Central DI(ADH 저하 → 다뇨) vs <b class="clz">SIADH</b>(ADH 과다 → 저나트륨혈증; 최다 원인은 <strong>타 장기 악성 종양의 이소성 ADH 분비</strong>).</li>
+      </ul>
+
+      <h3>3-2. 갑상선 염증성 질환 &amp; 종양성 질환</h3>
+      <table>
+        <thead>
+          <tr><th>구분</th><th>하시모토 갑상선염 (Hashimoto)</th><th>아급성 육아종성 갑상선염 (De Quervain)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>임상 특징</strong></td><td>45~65세 여성(10~20:1). <b class="clz">무통성(Painless)</b> 비대, 점진적 기능저하(요오드 풍부 지역 최다 원인).</td><td>40~50세 여성 호발. <b class="clz">갑상선 통증 최다 원인</b>. <b class="clz">자가제한적(6~8주 정상 회복)</b>.</td></tr>
+          <tr><td><strong>병리 소견</strong></td><td><b class="clz">Germinal center</b> 동반 림프구·형질세포 침윤, 여포 위축, <b class="clz">Oncocytic (Hurthle) cell</b> 변화(풍부한 호산성 세포질).</td><td>초기 호중구 미세농양 → <b class="clz">육아종성 염증(상피양세포 + 다핵거대세포)</b> → 만성 섬유화.</td></tr>
+          <tr><td><strong>합병증/위험</strong></td><td><b class="clz">Extranodal marginal zone B-cell lymphoma</b> 발생 위험 증가 <span class="badge badge-emph">강조</span></td><td>대개 후유증 없이 회복.</td></tr>
+        </tbody>
+      </table>
+
+      <div class="bar-chart">
+        <div class="bar-row"><div class="bar-label">갑상선 유두암 (PTC)</div><div class="bar-track"><div class="bar-fill" style="width: 85%;"></div></div><div class="bar-val">&gt;85%</div></div>
+        <div class="bar-row"><div class="bar-label">갑상선 여포암 (FTC)</div><div class="bar-track"><div class="bar-fill amber" style="width: 15%;"></div></div><div class="bar-val">5~15%</div></div>
+        <div class="bar-row"><div class="bar-label">갑상선 수질암 (MTC)</div><div class="bar-track"><div class="bar-fill purple" style="width: 5%;"></div></div><div class="bar-val">~5%</div></div>
+      </div>
+
+      <div class="flow-tree">
+        <div class="tree-root">갑상선 여포성 결절의 핵심 병리 감별 트리 <span class="badge badge-yama-a">기출 A</span></div>
+        <div class="tree-stem"></div>
+        <div class="tree-branches cols-3">
+          <div class="tree-branch">
+            <span class="tree-cond cond-warn">PTC 3대 핵 특징 중 ≥2개 존재</span>
+            <ul class="tree-sublist">
+              <li><strong>갑상선 유두암 (PTC)</strong> 확진 (피막이 있어도 PTC!).</li>
+              <li>① 크기·모양 변화(확대·중첩)</li>
+              <li>② 핵막 불규칙(<b class="clz">Nuclear groove</b>, <b class="clz">Intranuclear pseudoinclusion</b>)</li>
+              <li>③ 크로마틴 투명화(<b class="clz">Ground-glass</b> / Orphan Annie eye)</li>
+              <li>유전자: <b class="clz">BRAF V600E</b>, RET 재배열.</li>
+            </ul>
+          </div>
+          <div class="tree-branch">
+            <span class="tree-cond cond-blue">PTC 핵 X + 피막 잘 형성</span>
+            <ul class="tree-sublist">
+              <li>유전자: <b class="clz">RAS 점돌연변이</b>.</li>
+              <li><strong>피막·혈관 침윤 없음</strong> → <b class="clz">여포선종 (FA)</b>.</li>
+              <li><strong>피막 완전 관통 또는 혈관 침윤 있음</strong> → <b class="clz">여포암 (FTC)</b> (세포학적 차이 없어 FNA만으로 감별 불가!).</li>
+              <li>혈관 침윤: &lt;4개 Limited / ≥4개 Extensive.</li>
+            </ul>
+          </div>
+          <div class="tree-branch">
+            <span class="tree-cond cond-ok">PTC 핵 X + 피막 없음 / 비염증 증식</span>
+            <ul class="tree-sublist">
+              <li><strong>Follicular nodular disease</strong> (Nodular goiter).</li>
+              <li>대·소 여포 혼재, 성장인자/사이토카인 기전.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <table>
+        <thead>
+          <tr><th>기타 갑상선 악성 종양</th><th>기원 / 호발</th><th>핵심 병리 및 진단 기준</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>갑상선 수질암 (MTC)</strong> <span class="badge badge-yama-a">기출 A</span></td>
+            <td><b class="clz">Parafollicular (C-cell)</b><br>70% 산발성, 소수 MEN2 (<b class="clz">RET</b>)</td>
+            <td><b class="clz">Calcitonin</b> 과분비 → <b class="clz">Amyloid 침착</b> (<b class="clz">Congo red</b> 편광 <strong>Apple-green</strong>) + EM 신경내분비 과립.</td>
+          </tr>
+          <tr>
+            <td><strong>PDTC / Diff. High-grade CA</strong></td>
+            <td>중간~불량 예후</td>
+            <td><strong>PDTC</strong>: Solid/Trabecular/Insular + PTC핵 X + (높은 Mitosis / 종양 괴사 / Convoluted nuclei 중 ≥1).<br><strong>Diff. High-grade</strong>: PTC/FTC에 높은 Mitosis 또는 괴사.</td>
+          </tr>
+          <tr>
+            <td><strong>역형성암 (Anaplastic CA)</strong></td>
+            <td>고령 (<b class="clz">65~75세</b>), 최악 예후</td>
+            <td>미분화(거대/다형성/방추세포). <strong>갑상선 원발 편평세포암(SCC)도 역형성암으로 분류</strong>.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>3-3. 내분비 췌장 (당뇨병 병리)</h3>
+      <table>
+        <thead>
+          <tr><th>구분</th><th>제1형 당뇨병 (Type 1 DM)</th><th>제2형 당뇨병 (Type 2 DM)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>기전 / 호발</strong></td><td>소아·청소년, 자가면역(HLA 유전자)</td><td>성인·비만, 인슐린 저항성 → 보상적 과분비 후 탈진</td></tr>
+          <tr><td><strong>췌장 소도 병리</strong></td><td><b class="clz">Insulitis (림프구 염증)</b> + 위축 + 베타세포 소실</td><td>염증(Insulitis) 없이 <b class="clz">Amyloid 침착</b> <span class="badge badge-emph">강조</span></td></tr>
+        </tbody>
+      </table>
+      <ul>
+        <li><strong>대혈관 합병증</strong>: 고혈당 → 내피 손상 → 동맥경화 촉진 → MI, 뇌졸중, 하지 괴저(비외상성 하지 절단 최다 원인).</li>
+        <li><strong>미세혈관 합병증</strong>: 고혈당 부산물(<b class="clz">AGEs</b>) → <b class="clz">기저막 비후(Basement membrane thickening)</b>.</li>
+        <li><strong>당뇨병성 신병증 (ESRD 최다 원인)</strong>: 정상 GBM(<b class="clz">300~400 nm</b>)이 현저히 두꺼워지고, 메산지움 경화로 둥근 <b class="clz">Kimmelstiel-Wilson 결절</b>이 형성됩니다.</li>
+      </ul>
+
+      <h3>3-4. 부신 피질 및 수질 병리</h3>
+      <table>
+        <thead>
+          <tr><th>부신 질환군</th><th>세부 분류 및 핵심 병리 소견</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Cushing syndrome</strong></td>
+            <td><strong>Exogenous (외인성, 최다)</strong>: 외부 스테로이드 → 부신 피질 <b class="clz">위축(Atrophy)</b>.<br><strong>Endogenous (내인성)</strong>: ACTH 의존성(뇌하수체 Corticotroph adenoma 최다) vs 비의존성(부신 피질 <b class="clz">Adenoma</b> 최다) → 피질 과형성/선종/암종.</td>
+          </tr>
+          <tr>
+            <td><strong>Hyperaldosteronism</strong></td>
+            <td><strong>Primary</strong>: 레닌 억제(저하), <b class="clz">양측성 과형성(Hyperplasia) 최다</b> &gt; 선종.<br><strong>Secondary</strong>: 신관류 감소 → RAS 활성화 → 레닌 상승.</td>
+          </tr>
+          <tr>
+            <td><strong>CAH (21-OH 결핍)</strong></td>
+            <td>글루코·미네랄 경로 차단 → <b class="clz">성호르몬(안드로겐) 과다</b>.<br>완전 결핍(<b class="clz">Salt-wasting</b>: 출생 직후 저나트륨혈증·치명적, 남아 진단 지연 위험) / Simple virilizing / Non-classic(경증).</td>
+          </tr>
+          <tr>
+            <td><strong>부신 피질 기능저하</strong></td>
+            <td><strong>Primary acute (Adrenal crisis)</strong>: 중증 세균 감염 → DIC/쇼크 → 부신 혈류 급감.<br><strong>Primary chronic (<b class="clz">Addison disease</b>)</strong>: 자가면역, 결핵(TB), AIDS, 전이암.<br><strong>Secondary</strong>: 시상하부/뇌하수체 병변.</td>
+          </tr>
+          <tr>
+            <td><strong>피질 선종 vs 암종</strong></td>
+            <td><strong>Adenoma</strong>: 단발성, 경계 명확, <b class="clz">&lt;5 cm</b>, Clear cell(Lipid-rich) / Eosinophilic(Lipid-poor).<br><strong>Carcinoma</strong>: 크고 괴사·출혈, Solid/Trabecular, <b class="clz">Reticulin fiber 파괴</b>, 비정형 유사분열(≥3갈래) → <b class="clz">Modified Weiss / Reticulin algorithm</b>으로 진단.</td>
+          </tr>
+          <tr>
+            <td><strong>갈색세포종 (수질)</strong></td>
+            <td>형태학으로 전이 예측 불가 → <strong>악성 종양으로 분류</strong>(유전성 약 40%).<br>현미경상 <b class="clz">Zellballen pattern</b>, Potassium dichromate 처리 시 짙은 갈색 산화, EM 과립.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="tip-box">
+        <span class="box-title">강의 말미 증례 함정 포인트 <span class="badge badge-yama-a">기출 A</span></span>
+        조절되지 않는 고혈압 + 부신에 경계가 명확한 3 cm 노란색 종괴(Clear cell 구성) + 혈중 <strong>Epinephrine 정상</strong> → 갈색세포종(Epi 정상)도 아니고 과형성(경계 불명확)도 아닌 <b class="clz">부신 피질 선종 (알도스테론 생성 선종)</b>입니다.
+      </div>
+
+      <div class="feynman-box">
+        <div class="feynman-title">30초 구술 인출 (Feynman Recall) — CH 03</div>
+        <details><summary>Q1. 갑상선 유두암(PTC)의 핵심 진단 기준과, 여포선종(FA) vs 여포암(FTC)의 유일한 감별 기준은?</summary><div class="feynman-ans">PTC는 유두상 구조가 아니라 3대 핵 특징(크기·모양, 핵막 불규칙[Groove/Pseudoinclusion], 크로마틴 투명화[Ground-glass]) 중 2개 이상이 필수이며 BRAF V600E가 흔합니다. FA와 FTC는 세포학적 차이가 없어 오직 피막 완전 관통 침윤 또는 혈관 침윤 유무로만 감별합니다.</div></details>
+        <details><summary>Q2. 하시모토 갑상선염과 De Quervain 갑상선염의 임상·병리적 차이는?</summary><div class="feynman-ans">하시모토는 무통성·점진적 기능저하, Germinal center 동반 림프구 침윤, Oncocytic cell 변화가 특징이며 Marginal zone B-cell lymphoma 위험이 높습니다. De Quervain은 갑상선 통증의 최다 원인이며 다핵거대세포 육아종을 보이나 6~8주 내 회복되는 자가제한적 질환입니다.</div></details>
+        <details><summary>Q3. T1DM vs T2DM의 췌장 소도 병리 차이와, 외인성 vs 내인성 쿠싱 증후군의 부신 피질 차이는?</summary><div class="feynman-ans">췌장 소도에서 T1DM은 Insulitis와 베타세포 소실이, T2DM은 염증 없이 Amyloid 침착이 특징입니다. 외인성 쿠싱은 외부 스테로이드의 음성 되먹임으로 부신 피질이 위축되며, 내인성은 과형성·선종·암종이 관찰됩니다.</div></details>
+      </div>
+    </section>
+  </div>
+
+  <!-- ==================== TAB 2 ==================== -->
+  <div id="tab2" class="tab-pane">
+    <div class="subbar">
+      <div class="subbar-left">
+        <strong id="clozeCounter">확인됨: 0 / 0 (0%)</strong>
+        <div class="progress-wrap"><div id="clozeProgress" class="progress-fill"></div></div>
+      </div>
+      <div class="subbar-right">
+        <button id="showAllCloze" class="action-btn">전체 정답 보기</button>
+        <button id="hideAllCloze" class="action-btn">전체 빈칸 숨기기</button>
+      </div>
+    </div>
+    <div id="clozeContainer"></div>
+  </div>
+
+  <!-- ==================== TAB 3 ==================== -->
+  <div id="tab3" class="tab-pane">
+    <div class="subbar">
+      <div class="subbar-left">
+        <button class="ch-filter-btn active" data-filter="ALL">전체</button>
+        <button class="ch-filter-btn" data-filter="CH 01">CH 01 (PPGL)</button>
+        <button class="ch-filter-btn" data-filter="CH 02">CH 02 (발기부전)</button>
+        <button class="ch-filter-btn" data-filter="CH 03">CH 03 (병리)</button>
+        <button id="weakFilterBtn" class="action-btn">체크한 약점만 보기 (0)</button>
+      </div>
+      <div class="subbar-right">
+        <button id="hideAllThen" class="action-btn">Then 전체 숨기기</button>
+        <button id="showAllThen" class="action-btn">Then 전체 보기</button>
+        <button id="shuffleThen" class="action-btn">순서 섞기</button>
+        <button id="resetOrderThen" class="action-btn">원래 순서</button>
+      </div>
+    </div>
+
+    <div class="sheet-panel">
+      <table id="ifThenTable">
+        <thead>
+          <tr>
+            <th style="width: 48px; text-align: center;">★</th>
+            <th style="width: 92px;">Chapter</th>
+            <th style="width: 40%;">If : 임상 상황 / 조건</th>
+            <th>Then : 정답 / 처치 / 수치 (클릭하여 가리기)</th>
+          </tr>
+        </thead>
+        <tbody id="ifThenBody">
+          <!-- CH 01 -->
+          <tr data-ch="CH 01" data-row-id="r01" data-orig-idx="1"><td style="text-align:center;"><button class="star-btn">☆</button></td><td><strong>CH 01</strong></td><td>두통 + 심계항진 + 심한 발한(Classic triad) + 발작성 고혈압</td><td class="then-cell">PPGL 의심 → 1차 선별 검사: <strong>Plasma free metanephrines</strong> 또는 <strong>24h Urine fractionated metanephrines</strong> <span class="trap-badge">함정: CT 먼저 시행 금지</span></td></tr>
+          <tr data-ch="CH 01" data-row-id="r02" data-orig-idx="2"><td style="text-align:center;"><button class="star-btn">☆</button></td><td><strong>CH 01</strong></td><td>선별 검사 Metanephrines가 정상 상한치(ULN)의 1.5~2배 경계성 상승</td><td class="then-cell">위양성(스트레스, 약물, 앉은 자세 채혈) 요인 교정 후 누워서 안정 채혈 재검 <span class="trap-badge">함정: 3배 미만으로 즉시 확진/수술 금지</span></td></tr>
+          <tr data-ch="CH 01" data-row-id="r03" data-orig-idx="3"><td style="text-align:center;"><button class="star-btn">☆</button></td><td><strong>CH 01</strong></td><td>선별 검사에서 Metanephrine(MN)이 주로 상승</td><td class="then-cell">부신 수질(복부) 병변 가능성 최우선 (코르티솔 → PNMT 활성 → Epi 생성) <span class="trap-badge">함정: NMN 우세 시 부신 외 부신경절 탐색</span></td></tr>
+          <tr data-ch="CH 01" data-row-id="r04" data-orig-idx="4"><td style="text-align:center;"><button class="star-btn">☆</button></td><td><strong>CH 01</strong></td><td>PPGL 수술 전 내과적 전처치 1차 원칙</td><td class="then-cell"><strong>Alpha-blocker</strong>(Phenoxybenzamine/Doxazosin) <strong>최소 2주 이상</strong> + 충분한 수분 보충 <span class="trap-badge">함정: 알파 전 Beta 단독 투여 시 고혈압 위기</span></td></tr>
+          <tr data-ch="CH 01" data-row-id="r05" data-orig-idx="5"><td style="text-align:center;"><button class="star-btn">☆</button></td><td><strong>CH 01</strong></td><td>알파 차단제 2주 투여 후 혈압은 안정되었으나 빈맥 지속</td><td class="then-cell">심박수 조절 위해 <strong>Beta-blocker 추가</strong> <span class="trap-badge">함정: 알파 차단 후 베타 추가는 표준 치료</span></td></tr>
+          <tr data-ch="CH 01" data-row-id="r06" data-orig-idx="6"><td style="text-align:center;"><button class="star-btn">☆</button></td><td><strong>CH 01</strong></td><td>PPGL 종양 절제술 직후 회복실 집중 감시 2대장</td><td class="then-cell"><strong>저혈압</strong>(혈장량 부족+카테콜아민 급감) + <strong>반동성 저혈당</strong>(α2 억제 소실 → 인슐린 급증) <span class="trap-badge">함정: 비당뇨 환자도 저혈당 발생</span></td></tr>
+          <tr data-ch="CH 01" data-row-id="r07" data-orig-idx="7"><td style="text-align:center;"><button class="star-btn">☆</button></td><td><strong>CH 01</strong></td><td>PPGL 수술 후 생화학적 완치 확인 시기</td><td class="then-cell">급성기 스트레스 해소 및 안정화 후 Metanephrines 측정 <span class="trap-badge">함정: 수술 다음 날 측정 시 스트레스 위양성</span></td></tr>
+          <tr data-ch="CH 01" data-row-id="r08" data-orig-idx="8"><td style="text-align:center;"><button class="star-btn">☆</button></td><td><strong>CH 01</strong></td><td>배뇨(Voiding) 시 발작성 고혈압·두통 유발</td><td class="then-cell">방광(Bladder) Paraganglioma 의심 <span class="trap-badge">함정: 드물지만 전형적 임상 단서</span></td></tr>
+          <tr data-ch="CH 01" data-row-id="r09" data-orig-idx="9"><td style="text-align:center;"><button class="star-btn">☆</button></td><td><strong>CH 01</strong></td><td>두경부(Head &amp; Neck) 부교감 부신경절종</td><td class="then-cell">대부분 <strong>비기능성(Non-functioning)</strong>, 압박 증상·영상 우연 발견 <span class="trap-badge">함정: 고혈압 발작이 주증상이 아님</span></td></tr>
+          <tr data-ch="CH 01" data-row-id="r10" data-orig-idx="10"><td style="text-align:center;"><button class="star-btn">☆</button></td><td><strong>CH 01</strong></td><td>PPGL 환자에서 SDHB 유전자 변이 확인</td><td class="then-cell"><strong>전이성 PPGL(Metastatic PPGL) 고위험군</strong>으로 면밀한 추적 <span class="trap-badge">함정: 병리 조직만으로 양·악성 구분 불가</span></td></tr>
+          <tr data-ch="CH 01" data-row-id="r11" data-orig-idx="11"><td style="text-align:center;"><button class="star-btn">☆</button></td><td><strong>CH 01</strong></td><td>가족력 없는 산발성 양상의 PPGL 진단</td><td class="then-cell">모든 환자에서 <strong>Universal germline panel testing</strong> + <strong>평생 추적관찰</strong> <span class="trap-badge">함정: 가족력 없다고 유전자 검사 생략 금지</span></td></tr>
+          <!-- CH 02 -->
+          <tr data-ch="CH 02" data-row-id="r12" data-orig-idx="12"><td style="text-align:center;"><button class="star-btn">☆</button></td><td><strong>CH 02</strong></td><td>발기부전 환자 + 협심증으로 Nitroglycerin 복용 중</td><td class="then-cell"><strong>PDE5 inhibitor 절대 금기</strong> (치명적 <strong>저혈압 쇼크</strong>) <span class="trap-badge">함정: 고혈압 위기가 아님</span></td></tr>
+          <tr data-ch="CH 02" data-row-id="r13" data-orig-idx="13"><td style="text-align:center;"><button class="star-btn">☆</button></td><td><strong>CH 02</strong></td><td>음경 해면체 자가 주사 후 수 시간 이상 통증 동반 지속 발기</td><td class="then-cell"><strong>허혈성 지속발기증(Ischemic priapism)</strong> → 비뇨의학과 초응급 혈액 배출 <span class="trap-badge">함정: 방치 시 괴사·영구 발기부전</span></td></tr>
+          <tr data-ch="CH 02" data-row-id="r14" data-orig-idx="14"><td style="text-align:center;"><button class="star-btn">☆</button></td><td><strong>CH 02</strong></td><td>회음부 외상 후 통증 없는 지속 발기 (혈류 유지)</td><td class="then-cell"><strong>비허혈성 지속발기증(Non-ischemic)</strong> → <strong>Angiography 후 Embolization</strong> <span class="trap-badge">함정: 초응급 혈액 배출 대상 아님</span></td></tr>
+          <tr data-ch="CH 02" data-row-id="r15" data-orig-idx="15"><td style="text-align:center;"><button class="star-btn">☆</button></td><td><strong>CH 02</strong></td><td>음경 해면체 플라크 + 음경 만곡 + 성생활 시 통증/배우자 불편감</td><td class="then-cell"><strong>페이로니 병(Peyronie's disease)</strong> 수술 적응증 <span class="trap-badge">함정: 증상 없는 모든 환자가 수술 대상 아님</span></td></tr>
+          <tr data-ch="CH 02" data-row-id="r16" data-orig-idx="16"><td style="text-align:center;"><button class="star-btn">☆</button></td><td><strong>CH 02</strong></td><td>전립선비대증(BPH) + 경증 ED 동시 치료 (식사 무관 매일 복용)</td><td class="then-cell"><strong>Tadalafil 5 mg daily 요법</strong> (PAH용은 40 mg daily) <span class="trap-badge">함정: Sildenafil은 식후 흡수 저하</span></td></tr>
+          <tr data-ch="CH 02" data-row-id="r17" data-orig-idx="17"><td style="text-align:center;"><button class="star-btn">☆</button></td><td><strong>CH 02</strong></td><td>발기부전 환자 초기 필수 혈액 검사 3대장</td><td class="then-cell"><strong>당뇨, 고지혈증, Total testosterone</strong> (CVD 동반 위험 필수 평가) <span class="trap-badge">함정: 단순 비뇨기 질환으로만 보면 안 됨</span></td></tr>
+          <tr data-ch="CH 02" data-row-id="r18" data-orig-idx="18"><td style="text-align:center;"><button class="star-btn">☆</button></td><td><strong>CH 02</strong></td><td>법적 분쟁(성범죄 혐의자 등)에서 기질적 발기 능력 증명</td><td class="then-cell"><strong>야간 음경 발기 측정법(Rigiscan, 3박 4일 입원)</strong> <span class="trap-badge">함정: 잠을 안 자면 오류 발생</span></td></tr>
+          <tr data-ch="CH 02" data-row-id="r19" data-orig-idx="19"><td style="text-align:center;"><button class="star-btn">☆</button></td><td><strong>CH 02</strong></td><td>PDE5i 무반응 중증 발기부전 (예: 전립선암 수술 후)</td><td class="then-cell"><strong>음경 보형물 삽입술</strong>(만족도 ~86%) 바로 권유 가능 <span class="trap-badge">함정: 자가 주사 등 모든 단계를 거칠 필요 없음</span></td></tr>
+          <tr data-ch="CH 02" data-row-id="r20" data-orig-idx="20"><td style="text-align:center;"><button class="star-btn">☆</button></td><td><strong>CH 02</strong></td><td>음경 보형물 삽입술 후 감염 발생</td><td class="then-cell"><strong>보형물 무조건 제거</strong> (예방: 2중 장갑 + Betadine 소독) <span class="trap-badge">함정: 항생제 단독 유지 불가</span></td></tr>
+          <tr data-ch="CH 02" data-row-id="r21" data-orig-idx="21"><td style="text-align:center;"><button class="star-btn">☆</button></td><td><strong>CH 02</strong></td><td>Priapism 후유증으로 해면체 괴사·섬유화 후 보형물 삽입</td><td class="then-cell"><strong>Cavernotome</strong>으로 굳은 조직 긁어낸 후 삽입 <span class="trap-badge">함정: 일반 Hegar dilator만으로 어려움</span></td></tr>
+          <!-- CH 03 -->
+          <tr data-ch="CH 03" data-row-id="r22" data-orig-idx="22"><td style="text-align:center;"><button class="star-btn">☆</button></td><td><strong>CH 03</strong></td><td>뇌하수체 선종에서 주변 피막 침윤(Invasion) 관찰</td><td class="then-cell">암종 아님 → <strong>원격 전이(Metastasis)</strong> 확인 시에만 Carcinoma <span class="trap-badge">함정: 단순 침윤으로 암종 진단 금지</span></td></tr>
+          <tr data-ch="CH 03" data-row-id="r23" data-orig-idx="23"><td style="text-align:center;"><button class="star-btn">☆</button></td><td><strong>CH 03</strong></td><td>갑상선 FNA에서 Intranuclear pseudoinclusion + Nuclear groove + Ground-glass nuclei</td><td class="then-cell"><strong>갑상선 유두암(PTC)</strong>, 최다 유전자 변이 = <strong>BRAF V600E</strong> <span class="trap-badge">함정: RAS는 여포성 종양</span></td></tr>
+          <tr data-ch="CH 03" data-row-id="r24" data-orig-idx="24"><td style="text-align:center;"><button class="star-btn">☆</button></td><td><strong>CH 03</strong></td><td>피막이 잘 형성된 갑상선 여포성 종괴 (PTC 핵 소견 없음)</td><td class="then-cell"><strong>피막 완전 관통 침윤 또는 혈관 침윤</strong> 유무로 FA vs FTC 감별 <span class="trap-badge">함정: 세포 모양·FNA만으로 감별 불가</span></td></tr>
+          <tr data-ch="CH 03" data-row-id="r25" data-orig-idx="25"><td style="text-align:center;"><button class="star-btn">☆</button></td><td><strong>CH 03</strong></td><td>갑상선 종괴 + Calcitonin 상승 + Congo red 편광 Apple-green</td><td class="then-cell"><strong>갑상선 수질암(MTC)</strong> (C-cell 기원, Amyloid 침착, RET 변이) <span class="trap-badge">함정: 여포세포 기원이 아님</span></td></tr>
+          <tr data-ch="CH 03" data-row-id="r26" data-orig-idx="26"><td style="text-align:center;"><button class="star-btn">☆</button></td><td><strong>CH 03</strong></td><td>무통성 갑상선 비대 + Germinal center + Oncocytic cell 변화</td><td class="then-cell"><strong>하시모토 갑상선염</strong> → Extranodal marginal zone B-cell lymphoma 위험 증가 <span class="trap-badge">함정: 통증 동반 시 De Quervain</span></td></tr>
+          <tr data-ch="CH 03" data-row-id="r27" data-orig-idx="27"><td style="text-align:center;"><button class="star-btn">☆</button></td><td><strong>CH 03</strong></td><td>갑상선 통증 + 다핵거대세포 동반 육아종성 염증</td><td class="then-cell"><strong>아급성 육아종성(De Quervain) 갑상선염</strong>, 자가제한적(6~8주 회복) <span class="trap-badge">함정: 영구 기능저하 진행 아님</span></td></tr>
+          <tr data-ch="CH 03" data-row-id="r28" data-orig-idx="28"><td style="text-align:center;"><button class="star-btn">☆</button></td><td><strong>CH 03</strong></td><td>제2형 당뇨병 췌장 소도 및 신장 병리</td><td class="then-cell">췌장 <strong>Amyloid 침착(염증 X)</strong> + 신장 <strong>GBM 비후 및 Kimmelstiel-Wilson 결절</strong> <span class="trap-badge">함정: Insulitis는 제1형 당뇨병</span></td></tr>
+          <tr data-ch="CH 03" data-row-id="r29" data-orig-idx="29"><td style="text-align:center;"><button class="star-btn">☆</button></td><td><strong>CH 03</strong></td><td>외인성 스테로이드 투여에 의한 쿠싱 증후군</td><td class="then-cell">부신 피질 <strong>위축(Atrophy)</strong> <span class="trap-badge">함정: 내인성 쿠싱처럼 과형성되지 않음</span></td></tr>
+          <tr data-ch="CH 03" data-row-id="r30" data-orig-idx="30"><td style="text-align:center;"><button class="star-btn">☆</button></td><td><strong>CH 03</strong></td><td>고혈압 + 3 cm 경계 명확 노란색 Clear cell 부신 종괴 + 정상 Epinephrine</td><td class="then-cell"><strong>부신 피질 선종(알도스테론 생성 선종)</strong> <span class="trap-badge">함정: 갈색세포종이나 경계 불명확한 과형성 아님</span></td></tr>
+          <tr data-ch="CH 03" data-row-id="r31" data-orig-idx="31"><td style="text-align:center;"><button class="star-btn">☆</button></td><td><strong>CH 03</strong></td><td>부신 수질 종괴 + Zellballen pattern + Potassium dichromate 짙은 갈색</td><td class="then-cell"><strong>갈색세포종(Pheochromocytoma)</strong>, 형태학으로 전이 예측 불가 → <strong>악성 분류</strong> <span class="trap-badge">함정: 양성 종양으로 분류하지 않음</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</div>
+
+<!-- Floating Quick Jump Nav -->
+<div class="float-nav" id="floatNav">
+  <button data-jump="ch01">CH1</button>
+  <button data-jump="ch02">CH2</button>
+  <button data-jump="ch03">CH3</button>
+  <button data-jump="top">↑</button>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const STAR_KEY = 'med_guide_stars_1224_endo';
+  const DARK_KEY = 'med_guide_dark_mode';
+
+  // 1. Dark Mode
+  const darkToggle = document.getElementById('darkToggle');
+  if (localStorage.getItem(DARK_KEY) === '1') {
+    document.body.classList.add('dark-mode');
+    darkToggle.textContent = '☀️';
+  }
+  darkToggle.addEventListener('click', () => {
+    const isDark = document.body.classList.toggle('dark-mode');
+    darkToggle.textContent = isDark ? '☀️' : '🌙';
+    localStorage.setItem(DARK_KEY, isDark ? '1' : '0');
+  });
+
+  // 2. Font Selector & Print
+  document.getElementById('fontSelect').addEventListener('change', (e) => {
+    document.body.style.fontFamily = e.target.value;
+  });
+  document.getElementById('printBtn').addEventListener('click', () => window.print());
+
+  // 3. Build Tab 2 Cloze Clone
+  const tab1 = document.getElementById('tab1');
+  const clozeContainer = document.getElementById('clozeContainer');
+  const clone = tab1.cloneNode(true);
+  clone.removeAttribute('id');
+  clone.querySelectorAll('.doc-header, .toc-grid, .feynman-box, .diff-summary-details').forEach(el => el.remove());
+  clone.querySelectorAll('[id]').forEach(el => {
+    if (el.classList.contains('chapter-section')) {
+      el.id = 'clz-' + el.getAttribute('data-sec');
+    } else {
+      el.removeAttribute('id');
+    }
+  });
+  clone.querySelectorAll('b.clz').forEach(b => {
+    const sp = document.createElement('span');
+    sp.className = 'cloze';
+    sp.textContent = b.textContent;
+    b.replaceWith(sp);
+  });
+  // Inject per-chapter show/hide buttons
+  clone.querySelectorAll('.chapter-section').forEach(sec => {
+    const banner = sec.querySelector('.chapter-banner');
+    if (banner) {
+      const tools = document.createElement('div');
+      tools.className = 'ch-cloze-tools';
+      const btnShow = document.createElement('button');
+      btnShow.className = 'ch-mini-btn';
+      btnShow.textContent = '이 챕터 보기';
+      btnShow.addEventListener('click', () => {
+        sec.querySelectorAll('span.cloze').forEach(s => s.classList.add('revealed'));
+        updateClozeStats();
+      });
+      const btnHide = document.createElement('button');
+      btnHide.className = 'ch-mini-btn';
+      btnHide.textContent = '숨기기';
+      btnHide.addEventListener('click', () => {
+        sec.querySelectorAll('span.cloze').forEach(s => s.classList.remove('revealed'));
+        updateClozeStats();
+      });
+      tools.append(btnShow, btnHide);
+      banner.appendChild(tools);
+    }
+  });
+  clozeContainer.appendChild(clone);
+
+  function updateClozeStats() {
+    const all = clozeContainer.querySelectorAll('span.cloze');
+    const rev = clozeContainer.querySelectorAll('span.cloze.revealed');
+    const pct = all.length ? Math.round((rev.length / all.length) * 100) : 0;
+    document.getElementById('clozeCounter').textContent = `확인됨: ${rev.length} / ${all.length} (${pct}%)`;
+    document.getElementById('clozeProgress').style.width = pct + '%';
+  }
+  clozeContainer.addEventListener('click', (e) => {
+    if (e.target.classList.contains('cloze')) {
+      e.target.classList.toggle('revealed');
+      updateClozeStats();
+    }
+  });
+  document.getElementById('showAllCloze').addEventListener('click', () => {
+    clozeContainer.querySelectorAll('span.cloze').forEach(s => s.classList.add('revealed'));
+    updateClozeStats();
+  });
+  document.getElementById('hideAllCloze').addEventListener('click', () => {
+    clozeContainer.querySelectorAll('span.cloze').forEach(s => s.classList.remove('revealed'));
+    updateClozeStats();
+  });
+  updateClozeStats();
+
+  // 4. Tabs & Floating Nav
+  let activeTab = 'tab1';
+  const floatNav = document.getElementById('floatNav');
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      activeTab = btn.dataset.tab;
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b === btn));
+      document.querySelectorAll('.tab-pane').forEach(p => p.classList.toggle('active', p.id === activeTab));
+      floatNav.style.display = activeTab === 'tab3' ? 'none' : 'flex';
+      runSearch();
+    });
+  });
+  floatNav.addEventListener('click', (e) => {
+    const target = e.target.dataset.jump;
+    if (!target) return;
+    if (target === 'top') { window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
+    const id = activeTab === 'tab2' ? 'clz-' + target : target;
+    const el = document.getElementById(id);
+    if (el) el.scrollIntoView({ behavior: 'smooth' });
+  });
+
+  // 5. Tab 3 If-Then Logic (Stars, Chapter Filter, Masking, Shuffle)
+  const tbody = document.getElementById('ifThenBody');
+  let starredSet = new Set(JSON.parse(localStorage.getItem(STAR_KEY) || '[]'));
+  let currentChFilter = 'ALL';
+  let weakOnly = false;
+
+  function saveStars() {
+    localStorage.setItem(STAR_KEY, JSON.stringify([...starredSet]));
+    document.getElementById('weakFilterBtn').textContent = `체크한 약점만 보기 (${starredSet.size})`;
+  }
+  tbody.querySelectorAll('tr').forEach(tr => {
+    const id = tr.dataset.rowId;
+    const btn = tr.querySelector('.star-btn');
+    if (starredSet.has(id)) { btn.classList.add('starred'); btn.textContent = '★'; }
+    btn.addEventListener('click', () => {
+      if (starredSet.has(id)) { starredSet.delete(id); btn.classList.remove('starred'); btn.textContent = '☆'; }
+      else { starredSet.add(id); btn.classList.add('starred'); btn.textContent = '★'; }
+      saveStars();
+      applyTab3Filters();
+    });
+    const thenCell = tr.querySelector('.then-cell');
+    thenCell.addEventListener('click', () => thenCell.classList.toggle('masked'));
+  });
+  saveStars();
+
+  function applyTab3Filters() {
+    const q = document.getElementById('searchInput').value.trim().toLowerCase();
+    let visibleCount = 0;
+    tbody.querySelectorAll('tr').forEach(tr => {
+      const chMatch = currentChFilter === 'ALL' || tr.dataset.ch === currentChFilter;
+      const weakMatch = !weakOnly || starredSet.has(tr.dataset.rowId);
+      const qMatch = !q || tr.textContent.toLowerCase().includes(q);
+      const show = chMatch && weakMatch && qMatch;
+      tr.style.display = show ? '' : 'none';
+      if (show) visibleCount++;
+    });
+    if (activeTab === 'tab3') {
+      document.getElementById('searchCount').textContent = q ? `${visibleCount}건` : '';
+    }
+  }
+
+  document.querySelectorAll('.ch-filter-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      currentChFilter = btn.dataset.filter;
+      document.querySelectorAll('.ch-filter-btn').forEach(b => b.classList.toggle('active', b === btn));
+      applyTab3Filters();
+    });
+  });
+  document.getElementById('weakFilterBtn').addEventListener('click', (e) => {
+    weakOnly = !weakOnly;
+    e.target.classList.toggle('active', weakOnly);
+    applyTab3Filters();
+  });
+  document.getElementById('hideAllThen').addEventListener('click', () => {
+    tbody.querySelectorAll('.then-cell').forEach(td => td.classList.add('masked'));
+  });
+  document.getElementById('showAllThen').addEventListener('click', () => {
+    tbody.querySelectorAll('.then-cell').forEach(td => td.classList.remove('masked'));
+  });
+  document.getElementById('shuffleThen').addEventListener('click', () => {
+    const rows = Array.from(tbody.querySelectorAll('tr'));
+    for (let i = rows.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [rows[i], rows[j]] = [rows[j], rows[i]];
+    }
+    rows.forEach(r => tbody.appendChild(r));
+  });
+  document.getElementById('resetOrderThen').addEventListener('click', () => {
+    const rows = Array.from(tbody.querySelectorAll('tr'));
+    rows.sort((a, b) => Number(a.dataset.origIdx) - Number(b.dataset.origIdx));
+    rows.forEach(r => tbody.appendChild(r));
+  });
+
+  // 6. Live Search (TreeWalker skipping script, style, svg)
+  const searchInput = document.getElementById('searchInput');
+  const searchCount = document.getElementById('searchCount');
+
+  function clearHighlights(root) {
+    root.querySelectorAll('mark.search-hl').forEach(m => {
+      const parent = m.parentNode;
+      parent.replaceChild(document.createTextNode(m.textContent), m);
+      parent.normalize();
+    });
+  }
+
+  function runSearch() {
+    const q = searchInput.value.trim();
+    if (activeTab === 'tab3') {
+      applyTab3Filters();
+      return;
+    }
+    const pane = document.getElementById(activeTab);
+    clearHighlights(pane);
+    if (!q) { searchCount.textContent = ''; return; }
+    const regex = new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'gi');
+    const walker = document.createTreeWalker(pane, NodeFilter.SHOW_TEXT, {
+      acceptNode(node) {
+        const p = node.parentElement;
+        if (!p || ['SCRIPT', 'STYLE'].includes(p.tagName) || p.closest('svg') || p.closest('.ch-cloze-tools')) {
+          return NodeFilter.FILTER_REJECT;
+        }
+        return node.nodeValue.trim() ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
+      }
+    });
+    const nodes = [];
+    while (walker.nextNode()) nodes.push(walker.currentNode);
+    let hits = 0;
+    nodes.forEach(n => {
+      if (!regex.test(n.nodeValue)) return;
+      regex.lastIndex = 0;
+      const frag = document.createDocumentFragment();
+      let last = 0, m;
+      while ((m = regex.exec(n.nodeValue)) !== null) {
+        if (m.index > last) frag.appendChild(document.createTextNode(n.nodeValue.slice(last, m.index)));
+        const mark = document.createElement('mark');
+        mark.className = 'search-hl';
+        mark.textContent = m[0];
+        frag.appendChild(mark);
+        hits++;
+        last = regex.lastIndex;
+      }
+      if (last < n.nodeValue.length) frag.appendChild(document.createTextNode(n.nodeValue.slice(last)));
+      n.parentNode.replaceChild(frag, n);
+    });
+    searchCount.textContent = `${hits}건`;
+  }
+  searchInput.addEventListener('input', runSearch);
+});
+</script>
+</body>
+</html>
