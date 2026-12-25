@@ -3,8 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>내분비대사학 학습 허브 (강의녹음 정리 · 야마 통합/변형)</title>
-<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<meta name="description" content="내분비대사학 통합 학습 허브 — 2차 야마 기출·변형 문제집, 병리·영상·핵의학 사진 1:1 집중 학습, 강의녹음 하루통합 정리본">
+<meta name="theme-color" content="#0f2942">
+<meta property="og:type" content="website">
+<meta property="og:title" content="내분비대사학 통합 학습 허브">
+<meta property="og:description" content="야마 통합·변형 문제집, 병리·영상·핵의학 사진 1:1 학습, 강의녹음 정리본을 한곳에서 학습하세요.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f2942'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-size='34'%3E%F0%9F%A9%BA%3C/text%3E%3C/svg%3E">
+<title>내분비대사학 통합 학습 허브 (야마 · 사진 1:1 · 강의정리)</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
 <style>
 :root {
@@ -23,6 +29,12 @@
   --indigo-soft: #eef2ff;
   --teal: #0f766e;
   --teal-soft: #f0fdfa;
+  --emerald: #0d9488;
+  --emerald-soft: #ecfdf5;
+  --sky: #0284c7;
+  --sky-soft: #f0f9ff;
+  --violet: #7c3aed;
+  --violet-soft: #f5f3ff;
   --amber: #b45309;
   --amber-soft: #fffbeb;
   --red: #b91c1c;
@@ -48,6 +60,12 @@ body.dark-mode {
   --indigo-soft: rgba(99, 102, 241, 0.18);
   --teal: #2dd4bf;
   --teal-soft: rgba(45, 212, 191, 0.15);
+  --emerald: #34d399;
+  --emerald-soft: rgba(16, 185, 129, 0.16);
+  --sky: #38bdf8;
+  --sky-soft: rgba(56, 189, 248, 0.16);
+  --violet: #a78bfa;
+  --violet-soft: rgba(139, 92, 246, 0.18);
   --amber: #fbbf24;
   --amber-soft: rgba(245, 158, 11, 0.16);
   --red: #f87171;
@@ -56,8 +74,17 @@ body.dark-mode {
   --shadow-hover: 0 10px 28px rgba(0, 0, 0, 0.5);
 }
 
-* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-html { scroll-behavior: smooth; }
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: clip;
+  -webkit-text-size-adjust: 100%;
+}
+
 body {
   margin: 0;
   background: var(--bg);
@@ -65,8 +92,11 @@ body {
   font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
   line-height: 1.6;
   word-break: keep-all;
+  overflow-wrap: break-word;
+  overflow-x: clip;
   transition: background 0.2s, color 0.2s;
   min-height: 100vh;
+  min-height: 100dvh;
   display: flex;
   flex-direction: column;
 }
@@ -75,13 +105,15 @@ body {
 .hero {
   background: var(--navy-grad);
   color: #ffffff;
-  padding: 28px 20px 32px;
+  padding: max(28px, calc(env(safe-area-inset-top) + 18px)) 20px 34px;
   box-shadow: 0 4px 18px rgba(15, 23, 42, 0.18);
 }
+
 .hero-inner {
   max-width: 1040px;
   margin: 0 auto;
 }
+
 .hero-top {
   display: flex;
   align-items: flex-start;
@@ -89,43 +121,60 @@ body {
   gap: 14px;
   flex-wrap: wrap;
 }
+
+.hero-copy {
+  flex: 1 1 260px;
+  min-width: 0;
+}
+
 .hero-badge {
   display: inline-block;
-  font-size: 12px;
+  font-size: 11.5px;
   font-weight: 700;
-  letter-spacing: 0.3px;
+  letter-spacing: 0.4px;
   background: rgba(255, 255, 255, 0.16);
   border: 1px solid rgba(255, 255, 255, 0.24);
   padding: 3px 10px;
   border-radius: 999px;
   margin-bottom: 10px;
 }
+
 .hero h1 {
   margin: 0 0 6px;
-  font-size: 26px;
+  font-size: clamp(21px, 3vw, 27px);
   font-weight: 800;
   letter-spacing: -0.4px;
+  line-height: 1.3;
 }
+
 .hero p {
   margin: 0;
   font-size: 14.5px;
   color: rgba(255, 255, 255, 0.88);
+  line-height: 1.55;
 }
+
 .theme-btn {
   background: rgba(255, 255, 255, 0.14);
   color: #ffffff;
   border: 1px solid rgba(255, 255, 255, 0.25);
   border-radius: 10px;
   padding: 8px 14px;
+  min-height: 40px;
   font-size: 13.5px;
   font-weight: 600;
+  font-family: inherit;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
   gap: 6px;
+  flex-shrink: 0;
   transition: background 0.15s;
 }
-.theme-btn:hover { background: rgba(255, 255, 255, 0.24); }
+
+.theme-btn:hover {
+  background: rgba(255, 255, 255, 0.24);
+}
 
 /* Filter & Search Bar */
 .controls {
@@ -136,6 +185,7 @@ body {
   position: relative;
   z-index: 10;
 }
+
 .controls-card {
   background: var(--surface);
   border: 1px solid var(--border);
@@ -148,36 +198,51 @@ body {
   justify-content: space-between;
   gap: 10px;
 }
+
 .filter-tabs {
   display: flex;
   gap: 6px;
   flex-wrap: wrap;
+  min-width: 0;
 }
+
 .filter-btn {
   background: var(--surface-alt);
   color: var(--text-muted);
   border: 1px solid var(--border);
   border-radius: 9px;
-  padding: 7px 13px;
-  font-size: 13.5px;
+  padding: 8px 12px;
+  min-height: 38px;
+  font-size: 13px;
   font-weight: 700;
+  font-family: inherit;
   cursor: pointer;
+  white-space: nowrap;
   transition: all 0.15s;
 }
-.filter-btn:hover { border-color: var(--blue); color: var(--blue); }
+
+.filter-btn:hover {
+  border-color: var(--blue);
+  color: var(--blue);
+}
+
 .filter-btn.active {
   background: var(--blue);
   color: #ffffff;
   border-color: var(--blue);
 }
+
 .search-box {
   flex: 1 1 220px;
-  max-width: 320px;
+  max-width: 310px;
+  min-width: 0;
   position: relative;
 }
+
 .search-input {
   width: 100%;
-  padding: 8px 12px 8px 34px;
+  height: 38px;
+  padding: 0 12px 0 34px;
   border-radius: 9px;
   border: 1px solid var(--border);
   background: var(--surface-alt);
@@ -185,11 +250,15 @@ body {
   font-size: 13.5px;
   font-family: inherit;
   outline: none;
+  appearance: none;
+  -webkit-appearance: none;
 }
+
 .search-input:focus {
   border-color: var(--blue);
   box-shadow: 0 0 0 3px var(--blue-soft);
 }
+
 .search-icon {
   position: absolute;
   left: 11px;
@@ -198,6 +267,7 @@ body {
   font-size: 13px;
   opacity: 0.65;
   pointer-events: none;
+  line-height: 1;
 }
 
 /* Main Container */
@@ -213,7 +283,15 @@ body {
 .section-block {
   margin-bottom: 34px;
 }
-.section-block.hidden { display: none; }
+
+.section-block:last-of-type {
+  margin-bottom: 12px;
+}
+
+.section-block.hidden {
+  display: none;
+}
+
 .section-header {
   display: flex;
   align-items: center;
@@ -223,11 +301,19 @@ body {
   padding-bottom: 10px;
   border-bottom: 2px solid var(--border);
 }
+
 .section-title-wrap {
   display: flex;
   align-items: center;
   gap: 10px;
+  min-width: 0;
+  flex: 1;
 }
+
+.section-title-wrap > div {
+  min-width: 0;
+}
+
 .section-icon {
   width: 36px;
   height: 36px;
@@ -238,20 +324,27 @@ body {
   font-size: 18px;
   flex-shrink: 0;
 }
-.icon-lecture { background: var(--blue-soft); color: var(--blue); }
+
 .icon-yama { background: var(--indigo-soft); color: var(--indigo); }
+.icon-photo { background: var(--violet-soft); color: var(--violet); }
+.icon-lecture { background: var(--blue-soft); color: var(--blue); }
+
 .section-header h2 {
   margin: 0;
-  font-size: 19px;
+  font-size: 18.5px;
   font-weight: 800;
+  line-height: 1.3;
 }
+
 .section-sub {
   font-size: 13px;
   color: var(--text-muted);
-  margin-top: 1px;
+  margin-top: 2px;
+  line-height: 1.45;
 }
+
 .section-count {
-  font-size: 12.5px;
+  font-size: 12px;
   font-weight: 700;
   padding: 4px 10px;
   border-radius: 999px;
@@ -259,6 +352,7 @@ body {
   border: 1px solid var(--border);
   color: var(--text-muted);
   white-space: nowrap;
+  flex-shrink: 0;
 }
 
 /* Cards Grid */
@@ -266,8 +360,14 @@ body {
   display: grid;
   gap: 16px;
 }
-.grid-3 { grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); }
-.grid-2 { grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); }
+
+.grid-2 {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+}
+
+.grid-3 {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 285px), 1fr));
+}
 
 .doc-card {
   background: var(--surface);
@@ -279,10 +379,12 @@ body {
   flex-direction: column;
   justify-content: space-between;
   gap: 14px;
+  min-width: 0;
   transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
   position: relative;
   overflow: hidden;
 }
+
 .doc-card::before {
   content: "";
   position: absolute;
@@ -291,53 +393,73 @@ body {
   right: 0;
   height: 4px;
 }
-.card-lecture::before { background: var(--blue); }
+
 .card-yama-main::before { background: var(--teal); }
 .card-yama-var::before { background: var(--indigo); }
+.card-photo-path::before { background: var(--emerald); }
+.card-photo-rad::before { background: var(--sky); }
+.card-photo-nuc::before { background: var(--violet); }
+.card-lecture::before { background: var(--blue); }
 
 .doc-card:hover {
   transform: translateY(-3px);
   box-shadow: var(--shadow-hover);
   border-color: var(--border-hover);
 }
-.doc-card.hidden { display: none; }
+
+.doc-card.hidden {
+  display: none;
+}
+
+.card-body {
+  min-width: 0;
+}
 
 .card-meta-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
-  margin-bottom: 8px;
+  flex-wrap: wrap;
+  gap: 6px 8px;
+  margin-bottom: 10px;
+  min-width: 0;
 }
+
 .pill-badge {
   display: inline-block;
   font-size: 11.5px;
   font-weight: 700;
   padding: 3px 9px;
   border-radius: 999px;
+  flex-shrink: 0;
 }
+
 .pill-blue { background: var(--blue-soft); color: var(--blue); }
 .pill-teal { background: var(--teal-soft); color: var(--teal); }
 .pill-indigo { background: var(--indigo-soft); color: var(--indigo); }
-.pill-amber { background: var(--amber-soft); color: var(--amber); }
+.pill-emerald { background: var(--emerald-soft); color: var(--emerald); }
+.pill-sky { background: var(--sky-soft); color: var(--sky); }
+.pill-violet { background: var(--violet-soft); color: var(--violet); }
 
 .card-filename {
-  font-size: 11.5px;
+  font-size: 11px;
   color: var(--text-muted);
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  max-width: 65%;
+  max-width: 100%;
+  min-width: 0;
 }
 
 .card-title {
   margin: 0 0 8px;
-  font-size: 17.5px;
+  font-size: 17px;
   font-weight: 800;
   line-height: 1.38;
   color: var(--text);
 }
+
 .card-desc {
   margin: 0 0 12px;
   font-size: 13.8px;
@@ -350,6 +472,7 @@ body {
   flex-wrap: wrap;
   gap: 6px;
 }
+
 .topic-chip {
   font-size: 12px;
   font-weight: 600;
@@ -366,12 +489,14 @@ body {
   gap: 6px;
   margin-top: 10px;
 }
+
 .stat-chip {
   font-size: 12px;
   font-weight: 700;
   padding: 3px 9px;
   border-radius: 7px;
 }
+
 .stat-emph { background: var(--amber-soft); color: var(--amber); }
 .stat-corr { background: var(--red-soft); color: var(--red); }
 .stat-info { background: var(--surface-alt); border: 1px solid var(--border); color: var(--text-muted); }
@@ -382,11 +507,15 @@ body {
   padding-top: 12px;
   border-top: 1px solid var(--border);
 }
+
 .btn-open {
   flex: 1;
+  min-height: 42px;
   text-decoration: none;
-  text-align: center;
-  padding: 10px 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 9px 14px;
   border-radius: 10px;
   font-size: 14px;
   font-weight: 700;
@@ -394,16 +523,24 @@ body {
   background: var(--blue);
   transition: opacity 0.15s, transform 0.1s;
 }
+
 .card-yama-main .btn-open { background: var(--teal); }
 .card-yama-var .btn-open { background: var(--indigo); }
+.card-photo-path .btn-open { background: var(--emerald); }
+.card-photo-rad .btn-open { background: var(--sky); }
+.card-photo-nuc .btn-open { background: var(--violet); }
+.card-lecture .btn-open { background: var(--blue); }
+
 .btn-open:hover { opacity: 0.92; }
 .btn-open:active { transform: scale(0.98); }
 
 .btn-newtab {
+  min-width: 42px;
+  min-height: 42px;
   text-decoration: none;
-  padding: 10px 12px;
+  padding: 9px 12px;
   border-radius: 10px;
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 700;
   color: var(--text-muted);
   background: var(--surface-alt);
@@ -411,8 +548,10 @@ body {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  flex-shrink: 0;
   transition: border-color 0.15s, color 0.15s;
 }
+
 .btn-newtab:hover {
   border-color: var(--blue);
   color: var(--blue);
@@ -431,17 +570,127 @@ body {
 
 footer {
   text-align: center;
-  padding: 18px 16px 28px;
+  padding: 16px 16px max(26px, calc(env(safe-area-inset-bottom) + 16px));
   font-size: 12.5px;
   color: var(--text-muted);
+  line-height: 1.55;
 }
 
-@media (max-width: 600px) {
-  .hero { padding: 22px 16px 28px; }
-  .hero h1 { font-size: 21px; }
-  .controls-card { flex-direction: column; align-items: stretch; }
-  .search-box { max-width: none; }
-  .grid-2, .grid-3 { grid-template-columns: 1fr; }
+footer code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 1px 5px;
+  border-radius: 5px;
+  font-size: 12px;
+}
+
+/* Mobile Responsive Fix */
+@media (max-width: 640px) {
+  .hero {
+    padding: max(20px, calc(env(safe-area-inset-top) + 14px)) 16px 28px;
+  }
+
+  .hero-top {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .hero-copy {
+    flex: none;
+    width: 100%;
+  }
+
+  .hero p {
+    font-size: 13.5px;
+  }
+
+  .theme-btn {
+    padding: 7px 12px;
+    min-height: 36px;
+    font-size: 12.5px;
+  }
+
+  .controls {
+    padding: 0 12px;
+  }
+
+  .controls-card {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 12px;
+    gap: 10px;
+  }
+
+  .filter-tabs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+    width: 100%;
+  }
+
+  .filter-btn {
+    width: 100%;
+    padding: 8px 6px;
+    font-size: 12.5px;
+    text-align: center;
+  }
+
+  /* 핵심 수정: column 전환 시 flex-basis:220px가 세로 높이로 잡히는 현상 제거 */
+  .search-box {
+    flex: none;
+    width: 100%;
+    max-width: none;
+  }
+
+  /* iOS Safari 포커스 시 자동 화면 확대(비율 깨짐) 방지 */
+  .search-input {
+    height: 42px;
+    font-size: 16px;
+  }
+
+  .container {
+    margin: 20px auto 36px;
+    padding: 0 12px;
+  }
+
+  .section-block {
+    margin-bottom: 28px;
+  }
+
+  .section-header {
+    align-items: flex-start;
+  }
+
+  .section-header h2 {
+    font-size: 17px;
+  }
+
+  .section-sub {
+    font-size: 12.5px;
+  }
+
+  .grid-2,
+  .grid-3 {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .doc-card {
+    padding: 16px;
+  }
+
+  .doc-card:hover {
+    transform: none;
+  }
+
+  .card-title {
+    font-size: 16px;
+  }
+
+  .card-desc {
+    font-size: 13.5px;
+  }
 }
 </style>
 </head>
@@ -450,10 +699,10 @@ footer {
 <header class="hero">
   <div class="hero-inner">
     <div class="hero-top">
-      <div>
+      <div class="hero-copy">
         <span class="hero-badge">ENDOCRINOLOGY &amp; METABOLISM</span>
         <h1>내분비대사학 통합 학습 허브</h1>
-        <p>강의녹음 하루통합 정리본(3일치)과 2차 야마 기출·변형 문제집을 한곳에서 바로 열어 학습할 수 있습니다.</p>
+        <p>2차 야마 기출·변형 문제집(2종), 병리·영상·핵의학 사진 1:1 학습(3종), 강의녹음 정리본(3일치)을 한곳에서 바로 열어 학습할 수 있습니다.</p>
       </div>
       <button id="darkToggle" class="theme-btn" type="button" title="다크/라이트 모드 전환">
         <span id="themeIcon">🌙</span>
@@ -466,101 +715,21 @@ footer {
 <div class="controls">
   <div class="controls-card">
     <div class="filter-tabs" role="tablist">
-      <button class="filter-btn active" data-filter="all" type="button">전체 (5)</button>
-      <button class="filter-btn" data-filter="lecture" type="button">🎙️ 강의녹음 정리 (3)</button>
+      <button class="filter-btn active" data-filter="all" type="button">전체 (8)</button>
       <button class="filter-btn" data-filter="yama" type="button">📝 야마 문제집 (2)</button>
+      <button class="filter-btn" data-filter="photo" type="button">🔬 사진 학습 (3)</button>
+      <button class="filter-btn" data-filter="lecture" type="button">🎙️ 강의정리 (3)</button>
     </div>
     <div class="search-box">
       <span class="search-icon">🔍</span>
-      <input id="searchInput" class="search-input" type="search" placeholder="주제·질환명 검색 (예: DKA, CAH, PPGL, 변형)..." autocomplete="off">
+      <input id="searchInput" class="search-input" type="search" placeholder="주제·질환·검사명 검색 (예: PPGL, PTC, MIBI, DKA)..." autocomplete="off">
     </div>
   </div>
 </div>
 
 <main class="container">
 
-  <!-- SECTION 1: 강의녹음 정리 -->
-  <section class="section-block" id="secLecture" data-section="lecture">
-    <div class="section-header">
-      <div class="section-title-wrap">
-        <div class="section-icon icon-lecture">🎙️</div>
-        <div>
-          <h2>강의녹음 정리본</h2>
-          <div class="section-sub">마스터 노트 · 빈칸 인출(Cloze) · If-Then 원포인트 3탭 구성</div>
-        </div>
-      </div>
-      <span class="section-count">총 3개 파일</span>
-    </div>
-
-    <div class="card-grid grid-3">
-      <!-- 1222 -->
-      <article class="doc-card card-lecture" data-category="lecture" data-search="1222 12/22 당뇨병 병인 T1DM T2DM 진단 GDM 임신성 당뇨 부신 기초 급성합병증 DKA HHS 만성합병증 망막 신장 신경 당뇨발 강의녹음">
-        <div>
-          <div class="card-meta-row">
-            <span class="pill-badge pill-blue">12월 22일 · 1~4교시</span>
-            <span class="card-filename">1222_내분비대사학_강의녹음정리.html</span>
-          </div>
-          <h3 class="card-title">12/22 내분비대사학 하루통합 정리</h3>
-          <p class="card-desc">당뇨병의 병인·진단·GDM, 부신 질환 기초, 급성 합병증(DKA/HHS) 및 만성 합병증 강론까지 1~4교시 전체 내용을 시각화 정리했습니다.</p>
-          <div class="topic-list">
-            <span class="topic-chip">1교시 당뇨병 병인</span>
-            <span class="topic-chip">2교시 진단·GDM·부신기초</span>
-            <span class="topic-chip">3교시 DKA/HHS·만성총론</span>
-            <span class="topic-chip">4교시 망막·신장·신경·족부</span>
-          </div>
-        </div>
-        <div class="card-actions">
-          <a class="btn-open" href="./1222_내분비대사학_강의녹음정리.html">정리본 열기</a>
-          <a class="btn-newtab" href="./1222_내분비대사학_강의녹음정리.html" target="_blank" rel="noopener" title="새 탭에서 열기">↗</a>
-        </div>
-      </article>
-
-      <!-- 1223 -->
-      <article class="doc-card card-lecture" data-category="lecture" data-search="1223 12/23 저혈당 HAAF Critical sample 당뇨병 치료 관리 8대 약제 인슐린 부신 피질 질환 쿠싱 알도스테론증 부신저하증 부신 우연종 선천 부신 과다형성 CAH 21-OH 17-OHP 강의녹음">
-        <div>
-          <div class="card-meta-row">
-            <span class="pill-badge pill-blue">12월 23일 · 1·2·4-5·6교시</span>
-            <span class="card-filename">1223_내분비대사학_강의녹음정리.html</span>
-          </div>
-          <h3 class="card-title">12/23 내분비대사학 하루통합 정리</h3>
-          <p class="card-desc">저혈당 방어기전·감별, 당뇨병 8대 약제 및 치료, 부신 피질 4대 질환(6문제 출제 예고), 소아과 선천 부신 과다형성(CAH)을 통합했습니다.</p>
-          <div class="topic-list">
-            <span class="topic-chip">1교시 저혈당·HAAF</span>
-            <span class="topic-chip">2교시 당뇨 치료·8대 약제</span>
-            <span class="topic-chip">4-5교시 부신 피질 질환</span>
-            <span class="topic-chip">6교시 소아 CAH</span>
-          </div>
-        </div>
-        <div class="card-actions">
-          <a class="btn-open" href="./1223_내분비대사학_강의녹음정리.html">정리본 열기</a>
-          <a class="btn-newtab" href="./1223_내분비대사학_강의녹음정리.html" target="_blank" rel="noopener" title="새 탭에서 열기">↗</a>
-        </div>
-      </article>
-
-      <!-- 1224 -->
-      <article class="doc-card card-lecture" data-category="lecture" data-search="1224 12/24 PPGL 갈색세포종 부신경절종 발기부전 ED Priapism 페이로니 PDE5i 비뇨의학과 내분비병리 뇌하수체 갑상선암 췌장 부신 병리 강의녹음">
-        <div>
-          <div class="card-meta-row">
-            <span class="pill-badge pill-blue">12월 24일 · 1~5교시</span>
-            <span class="card-filename">1224_내분비대사학_강의녹음정리.html</span>
-          </div>
-          <h3 class="card-title">12/24 내분비대사학 하루통합 정리</h3>
-          <p class="card-desc">PPGL(갈색세포종·부신경절종), 비뇨의학과 발기부전·지속발기증, 그리고 뇌하수체·갑상선·췌장·부신의 내분비 병리소견을 정리했습니다.</p>
-          <div class="topic-list">
-            <span class="topic-chip">1교시 PPGL</span>
-            <span class="topic-chip">2-3교시 발기부전·Priapism</span>
-            <span class="topic-chip">4-5교시 내분비 병리소견</span>
-          </div>
-        </div>
-        <div class="card-actions">
-          <a class="btn-open" href="./1224_내분비대사학_강의녹음정리.html">정리본 열기</a>
-          <a class="btn-newtab" href="./1224_내분비대사학_강의녹음정리.html" target="_blank" rel="noopener" title="새 탭에서 열기">↗</a>
-        </div>
-      </article>
-    </div>
-  </section>
-
-  <!-- SECTION 2: 야마 기출 & 변형 문제집 -->
+  <!-- SECTION 1: 야마 기출 & 변형 문제집 -->
   <section class="section-block" id="secYama" data-section="yama">
     <div class="section-header">
       <div class="section-title-wrap">
@@ -576,7 +745,7 @@ footer {
     <div class="card-grid grid-2">
       <!-- 야마 통합 -->
       <article class="doc-card card-yama-main" data-category="yama" data-search="야마 통합 해설집 기출 2026 강의 반영 544 316 12단원 교수강조 정답교정 강의차이">
-        <div>
+        <div class="card-body">
           <div class="card-meta-row">
             <span class="pill-badge pill-teal">기출 해설집 · 12개 단원</span>
             <span class="card-filename">내분비대사학_야마통합.html</span>
@@ -592,13 +761,13 @@ footer {
         </div>
         <div class="card-actions">
           <a class="btn-open" href="./내분비대사학_야마통합.html">야마 통합 열기</a>
-          <a class="btn-newtab" href="./내분비대사학_야마통합.html" target="_blank" rel="noopener" title="새 탭에서 열기">↗</a>
+          <a class="btn-newtab" href="./내분비대사학_야마통합.html" target="_blank" rel="noopener noreferrer" title="새 탭에서 열기">↗</a>
         </div>
       </article>
 
       <!-- 야마 변형 -->
       <article class="doc-card card-yama-var" data-category="yama" data-search="야마 변형 파라야마 실전 문제집 316 12단원 오답 필터 교수강조 강의차이">
-        <div>
+        <div class="card-body">
           <div class="card-meta-row">
             <span class="pill-badge pill-indigo">실전 파라야마 · 12개 단원</span>
             <span class="card-filename">내분비대사학_야마변형.html</span>
@@ -614,7 +783,164 @@ footer {
         </div>
         <div class="card-actions">
           <a class="btn-open" href="./내분비대사학_야마변형.html">야마 변형 열기</a>
-          <a class="btn-newtab" href="./내분비대사학_야마변형.html" target="_blank" rel="noopener" title="새 탭에서 열기">↗</a>
+          <a class="btn-newtab" href="./내분비대사학_야마변형.html" target="_blank" rel="noopener noreferrer" title="새 탭에서 열기">↗</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- SECTION 2: 병리 · 영상 · 핵의학 사진 1:1 집중 학습 -->
+  <section class="section-block" id="secPhoto" data-section="photo">
+    <div class="section-header">
+      <div class="section-title-wrap">
+        <div class="section-icon icon-photo">🔬</div>
+        <div>
+          <h2>병리 · 영상 · 핵의학 사진 1:1 학습</h2>
+          <div class="section-sub">블라인드 힌트가림 · 무작위 섞기 · 확대 라이트박스 · 헷갈림 북마크 및 암기 진행률 저장</div>
+        </div>
+      </div>
+      <span class="section-count">총 3개 파일</span>
+    </div>
+
+    <div class="card-grid grid-3">
+      <!-- 병리사진 -->
+      <article class="doc-card card-photo-path" data-category="photo" data-search="병리 사진 1대1 집중 학습 김경민 교수님 STT 뇌하수체 선종 Reticulin Empty sella 갑상샘 하시모토 PTC FTC MTC Congo red BRAF 췌장 당뇨 부신 Zellballen">
+        <div class="card-body">
+          <div class="card-meta-row">
+            <span class="pill-badge pill-emerald">병리학 · 김경민 교수님</span>
+            <span class="card-filename">병리사진_1대1학습.html</span>
+          </div>
+          <h3 class="card-title">내분비질환 병리 사진 1:1 학습</h3>
+          <p class="card-desc">김경민 교수님 강의록과 2026 STT를 반영해 뇌하수체·갑상샘·췌장·부신의 육안, H&amp;E 및 특수염색 병리 소견을 카드로 암기합니다.</p>
+          <div class="stat-strip">
+            <span class="stat-chip stat-info">총 46장</span>
+            <span class="stat-chip stat-emph">★ 교수강조·기종평 29</span>
+          </div>
+        </div>
+        <div class="card-actions">
+          <a class="btn-open" href="./병리사진_1대1학습.html">병리사진 열기</a>
+          <a class="btn-newtab" href="./병리사진_1대1학습.html" target="_blank" rel="noopener noreferrer" title="새 탭에서 열기">↗</a>
+        </div>
+      </article>
+
+      <!-- 영상사진 -->
+      <article class="doc-card card-photo-rad" data-category="photo" data-search="영상 사진 1대1 집중 학습 황승배 교수님 뇌하수체 MRI Sagittal Coronal bright spot 요붕증 Empty sella Dynamic 미세선종 Snowman 갑상샘 초음파 K-TIRADS 부갑상샘 부신 CT">
+        <div class="card-body">
+          <div class="card-meta-row">
+            <span class="pill-badge pill-sky">영상의학 · 황승배 교수님</span>
+            <span class="card-filename">영상사진_1대1학습.html</span>
+          </div>
+          <h3 class="card-title">내분비질환 영상 사진 1:1 학습</h3>
+          <p class="card-desc">황승배 교수님 강의록(62슬라이드) 핵심 영상을 모아 뇌하수체 MRI·Dynamic T1WI, 갑상샘 초음파(K-TIRADS), 부신 CT/MRI 판독을 훈련합니다.</p>
+          <div class="stat-strip">
+            <span class="stat-chip stat-info">총 33세트</span>
+            <span class="stat-chip stat-emph">★ 별표강조·Quiz 18</span>
+          </div>
+        </div>
+        <div class="card-actions">
+          <a class="btn-open" href="./영상사진_1대1학습.html">영상사진 열기</a>
+          <a class="btn-newtab" href="./영상사진_1대1학습.html" target="_blank" rel="noopener noreferrer" title="새 탭에서 열기">↗</a>
+        </div>
+      </article>
+
+      <!-- 핵의학사진 -->
+      <article class="doc-card card-photo-nuc" data-category="photo" data-search="핵의학 사진 1대1 집중 학습 임석태 교수님 NIS Tc-99m I-131 I-123 갑상샘 스캔 MIBI 부갑상샘 부신 MIBG NP-59 T3억제 DXA 골밀도">
+        <div class="card-body">
+          <div class="card-meta-row">
+            <span class="pill-badge pill-violet">핵의학 · 임석태 교수님</span>
+            <span class="card-filename">핵의학사진_1대1학습.html</span>
+          </div>
+          <h3 class="card-title">내분비계 핵의학 사진 1:1 학습</h3>
+          <p class="card-desc">임석태 교수님 강의록(61슬라이드) 핵심 스캔을 정리해 Tc-99m/I-131 갑상샘 스캔, 부갑상샘 MIBI, 부신 MIBG·NP-59 및 DXA를 집중 학습합니다.</p>
+          <div class="stat-strip">
+            <span class="stat-chip stat-info">총 28세트</span>
+            <span class="stat-chip stat-emph">★ 핵심·Quiz 20</span>
+          </div>
+        </div>
+        <div class="card-actions">
+          <a class="btn-open" href="./핵의학사진_1대1학습.html">핵의학사진 열기</a>
+          <a class="btn-newtab" href="./핵의학사진_1대1학습.html" target="_blank" rel="noopener noreferrer" title="새 탭에서 열기">↗</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- SECTION 3: 강의녹음 정리 -->
+  <section class="section-block" id="secLecture" data-section="lecture">
+    <div class="section-header">
+      <div class="section-title-wrap">
+        <div class="section-icon icon-lecture">🎙️</div>
+        <div>
+          <h2>강의녹음 정리본</h2>
+          <div class="section-sub">마스터 노트 · 빈칸 인출(Cloze) · If-Then 원포인트 3탭 구성</div>
+        </div>
+      </div>
+      <span class="section-count">총 3개 파일</span>
+    </div>
+
+    <div class="card-grid grid-3">
+      <!-- 1222 -->
+      <article class="doc-card card-lecture" data-category="lecture" data-search="1222 12/22 당뇨병 병인 T1DM T2DM 진단 GDM 임신성 당뇨 부신 기초 급성합병증 DKA HHS 만성합병증 망막 신장 신경 당뇨발 강의녹음">
+        <div class="card-body">
+          <div class="card-meta-row">
+            <span class="pill-badge pill-blue">12월 22일 · 1~4교시</span>
+            <span class="card-filename">1222_내분비대사학_강의녹음정리.html</span>
+          </div>
+          <h3 class="card-title">12/22 내분비대사학 하루통합 정리</h3>
+          <p class="card-desc">당뇨병의 병인·진단·GDM, 부신 질환 기초, 급성 합병증(DKA/HHS) 및 만성 합병증 강론까지 1~4교시 전체 내용을 시각화 정리했습니다.</p>
+          <div class="topic-list">
+            <span class="topic-chip">1교시 당뇨병 병인</span>
+            <span class="topic-chip">2교시 진단·GDM·부신기초</span>
+            <span class="topic-chip">3교시 DKA/HHS·만성총론</span>
+            <span class="topic-chip">4교시 망막·신장·신경·족부</span>
+          </div>
+        </div>
+        <div class="card-actions">
+          <a class="btn-open" href="./1222_내분비대사학_강의녹음정리.html">정리본 열기</a>
+          <a class="btn-newtab" href="./1222_내분비대사학_강의녹음정리.html" target="_blank" rel="noopener noreferrer" title="새 탭에서 열기">↗</a>
+        </div>
+      </article>
+
+      <!-- 1223 -->
+      <article class="doc-card card-lecture" data-category="lecture" data-search="1223 12/23 저혈당 HAAF Critical sample 당뇨병 치료 관리 8대 약제 인슐린 부신 피질 질환 쿠싱 알도스테론증 부신저하증 부신 우연종 선천 부신 과다형성 CAH 21-OH 17-OHP 강의녹음">
+        <div class="card-body">
+          <div class="card-meta-row">
+            <span class="pill-badge pill-blue">12월 23일 · 1·2·4-5·6교시</span>
+            <span class="card-filename">1223_내분비대사학_강의녹음정리.html</span>
+          </div>
+          <h3 class="card-title">12/23 내분비대사학 하루통합 정리</h3>
+          <p class="card-desc">저혈당 방어기전·감별, 당뇨병 8대 약제 및 치료, 부신 피질 4대 질환(6문제 출제 예고), 소아과 선천 부신 과다형성(CAH)을 통합했습니다.</p>
+          <div class="topic-list">
+            <span class="topic-chip">1교시 저혈당·HAAF</span>
+            <span class="topic-chip">2교시 당뇨 치료·8대 약제</span>
+            <span class="topic-chip">4-5교시 부신 피질 질환</span>
+            <span class="topic-chip">6교시 소아 CAH</span>
+          </div>
+        </div>
+        <div class="card-actions">
+          <a class="btn-open" href="./1223_내분비대사학_강의녹음정리.html">정리본 열기</a>
+          <a class="btn-newtab" href="./1223_내분비대사학_강의녹음정리.html" target="_blank" rel="noopener noreferrer" title="새 탭에서 열기">↗</a>
+        </div>
+      </article>
+
+      <!-- 1224 -->
+      <article class="doc-card card-lecture" data-category="lecture" data-search="1224 12/24 PPGL 갈색세포종 부신경절종 발기부전 ED Priapism 페이로니 PDE5i 비뇨의학과 내분비병리 뇌하수체 갑상선암 췌장 부신 병리 강의녹음">
+        <div class="card-body">
+          <div class="card-meta-row">
+            <span class="pill-badge pill-blue">12월 24일 · 1~5교시</span>
+            <span class="card-filename">1224_내분비대사학_강의녹음정리.html</span>
+          </div>
+          <h3 class="card-title">12/24 내분비대사학 하루통합 정리</h3>
+          <p class="card-desc">PPGL(갈색세포종·부신경절종), 비뇨의학과 발기부전·지속발기증, 그리고 뇌하수체·갑상선·췌장·부신의 내분비 병리소견을 정리했습니다.</p>
+          <div class="topic-list">
+            <span class="topic-chip">1교시 PPGL</span>
+            <span class="topic-chip">2-3교시 발기부전·Priapism</span>
+            <span class="topic-chip">4-5교시 내분비 병리소견</span>
+          </div>
+        </div>
+        <div class="card-actions">
+          <a class="btn-open" href="./1224_내분비대사학_강의녹음정리.html">정리본 열기</a>
+          <a class="btn-newtab" href="./1224_내분비대사학_강의녹음정리.html" target="_blank" rel="noopener noreferrer" title="새 탭에서 열기">↗</a>
         </div>
       </article>
     </div>
@@ -627,7 +953,7 @@ footer {
 </main>
 
 <footer>
-  ※ <code>index.html</code>과 5개의 HTML 파일이 같은 폴더(또는 저장소 루트)에 위치해야 링크가 정상 작동합니다.
+  ※ GitHub Pages 배포 시 <code>index.html</code>과 8개의 HTML 파일이 같은 저장소 루트 폴더에 위치해야 모든 링크가 정상 작동합니다.
 </footer>
 
 <script>
@@ -636,11 +962,15 @@ document.addEventListener('DOMContentLoaded', () => {
   const darkToggle = document.getElementById('darkToggle');
   const themeIcon = document.getElementById('themeIcon');
   const themeLabel = document.getElementById('themeLabel');
+  const themeColorMeta = document.querySelector('meta[name="theme-color"]');
 
   function applyTheme(isDark) {
     document.body.classList.toggle('dark-mode', isDark);
     themeIcon.textContent = isDark ? '☀️' : '🌙';
     themeLabel.textContent = isDark ? '라이트 모드' : '다크 모드';
+    if (themeColorMeta) {
+      themeColorMeta.setAttribute('content', isDark ? '#0b1629' : '#0f2942');
+    }
   }
 
   const savedDark = localStorage.getItem(DARK_KEY);
@@ -656,7 +986,6 @@ document.addEventListener('DOMContentLoaded', () => {
   const filterBtns = document.querySelectorAll('.filter-btn');
   const searchInput = document.getElementById('searchInput');
   const sections = document.querySelectorAll('.section-block');
-  const cards = document.querySelectorAll('.doc-card');
   const emptyState = document.getElementById('emptyState');
 
   let activeFilter = 'all';
